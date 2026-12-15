@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/enums/change_client_type.proto";
 import "ads/enums/change_event_resource_type.proto";
@@ -25,7 +25,6 @@ import "ads/resources/ad_group_ad.proto";
 import "ads/resources/ad_group_asset.proto";
 import "ads/resources/ad_group_bid_modifier.proto";
 import "ads/resources/ad_group_criterion.proto";
-import "ads/resources/ad_group_feed.proto";
 import "ads/resources/asset.proto";
 import "ads/resources/asset_set.proto";
 import "ads/resources/asset_set_asset.proto";
@@ -34,32 +33,26 @@ import "ads/resources/campaign_asset.proto";
 import "ads/resources/campaign_asset_set.proto";
 import "ads/resources/campaign_budget.proto";
 import "ads/resources/campaign_criterion.proto";
-import "ads/resources/campaign_feed.proto";
 import "ads/resources/customer_asset.proto";
-import "ads/resources/feed.proto";
-import "ads/resources/feed_item.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 import "google/protobuf/field_mask.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "ChangeEventProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the Change Event resource.
 
-// Describes the granular change of returned resource of certain resource types.
-// Changes made through UI, API and new versions of Editor
-// by external users (including external users, and internal users that can be
-// shown externally) in the past 30 days will be shown. The change shows the old
-// values of the changed fields before the change and the new values right after
-// the change. ChangeEvent could have up to 3 minutes delay to reflect a new
-// change.
+// Describes the granular change of returned resources of certain resource
+// types. Changes made through the UI or API in the past 30 days are included.
+// Previous and new values of the changed fields are shown. ChangeEvent could
+// have up to 3 minutes delay to reflect a new change.
 message ChangeEvent {
   option (google.api.resource) = {
     type: "googleads.googleapis.com/ChangeEvent"
@@ -76,31 +69,23 @@ message ChangeEvent {
     AdGroup ad_group = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
 
     // Output only. Set if change_resource_type == AD_GROUP_CRITERION.
-    AdGroupCriterion ad_group_criterion = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+    AdGroupCriterion ad_group_criterion = 3
+        [(google.api.field_behavior) = OUTPUT_ONLY];
 
     // Output only. Set if change_resource_type == CAMPAIGN.
     Campaign campaign = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
 
     // Output only. Set if change_resource_type == CAMPAIGN_BUDGET.
-    CampaignBudget campaign_budget = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
+    CampaignBudget campaign_budget = 5
+        [(google.api.field_behavior) = OUTPUT_ONLY];
 
     // Output only. Set if change_resource_type == AD_GROUP_BID_MODIFIER.
-    AdGroupBidModifier ad_group_bid_modifier = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
+    AdGroupBidModifier ad_group_bid_modifier = 6
+        [(google.api.field_behavior) = OUTPUT_ONLY];
 
     // Output only. Set if change_resource_type == CAMPAIGN_CRITERION.
-    CampaignCriterion campaign_criterion = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
-
-    // Output only. Set if change_resource_type == FEED.
-    Feed feed = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
-
-    // Output only. Set if change_resource_type == FEED_ITEM.
-    FeedItem feed_item = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
-
-    // Output only. Set if change_resource_type == CAMPAIGN_FEED.
-    CampaignFeed campaign_feed = 10 [(google.api.field_behavior) = OUTPUT_ONLY];
-
-    // Output only. Set if change_resource_type == AD_GROUP_FEED.
-    AdGroupFeed ad_group_feed = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
+    CampaignCriterion campaign_criterion = 7
+        [(google.api.field_behavior) = OUTPUT_ONLY];
 
     // Output only. Set if change_resource_type == AD_GROUP_AD.
     AdGroupAd ad_group_ad = 12 [(google.api.field_behavior) = OUTPUT_ONLY];
@@ -109,22 +94,27 @@ message ChangeEvent {
     Asset asset = 13 [(google.api.field_behavior) = OUTPUT_ONLY];
 
     // Output only. Set if change_resource_type == CUSTOMER_ASSET.
-    CustomerAsset customer_asset = 14 [(google.api.field_behavior) = OUTPUT_ONLY];
+    CustomerAsset customer_asset = 14
+        [(google.api.field_behavior) = OUTPUT_ONLY];
 
     // Output only. Set if change_resource_type == CAMPAIGN_ASSET.
-    CampaignAsset campaign_asset = 15 [(google.api.field_behavior) = OUTPUT_ONLY];
+    CampaignAsset campaign_asset = 15
+        [(google.api.field_behavior) = OUTPUT_ONLY];
 
     // Output only. Set if change_resource_type == AD_GROUP_ASSET.
-    AdGroupAsset ad_group_asset = 16 [(google.api.field_behavior) = OUTPUT_ONLY];
+    AdGroupAsset ad_group_asset = 16
+        [(google.api.field_behavior) = OUTPUT_ONLY];
 
     // Output only. Set if change_resource_type == ASSET_SET.
     AssetSet asset_set = 17 [(google.api.field_behavior) = OUTPUT_ONLY];
 
     // Output only. Set if change_resource_type == ASSET_SET_ASSET.
-    AssetSetAsset asset_set_asset = 18 [(google.api.field_behavior) = OUTPUT_ONLY];
+    AssetSetAsset asset_set_asset = 18
+        [(google.api.field_behavior) = OUTPUT_ONLY];
 
     // Output only. Set if change_resource_type == CAMPAIGN_ASSET_SET.
-    CampaignAssetSet campaign_asset_set = 19 [(google.api.field_behavior) = OUTPUT_ONLY];
+    CampaignAssetSet campaign_asset_set = 19
+        [(google.api.field_behavior) = OUTPUT_ONLY];
   }
 
   // Output only. The resource name of the change event.
@@ -143,28 +133,36 @@ message ChangeEvent {
 
   // Output only. The type of the changed resource. This dictates what resource
   // will be set in old_resource and new_resource.
-  google.ads.googleads.v11.enums.ChangeEventResourceTypeEnum.ChangeEventResourceType change_resource_type = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.ChangeEventResourceTypeEnum
+      .ChangeEventResourceType change_resource_type = 3
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. The Simply resource this change occurred on.
   string change_resource_name = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. Where the change was made through.
-  google.ads.googleads.v11.enums.ChangeClientTypeEnum.ChangeClientType client_type = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.ChangeClientTypeEnum.ChangeClientType
+      client_type = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. The email of the user who made this change.
   string user_email = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. The old resource before the change. Only changed fields will be populated.
+  // Output only. The old resource before the change. Only changed fields will
+  // be populated.
   ChangedResource old_resource = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. The new resource after the change. Only changed fields will be populated.
+  // Output only. The new resource after the change. Only changed fields will be
+  // populated.
   ChangedResource new_resource = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. The operation on the changed resource.
-  google.ads.googleads.v11.enums.ResourceChangeOperationEnum.ResourceChangeOperation resource_change_operation = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.ResourceChangeOperationEnum
+      .ResourceChangeOperation resource_change_operation = 9
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. A list of fields that are changed in the returned resource.
-  google.protobuf.FieldMask changed_fields = 10 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.protobuf.FieldMask changed_fields = 10
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. The Campaign affected by this change.
   string campaign = 11 [
@@ -182,27 +180,9 @@ message ChangeEvent {
     }
   ];
 
-  // Output only. The Feed affected by this change.
-  string feed = 13 [
-    (google.api.field_behavior) = OUTPUT_ONLY,
-    (google.api.resource_reference) = {
-      type: "googleads.googleapis.com/Feed"
-    }
-  ];
-
-  // Output only. The FeedItem affected by this change.
-  string feed_item = 14 [
-    (google.api.field_behavior) = OUTPUT_ONLY,
-    (google.api.resource_reference) = {
-      type: "googleads.googleapis.com/FeedItem"
-    }
-  ];
-
   // Output only. The Asset affected by this change.
   string asset = 20 [
     (google.api.field_behavior) = OUTPUT_ONLY,
-    (google.api.resource_reference) = {
-      type: "googleads.googleapis.com/Asset"
-    }
+    (google.api.resource_reference) = { type: "googleads.googleapis.com/Asset" }
   ];
 }

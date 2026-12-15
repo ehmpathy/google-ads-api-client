@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.enums;
+package google.ads.googleads.v26.enums;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Enums";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/enums;enums";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Enums";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/enums;enums";
 option java_multiple_files = true;
 option java_outer_classname = "ClickTypeProto";
-option java_package = "com.google.ads.googleads.v11.enums";
+option java_package = "com.google.ads.googleads.v26.enums";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Enums";
-option ruby_package = "Google::Ads::GoogleAds::V11::Enums";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Enums";
+option ruby_package = "Google::Ads::GoogleAds::V26::Enums";
 
 // Proto file describing click types.
 
@@ -198,7 +198,33 @@ message ClickTypeEnum {
 
     // Cross-network. From Performance Max and Discovery Campaigns.
     CROSS_NETWORK = 57;
+
+    // AD Images.
+    AD_IMAGE = 58;
+
+    // Travel Feed Assets.
+    TRAVEL_ASSETS = 59;
+
+    // Vehicle Feed Assets.
+    VEHICLE_ASSETS = 60;
+
+    // Product Feed Assets.
+    PRODUCT_ASSETS = 61;
+
+    // Click on channel icon that navigates the user to the corresponding
+    // YouTube channel.
+    VIDEO_CHANNEL_CLICK = 62;
+
+    // Click on a related video that navigates the user to the video watch page.
+    VIDEO_RELATED_VIDEOS_CLICK = 63;
+
+    // Click on message button that navigates the user to a third-party
+    // messaging app. If the app is not installed, the ad will not show on
+    // Android, and the button will redirect to the app install page on iOS.
+    CLICK_TO_MESSAGE_THIRD_PARTY_CLICK = 64;
+
+    // Click on non-button surface of message ad that navigates the user to the
+    // Google-hosted landing page.
+    CLICK_TO_MESSAGE_LANDING_PAGE_CLICK = 65;
   }
-
-
 }

@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,20 +14,20 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/enums/geo_target_constant_status.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "GeoTargetConstantProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the geo target constant resource.
 
@@ -55,18 +55,22 @@ message GeoTargetConstant {
   // Output only. Geo target constant English name.
   optional string name = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. The ISO-3166-1 alpha-2 country code that is associated with the target.
+  // Output only. The ISO-3166-1 alpha-2 country code that is associated with
+  // the target.
   optional string country_code = 12 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. Geo target constant target type.
   optional string target_type = 13 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. Geo target constant status.
-  google.ads.googleads.v11.enums.GeoTargetConstantStatusEnum.GeoTargetConstantStatus status = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.GeoTargetConstantStatusEnum
+      .GeoTargetConstantStatus status = 7
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. The fully qualified English name, consisting of the target's name and that
-  // of its parent and country.
-  optional string canonical_name = 14 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Output only. The fully qualified English name, consisting of the target's
+  // name and that of its parent and country.
+  optional string canonical_name = 14
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. The resource name of the parent geo target constant.
   // Geo target constant resource names have the form:
@@ -78,4 +82,9 @@ message GeoTargetConstant {
       type: "googleads.googleapis.com/GeoTargetConstant"
     }
   ];
+
+  // Output only. Indicates whether changing targeting of this geo requires
+  // setting Campaign.contains_eu_political_advertising field.
+  optional bool require_eu_political_advertising_declaration = 15
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 }

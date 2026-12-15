@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.enums;
+package google.ads.googleads.v26.enums;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Enums";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/enums;enums";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Enums";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/enums;enums";
 option java_multiple_files = true;
 option java_outer_classname = "AssetTypeProto";
-option java_package = "com.google.ads.googleads.v11.enums";
+option java_package = "com.google.ads.googleads.v26.enums";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Enums";
-option ruby_package = "Google::Ads::GoogleAds::V11::Enums";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Enums";
+option ruby_package = "Google::Ads::GoogleAds::V26::Enums";
 
 // Proto file describing asset type.
 
@@ -67,7 +67,7 @@ message AssetTypeEnum {
     // Sitelink asset.
     SITELINK = 11;
 
-    // Page Feed asset.
+    // Page URL inclusion.
     PAGE_FEED = 12;
 
     // Dynamic Education asset.
@@ -100,9 +100,6 @@ message AssetTypeEnum {
     // Dynamic flights asset.
     DYNAMIC_FLIGHTS = 22;
 
-    // Discovery Carousel Card asset.
-    DISCOVERY_CAROUSEL_CARD = 23;
-
     // Dynamic travel asset.
     DYNAMIC_TRAVEL = 24;
 
@@ -111,7 +108,23 @@ message AssetTypeEnum {
 
     // Dynamic jobs asset.
     DYNAMIC_JOBS = 26;
+
+    // Location asset.
+    LOCATION = 27;
+
+    // Hotel property asset.
+    HOTEL_PROPERTY = 28;
+
+    // Demand Gen Carousel Card asset.
+    DEMAND_GEN_CAROUSEL_CARD = 29;
+
+    // Business message asset.
+    BUSINESS_MESSAGE = 30;
+
+    // App deep link asset.
+    APP_DEEP_LINK = 31;
+
+    // YouTube video list asset.
+    YOUTUBE_VIDEO_LIST = 32;
   }
-
-
 }

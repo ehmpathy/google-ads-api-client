@@ -14,6 +14,7 @@ module.exports = {
     '!**/*.acceptance.test.ts',
     '!**/*.integration.test.ts',
   ],
+  testPathIgnorePatterns: ['/node_modules/', '/.agent/'], // the tooling vendors its own tests under .agent
   testEnvironment: 'node',
   setupFiles: ['core-js'], // enables .flat; https://stackoverflow.com/a/59285424/3068233
 };

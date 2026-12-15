@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/enums/custom_audience_member_type.proto";
 import "ads/enums/custom_audience_status.proto";
@@ -22,18 +22,21 @@ import "ads/enums/custom_audience_type.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "CustomAudienceProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the Custom Audience resource.
 
 // A custom audience. This is a list of users by interest.
+// The unique key of a custom audience consists of the following fields: name.
+// Violating the unique key constraint produces error:
+// CustomAudienceError.NAME_ALREADY_USED
 message CustomAudience {
   option (google.api.resource) = {
     type: "googleads.googleapis.com/CustomAudience"
@@ -54,9 +57,10 @@ message CustomAudience {
   // Output only. ID of the custom audience.
   int64 id = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. Status of this custom audience. Indicates whether the custom audience is
-  // enabled or removed.
-  google.ads.googleads.v11.enums.CustomAudienceStatusEnum.CustomAudienceStatus status = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Output only. Status of this custom audience. Indicates whether the custom
+  // audience is enabled or removed.
+  google.ads.googleads.v26.enums.CustomAudienceStatusEnum.CustomAudienceStatus
+      status = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Name of the custom audience. It should be unique for all custom audiences
   // created by a customer.
@@ -66,7 +70,8 @@ message CustomAudience {
   // Type of the custom audience.
   // ("INTEREST" OR "PURCHASE_INTENT" is not allowed for newly created custom
   // audience but kept for existing audiences)
-  google.ads.googleads.v11.enums.CustomAudienceTypeEnum.CustomAudienceType type = 5;
+  google.ads.googleads.v26.enums.CustomAudienceTypeEnum.CustomAudienceType
+      type = 5;
 
   // Description of this custom audience.
   string description = 6;
@@ -81,7 +86,8 @@ message CustomAudience {
 // PLACE_CATEGORY or APP. It can only be created or removed but not changed.
 message CustomAudienceMember {
   // The type of custom audience member, KEYWORD, URL, PLACE_CATEGORY or APP.
-  google.ads.googleads.v11.enums.CustomAudienceMemberTypeEnum.CustomAudienceMemberType member_type = 1;
+  google.ads.googleads.v26.enums.CustomAudienceMemberTypeEnum
+      .CustomAudienceMemberType member_type = 1;
 
   // The CustomAudienceMember value. One field is populated depending on the
   // member type.

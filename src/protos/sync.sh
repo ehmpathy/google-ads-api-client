@@ -5,42 +5,65 @@ SCRIPTPATH=$(readlink -f "$0");
 SCRIPTDIR=$(dirname "$SCRIPTPATH");
 
 # define some hardcoded options, useful for debugging when developing
-SKIP_DOWNLOAD=true
-SKIP_EXTRACT=false
-SKIP_GENERATE=false
+SKIP_DOWNLOAD=${SKIP_DOWNLOAD:-false}
+SKIP_EXTRACT=${SKIP_EXTRACT:-false}
+SKIP_GENERATE=${SKIP_GENERATE:-false}
 
 # give feedback
 echo '⏳ starting to sync typescript bindings with published protos schema'
+
+# read the version from the one place it is declared
+PATH_TO_VERSION_CONSTANT=$SCRIPTDIR/../constants.ts
+VERSION_WE_CARE_ABOUT=$(sed -n "s/^export const GOOGLE_ADS_API_VERSION = '\(v[0-9][0-9]*\)';\$/\1/p" $PATH_TO_VERSION_CONSTANT)
+if [ -z "$VERSION_WE_CARE_ABOUT" ]; then
+  echo '✋ ConstraintError: could not read GOOGLE_ADS_API_VERSION from src/constants.ts' >&2
+  echo "   └─ expected a line like: export const GOOGLE_ADS_API_VERSION = 'v26';" >&2
+  exit 2 # constraint: the maintainer fixes the constant
+fi
+echo "🔖 version: $VERSION_WE_CARE_ABOUT (from src/constants.ts)"
 
 # download the protos repo zip from google
 TMP_REPO_DOWNLOAD_DIR=$SCRIPTDIR/tmp
 download_protos_repo() {
   # download the protos repo
   rm -rf $TMP_REPO_DOWNLOAD_DIR # clear out current contents
-  curl --create-dirs -O --output-dir $TMP_REPO_DOWNLOAD_DIR -L https://github.com/googleapis/googleapis/archive/master.zip
+  curl --fail --silent --show-error --create-dirs -O --output-dir $TMP_REPO_DOWNLOAD_DIR -L https://github.com/googleapis/googleapis/archive/master.zip || return 1
 
   # unzip it
-  unzip $TMP_REPO_DOWNLOAD_DIR/master.zip -d $TMP_REPO_DOWNLOAD_DIR
+  unzip -q $TMP_REPO_DOWNLOAD_DIR/master.zip -d $TMP_REPO_DOWNLOAD_DIR || return 1
 
   # give feedback
   echo '📥 downloaded protos repo'
 }
-if [ "$SKIP_DOWNLOAD" != "true" ]; then download_protos_repo; fi
+if [ "$SKIP_DOWNLOAD" != "true" ]; then
+  if ! download_protos_repo; then
+    echo '💥 MalfunctionError: could not download the protos repo from google' >&2
+    echo '   └─ the curl or unzip output above says why; rerun once the network is back' >&2
+    exit 1 # malfunction: external fault, a retry may help
+  fi
+fi
 
 # copy out the protos for google ads api
-VERSION_WE_CARE_ABOUT=v11
 PATH_TO_EXTRACT_DEFS_TO=$SCRIPTDIR/definitions/
 extract_protos_from_repo() {
   PATH_TO_GOOGLE_ADS_PROTOS=$TMP_REPO_DOWNLOAD_DIR/googleapis-master/google/ads/googleads/$VERSION_WE_CARE_ABOUT
+  if [ ! -d "$PATH_TO_GOOGLE_ADS_PROTOS" ]; then
+    echo "✋ ConstraintError: no protos at googleapis-master/google/ads/googleads/$VERSION_WE_CARE_ABOUT" >&2
+    VERSIONS_ON_MASTER=$(ls $TMP_REPO_DOWNLOAD_DIR/googleapis-master/google/ads/googleads 2>/dev/null | grep '^v[0-9]' | tr '\n' ' ' | sed 's/ $//')
+    echo "   └─ versions on googleapis master: ${VERSIONS_ON_MASTER:-none found; the download was skipped}" >&2
+    exit 2 # constraint: the maintainer fixes the version
+  fi
   PATH_TO_GOOGLE_CORE_API_PROTOS=$TMP_REPO_DOWNLOAD_DIR/googleapis-master/google/api
   PATH_TO_GOOGLE_CORE_RPC_PROTOS=$TMP_REPO_DOWNLOAD_DIR/googleapis-master/google/rpc
   PATH_TO_GOOGLE_CORE_LONGRUNNING_PROTOS=$TMP_REPO_DOWNLOAD_DIR/googleapis-master/google/longrunning
   PATH_TO_GOOGLE_CORE_LOGGING_PROTOS=$TMP_REPO_DOWNLOAD_DIR/googleapis-master/google/logging
+  PATH_TO_GOOGLE_CORE_TYPE_PROTOS=$TMP_REPO_DOWNLOAD_DIR/googleapis-master/google/type
   PATH_TO_EXTRACT_GOOGLE_ADS_DEFS_TO=$PATH_TO_EXTRACT_DEFS_TO/ads/
   PATH_TO_EXTRACT_GOOGLE_CORE_API_DEFS_TO=$PATH_TO_EXTRACT_DEFS_TO/google/api/
   PATH_TO_EXTRACT_GOOGLE_CORE_RPC_DEFS_TO=$PATH_TO_EXTRACT_DEFS_TO/google/rpc/
   PATH_TO_EXTRACT_GOOGLE_CORE_LONGRUNNING_DEFS_TO=$PATH_TO_EXTRACT_DEFS_TO/google/longrunning/
   PATH_TO_EXTRACT_GOOGLE_CORE_LOGGING_DEFS_TO=$PATH_TO_EXTRACT_DEFS_TO/google/logging/
+  PATH_TO_EXTRACT_GOOGLE_CORE_TYPE_DEFS_TO=$PATH_TO_EXTRACT_DEFS_TO/google/type/
   rm -rf $PATH_TO_EXTRACT_DEFS_TO # clear out the current downloaded protos
   find $PATH_TO_GOOGLE_ADS_PROTOS -type f -name '*.proto' |
       while read P; do \
@@ -72,6 +95,12 @@ extract_protos_from_repo() {
         NEW_PATH=$PATH_TO_EXTRACT_GOOGLE_CORE_LOGGING_DEFS_TO${P#$PATH_TO_GOOGLE_CORE_LOGGING_PROTOS/} && \
         mkdir -p $(dirname "$NEW_PATH") && \
         cp "$OLD_PATH" "$NEW_PATH" ; done
+  find $PATH_TO_GOOGLE_CORE_TYPE_PROTOS -type f -name '*.proto' |
+      while read P; do \
+        OLD_PATH=$P && \
+        NEW_PATH=$PATH_TO_EXTRACT_GOOGLE_CORE_TYPE_DEFS_TO${P#$PATH_TO_GOOGLE_CORE_TYPE_PROTOS/} && \
+        mkdir -p $(dirname "$NEW_PATH") && \
+        cp "$OLD_PATH" "$NEW_PATH" ; done
   echo '🚚 extracted protos'
 }
 if [ "$SKIP_EXTRACT" != "true" ]; then extract_protos_from_repo; fi
@@ -80,7 +109,7 @@ if [ "$SKIP_EXTRACT" != "true" ]; then extract_protos_from_repo; fi
 fix_protos_after_extraction() {
   # change the import paths in the proto files
   find $PATH_TO_EXTRACT_DEFS_TO -type f -name '*.proto' |
-      while read P; do sed -i 's/google\/ads\/googleads\/v11/ads/g' $P; done
+      while read P; do sed -i "s/google\/ads\/googleads\/$VERSION_WE_CARE_ABOUT/ads/g" $P; done
 
   echo '🔧 fixed extracted protos'
 }
@@ -92,10 +121,21 @@ generate_typescript_from_protos() {
   rm -rf $PATH_TO_GENERATE_TYPES_TO # clear out the current types
   mkdir -p $PATH_TO_GENERATE_TYPES_TO
   # use https://github.com/timostamm/protobuf-ts to emit types
+  CODEGEN_FAILURES_FILE=$(mktemp)
   find $PATH_TO_EXTRACT_DEFS_TO -type f -name '*.proto' |
       while read P; do \
       npx protoc --ts_out $PATH_TO_GENERATE_TYPES_TO --proto_path $PATH_TO_EXTRACT_DEFS_TO $P \
+      || echo "${P#$PATH_TO_EXTRACT_DEFS_TO}" | sed 's#^/*##' >> $CODEGEN_FAILURES_FILE \
       ; done
+  if [ -s "$CODEGEN_FAILURES_FILE" ]; then
+    echo "💥 MalfunctionError: codegen failed on $(wc -l < $CODEGEN_FAILURES_FILE | tr -d ' ') of $(find $PATH_TO_EXTRACT_DEFS_TO -type f -name '*.proto' | wc -l | tr -d ' ') protos" >&2
+    sed 's/^/   ├─ /' $CODEGEN_FAILURES_FILE >&2
+    echo '   ├─ fix: bump protoc or @protobuf-ts/* (the bound), else halt to the director' >&2
+    echo '   └─ the tree is half regenerated: restore it with git checkout -- src/protos' >&2
+    rm -f $CODEGEN_FAILURES_FILE
+    exit 1
+  fi
+  rm -f $CODEGEN_FAILURES_FILE
 
   echo '🏗️  generated typescript bindings for protos'
 }
@@ -105,16 +145,19 @@ if [ "$SKIP_GENERATE" != "true" ]; then generate_typescript_from_protos; fi
 PATH_TO_EXPORT_INDEX=$SCRIPTDIR/index.ts
 build_export_index() {
   rm -rf $PATH_TO_EXPORT_INDEX
-  touch PATH_TO_EXPORT_INDEX
+  touch $PATH_TO_EXPORT_INDEX
 
   # for each file generated, export from that file
   SUFFIX_TO_REMOVE='.ts'
-  find $PATH_TO_GENERATE_TYPES_TO/ads -type f -name '*.ts' |
+  find $PATH_TO_GENERATE_TYPES_TO/ads -type f -name '*.ts' | LC_ALL=C sort |
       while read P; do
         FILE_PATH_WITHOUT_PREFIX=${P#"$PATH_TO_GENERATE_TYPES_TO/"}
         FILE_PATH_WITHOUT_SUFFIX=${FILE_PATH_WITHOUT_PREFIX%"$SUFFIX_TO_REMOVE"}
         echo "export * from './bindings/$FILE_PATH_WITHOUT_SUFFIX';" >> $PATH_TO_EXPORT_INDEX
       done
+
+  # v26 adds a second `Metrics` (services/benchmarks_service), so keep the one common/metrics exported before, to end tsc TS2308
+  echo "export { Metrics } from './bindings/ads/common/metrics';" >> $PATH_TO_EXPORT_INDEX
 
   echo '📦️ exposed typescript bindings in export index'
 }

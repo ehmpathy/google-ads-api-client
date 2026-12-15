@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.enums;
+package google.ads.googleads.v26.enums;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Enums";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/enums;enums";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Enums";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/enums;enums";
 option java_multiple_files = true;
 option java_outer_classname = "AdTypeProto";
-option java_package = "com.google.ads.googleads.v11.enums";
+option java_package = "com.google.ads.googleads.v26.enums";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Enums";
-option ruby_package = "Google::Ads::GoogleAds::V11::Enums";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Enums";
+option ruby_package = "Google::Ads::GoogleAds::V26::Enums";
 
 // Proto file describing the ad type.
 
@@ -42,7 +42,7 @@ message AdTypeEnum {
     // The ad is a text ad.
     TEXT_AD = 2;
 
-    // The ad is an expanded text ad.
+    // The ad is an expanded text ad. Expanded text ads are deprecated.
     EXPANDED_TEXT_AD = 3;
 
     // The ad is an expanded dynamic search ad.
@@ -59,9 +59,6 @@ message AdTypeEnum {
 
     // The ad is a video ad.
     VIDEO_AD = 12;
-
-    // This ad is a Gmail ad.
-    GMAIL_AD = 13;
 
     // This ad is an Image ad.
     IMAGE_AD = 14;
@@ -103,9 +100,6 @@ message AdTypeEnum {
     // Video non-skippable in-stream ad.
     VIDEO_NON_SKIPPABLE_IN_STREAM_AD = 26;
 
-    // Video outstream ad.
-    VIDEO_OUTSTREAM_AD = 27;
-
     // Video TrueView in-stream ad.
     VIDEO_TRUEVIEW_IN_STREAM_AD = 29;
 
@@ -124,12 +118,22 @@ message AdTypeEnum {
     // In-feed video ad.
     IN_FEED_VIDEO_AD = 34;
 
-    // Discovery multi asset ad.
-    DISCOVERY_MULTI_ASSET_AD = 35;
+    // Demand Gen multi asset ad.
+    DEMAND_GEN_MULTI_ASSET_AD = 40;
 
-    // Discovery carousel ad.
-    DISCOVERY_CAROUSEL_AD = 36;
+    // Demand Gen carousel ad.
+    DEMAND_GEN_CAROUSEL_AD = 41;
+
+    // Travel ad.
+    TRAVEL_AD = 37;
+
+    // Demand Gen video responsive ad.
+    DEMAND_GEN_VIDEO_RESPONSIVE_AD = 42;
+
+    // Demand Gen product ad.
+    DEMAND_GEN_PRODUCT_AD = 39;
+
+    // YouTube Audio ad.
+    YOUTUBE_AUDIO_AD = 44;
   }
-
-
 }

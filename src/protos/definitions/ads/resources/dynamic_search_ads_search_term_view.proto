@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,19 +14,19 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "DynamicSearchAdsSearchTermViewProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the Dynamic Search Ads Search Term View resource.
 
@@ -71,15 +71,18 @@ message DynamicSearchAdsSearchTermView {
   // Output only. True if query matches a negative keyword.
   //
   // This field is read-only.
-  optional bool has_negative_keyword = 13 [(google.api.field_behavior) = OUTPUT_ONLY];
+  optional bool has_negative_keyword = 13
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. True if query is added to targeted keywords.
   //
   // This field is read-only.
-  optional bool has_matching_keyword = 14 [(google.api.field_behavior) = OUTPUT_ONLY];
+  optional bool has_matching_keyword = 14
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. True if query matches a negative url.
   //
   // This field is read-only.
-  optional bool has_negative_url = 15 [(google.api.field_behavior) = OUTPUT_ONLY];
+  optional bool has_negative_url = 15
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 }

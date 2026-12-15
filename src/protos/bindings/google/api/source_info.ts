@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/source_info.proto" (package "google.api", syntax proto3)
 // tslint:disable
 //
-// Copyright 2015 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.

@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/control.proto" (package "google.api", syntax proto3)
 // tslint:disable
 //
-// Copyright 2015 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -26,31 +26,43 @@ import type { PartialMessage } from "@protobuf-ts/runtime";
 import { reflectionMergePartial } from "@protobuf-ts/runtime";
 import { MESSAGE_TYPE } from "@protobuf-ts/runtime";
 import { MessageType } from "@protobuf-ts/runtime";
+import { MethodPolicy } from "./policy";
 /**
- * Selects and configures the service controller used by the service.  The
- * service controller handles features like abuse, quota, billing, logging,
- * monitoring, etc.
+ * Selects and configures the service controller used by the service.
+ *
+ * Example:
+ *
+ *     control:
+ *       environment: servicecontrol.googleapis.com
  *
  * @generated from protobuf message google.api.Control
  */
 export interface Control {
     /**
-     * The service control environment to use. If empty, no control plane
-     * feature (like quota and billing) will be enabled.
+     * The service controller environment to use. If empty, no control plane
+     * features (like quota and billing) will be enabled. The recommended value
+     * for most services is servicecontrol.googleapis.com.
      *
      * @generated from protobuf field: string environment = 1;
      */
     environment: string;
+    /**
+     * Defines policies applying to the API methods of the service.
+     *
+     * @generated from protobuf field: repeated google.api.MethodPolicy method_policies = 4;
+     */
+    methodPolicies: MethodPolicy[];
 }
 // @generated message type with reflection information, may provide speed optimized methods
 class Control$Type extends MessageType<Control> {
     constructor() {
         super("google.api.Control", [
-            { no: 1, name: "environment", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
+            { no: 1, name: "environment", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
+            { no: 4, name: "method_policies", kind: "message", repeat: 1 /*RepeatType.PACKED*/, T: () => MethodPolicy }
         ]);
     }
     create(value?: PartialMessage<Control>): Control {
-        const message = { environment: "" };
+        const message = { environment: "", methodPolicies: [] };
         globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
         if (value !== undefined)
             reflectionMergePartial<Control>(this, message, value);
@@ -63,6 +75,9 @@ class Control$Type extends MessageType<Control> {
             switch (fieldNo) {
                 case /* string environment */ 1:
                     message.environment = reader.string();
+                    break;
+                case /* repeated google.api.MethodPolicy method_policies */ 4:
+                    message.methodPolicies.push(MethodPolicy.internalBinaryRead(reader, reader.uint32(), options));
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -79,6 +94,9 @@ class Control$Type extends MessageType<Control> {
         /* string environment = 1; */
         if (message.environment !== "")
             writer.tag(1, WireType.LengthDelimited).string(message.environment);
+        /* repeated google.api.MethodPolicy method_policies = 4; */
+        for (let i = 0; i < message.methodPolicies.length; i++)
+            MethodPolicy.internalBinaryWrite(message.methodPolicies[i], writer.tag(4, WireType.LengthDelimited).fork(), options).join();
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);

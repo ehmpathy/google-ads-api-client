@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,20 +14,20 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.services;
+package google.ads.googleads.v26.services;
 
 import "ads/resources/geo_target_constant.proto";
 import "google/api/annotations.proto";
 import "google/api/client.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Services";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/services;services";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Services";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/services;services";
 option java_multiple_files = true;
 option java_outer_classname = "GeoTargetConstantServiceProto";
-option java_package = "com.google.ads.googleads.v11.services";
+option java_package = "com.google.ads.googleads.v26.services";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Services";
-option ruby_package = "Google::Ads::GoogleAds::V11::Services";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Services";
+option ruby_package = "Google::Ads::GoogleAds::V26::Services";
 
 // Proto file describing the Geo target constant service.
 
@@ -46,16 +46,17 @@ service GeoTargetConstantService {
   //   [InternalError]()
   //   [QuotaError]()
   //   [RequestError]()
-  rpc SuggestGeoTargetConstants(SuggestGeoTargetConstantsRequest) returns (SuggestGeoTargetConstantsResponse) {
+  rpc SuggestGeoTargetConstants(SuggestGeoTargetConstantsRequest)
+      returns (SuggestGeoTargetConstantsResponse) {
     option (google.api.http) = {
-      post: "/v11/geoTargetConstants:suggest"
+      post: "/v26/geoTargetConstants:suggest"
       body: "*"
     };
   }
 }
 
 // Request message for
-// [GeoTargetConstantService.SuggestGeoTargetConstants][google.ads.googleads.v11.services.GeoTargetConstantService.SuggestGeoTargetConstants].
+// [GeoTargetConstantService.SuggestGeoTargetConstants][google.ads.googleads.v26.services.GeoTargetConstantService.SuggestGeoTargetConstants].
 message SuggestGeoTargetConstantsRequest {
   // A list of location names.
   message LocationNames {
@@ -87,7 +88,8 @@ message SuggestGeoTargetConstantsRequest {
   }
 }
 
-// Response message for [GeoTargetConstantService.SuggestGeoTargetConstants][google.ads.googleads.v11.services.GeoTargetConstantService.SuggestGeoTargetConstants].
+// Response message for
+// [GeoTargetConstantService.SuggestGeoTargetConstants][google.ads.googleads.v26.services.GeoTargetConstantService.SuggestGeoTargetConstants].
 message SuggestGeoTargetConstantsResponse {
   // Geo target constant suggestions.
   repeated GeoTargetConstantSuggestion geo_target_constant_suggestions = 1;
@@ -110,8 +112,9 @@ message GeoTargetConstantSuggestion {
   optional string search_term = 8;
 
   // The GeoTargetConstant result.
-  google.ads.googleads.v11.resources.GeoTargetConstant geo_target_constant = 4;
+  google.ads.googleads.v26.resources.GeoTargetConstant geo_target_constant = 4;
 
   // The list of parents of the geo target constant.
-  repeated google.ads.googleads.v11.resources.GeoTargetConstant geo_target_constant_parents = 5;
+  repeated google.ads.googleads.v26.resources.GeoTargetConstant
+      geo_target_constant_parents = 5;
 }

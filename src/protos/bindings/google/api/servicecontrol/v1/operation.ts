@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/servicecontrol/v1/operation.proto" (package "google.api.servicecontrol.v1", syntax proto3)
 // tslint:disable
 //
-// Copyright 2021 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -61,6 +61,7 @@ export interface Operation {
      * This field should be filled in for the operations initiated by a
      * consumer, but not for service-initiated operations that are
      * not related to a specific consumer.
+     *
      *
      * - This can be in one of the following formats:
      *     - project:PROJECT_ID,
@@ -140,6 +141,17 @@ export interface Operation {
      */
     importance: Operation_Importance;
     /**
+     * Private Preview. This feature is only available for approved services.
+     *
+     * User defined labels for the resource that this operation is associated
+     * with.
+     *
+     * @generated from protobuf field: map<string, string> user_labels = 12;
+     */
+    userLabels: {
+        [key: string]: string;
+    };
+    /**
      * Unimplemented.
      *
      * @generated from protobuf field: repeated google.protobuf.Any extensions = 16;
@@ -181,11 +193,12 @@ class Operation$Type extends MessageType<Operation> {
             { no: 7, name: "metric_value_sets", kind: "message", repeat: 1 /*RepeatType.PACKED*/, T: () => MetricValueSet },
             { no: 8, name: "log_entries", kind: "message", repeat: 1 /*RepeatType.PACKED*/, T: () => LogEntry },
             { no: 11, name: "importance", kind: "enum", T: () => ["google.api.servicecontrol.v1.Operation.Importance", Operation_Importance] },
+            { no: 12, name: "user_labels", kind: "map", K: 9 /*ScalarType.STRING*/, V: { kind: "scalar", T: 9 /*ScalarType.STRING*/ } },
             { no: 16, name: "extensions", kind: "message", repeat: 1 /*RepeatType.PACKED*/, T: () => Any }
         ]);
     }
     create(value?: PartialMessage<Operation>): Operation {
-        const message = { operationId: "", operationName: "", consumerId: "", labels: {}, metricValueSets: [], logEntries: [], importance: 0, extensions: [] };
+        const message = { operationId: "", operationName: "", consumerId: "", labels: {}, metricValueSets: [], logEntries: [], importance: 0, userLabels: {}, extensions: [] };
         globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
         if (value !== undefined)
             reflectionMergePartial<Operation>(this, message, value);
@@ -223,6 +236,9 @@ class Operation$Type extends MessageType<Operation> {
                 case /* google.api.servicecontrol.v1.Operation.Importance importance */ 11:
                     message.importance = reader.int32();
                     break;
+                case /* map<string, string> user_labels */ 12:
+                    this.binaryReadMap12(message.userLabels, reader, options);
+                    break;
                 case /* repeated google.protobuf.Any extensions */ 16:
                     message.extensions.push(Any.internalBinaryRead(reader, reader.uint32(), options));
                     break;
@@ -249,6 +265,22 @@ class Operation$Type extends MessageType<Operation> {
                     val = reader.string();
                     break;
                 default: throw new globalThis.Error("unknown map entry field for field google.api.servicecontrol.v1.Operation.labels");
+            }
+        }
+        map[key ?? ""] = val ?? "";
+    }
+    private binaryReadMap12(map: Operation["userLabels"], reader: IBinaryReader, options: BinaryReadOptions): void {
+        let len = reader.uint32(), end = reader.pos + len, key: keyof Operation["userLabels"] | undefined, val: Operation["userLabels"][any] | undefined;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case 1:
+                    key = reader.string();
+                    break;
+                case 2:
+                    val = reader.string();
+                    break;
+                default: throw new globalThis.Error("unknown map entry field for field google.api.servicecontrol.v1.Operation.user_labels");
             }
         }
         map[key ?? ""] = val ?? "";
@@ -281,6 +313,9 @@ class Operation$Type extends MessageType<Operation> {
         /* google.api.servicecontrol.v1.Operation.Importance importance = 11; */
         if (message.importance !== 0)
             writer.tag(11, WireType.Varint).int32(message.importance);
+        /* map<string, string> user_labels = 12; */
+        for (let k of Object.keys(message.userLabels))
+            writer.tag(12, WireType.LengthDelimited).fork().tag(1, WireType.LengthDelimited).string(k).tag(2, WireType.LengthDelimited).string(message.userLabels[k]).join();
         /* repeated google.protobuf.Any extensions = 16; */
         for (let i = 0; i < message.extensions.length; i++)
             Any.internalBinaryWrite(message.extensions[i], writer.tag(16, WireType.LengthDelimited).fork(), options).join();

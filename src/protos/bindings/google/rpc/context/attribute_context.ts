@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/rpc/context/attribute_context.proto" (package "google.rpc.context", syntax proto3)
 // tslint:disable
 //
-// Copyright 2020 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -141,7 +141,7 @@ export interface AttributeContext_Peer {
     /**
      * The identity of this peer. Similar to `Request.auth.principal`, but
      * relative to the peer instead of the request. For example, the
-     * idenity associated with a load balancer that forwared the request.
+     * identity associated with a load balancer that forwarded the request.
      *
      * @generated from protobuf field: string principal = 7;
      */
@@ -306,7 +306,7 @@ export interface AttributeContext_Request {
         [key: string]: string;
     };
     /**
-     * The HTTP URL path.
+     * The HTTP URL path, excluding the query parameters.
      *
      * @generated from protobuf field: string path = 4;
      */
@@ -366,6 +366,15 @@ export interface AttributeContext_Request {
      * @generated from protobuf field: google.rpc.context.AttributeContext.Auth auth = 13;
      */
     auth?: AttributeContext_Auth;
+    /**
+     * The values from Origin header from the HTTP request, such as
+     * "https://console.cloud.google.com". Modern browsers can only have one
+     * origin. Special browsers and/or HTTP clients may require multiple
+     * origins.
+     *
+     * @generated from protobuf field: string origin = 14;
+     */
+    origin: string;
 }
 /**
  * This message defines attributes for a typical network response. It
@@ -404,7 +413,7 @@ export interface AttributeContext_Response {
      */
     time?: Timestamp;
     /**
-     * The length of time it takes the backend service to fully respond to a
+     * The amount of time it takes the backend service to fully respond to a
      * request. Measured from when the destination service starts to send the
      * request to the backend until when the destination service receives the
      * complete response from the backend.
@@ -450,7 +459,8 @@ export interface AttributeContext_Resource {
      * The type of the resource. The syntax is platform-specific because
      * different platforms define their resources differently.
      *
-     * For Google APIs, the type format must be "{service}/{kind}".
+     * For Google APIs, the type format must be "{service}/{kind}", such as
+     * "pubsub.googleapis.com/Topic".
      *
      * @generated from protobuf field: string type = 3;
      */
@@ -479,7 +489,8 @@ export interface AttributeContext_Resource {
      * may be set by external tools to store and retrieve arbitrary metadata.
      * They are not queryable and should be preserved when modifying objects.
      *
-     * More info: https://kubernetes.io/docs/user-guide/annotations
+     * More info:
+     * https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
      *
      * @generated from protobuf field: map<string, string> annotations = 6;
      */
@@ -881,11 +892,12 @@ class AttributeContext_Request$Type extends MessageType<AttributeContext_Request
             { no: 10, name: "size", kind: "scalar", T: 3 /*ScalarType.INT64*/, L: 0 /*LongType.BIGINT*/ },
             { no: 11, name: "protocol", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
             { no: 12, name: "reason", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
-            { no: 13, name: "auth", kind: "message", T: () => AttributeContext_Auth }
+            { no: 13, name: "auth", kind: "message", T: () => AttributeContext_Auth },
+            { no: 14, name: "origin", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
         ]);
     }
     create(value?: PartialMessage<AttributeContext_Request>): AttributeContext_Request {
-        const message = { id: "", method: "", headers: {}, path: "", host: "", scheme: "", query: "", size: 0n, protocol: "", reason: "" };
+        const message = { id: "", method: "", headers: {}, path: "", host: "", scheme: "", query: "", size: 0n, protocol: "", reason: "", origin: "" };
         globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
         if (value !== undefined)
             reflectionMergePartial<AttributeContext_Request>(this, message, value);
@@ -931,6 +943,9 @@ class AttributeContext_Request$Type extends MessageType<AttributeContext_Request
                     break;
                 case /* google.rpc.context.AttributeContext.Auth auth */ 13:
                     message.auth = AttributeContext_Auth.internalBinaryRead(reader, reader.uint32(), options, message.auth);
+                    break;
+                case /* string origin */ 14:
+                    message.origin = reader.string();
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -996,6 +1011,9 @@ class AttributeContext_Request$Type extends MessageType<AttributeContext_Request
         /* google.rpc.context.AttributeContext.Auth auth = 13; */
         if (message.auth)
             AttributeContext_Auth.internalBinaryWrite(message.auth, writer.tag(13, WireType.LengthDelimited).fork(), options).join();
+        /* string origin = 14; */
+        if (message.origin !== "")
+            writer.tag(14, WireType.LengthDelimited).string(message.origin);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);

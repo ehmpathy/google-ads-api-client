@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,25 +14,29 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/common/policy.proto";
+import "ads/enums/ad_group_ad_primary_status.proto";
+import "ads/enums/ad_group_ad_primary_status_reason.proto";
 import "ads/enums/ad_group_ad_status.proto";
 import "ads/enums/ad_strength.proto";
+import "ads/enums/asset_automation_status.proto";
+import "ads/enums/asset_automation_type.proto";
 import "ads/enums/policy_approval_status.proto";
 import "ads/enums/policy_review_status.proto";
 import "ads/resources/ad.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "AdGroupAdProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the ad group ad resource.
 
@@ -55,7 +59,7 @@ message AdGroupAd {
   ];
 
   // The status of the ad.
-  google.ads.googleads.v11.enums.AdGroupAdStatusEnum.AdGroupAdStatus status = 3;
+  google.ads.googleads.v26.enums.AdGroupAdStatusEnum.AdGroupAdStatus status = 3;
 
   // Immutable. The ad group to which the ad belongs.
   optional string ad_group = 9 [
@@ -68,15 +72,29 @@ message AdGroupAd {
   // Immutable. The ad.
   Ad ad = 5 [(google.api.field_behavior) = IMMUTABLE];
 
+  // The date and time when ad group ad starts serving. This is added on top of
+  // the campaign's start date and time, if present, to further restrict the
+  // duration of an ad group ad. The timestamp is in the customer's time zone
+  // and in "yyyy-MM-dd HH:mm:ss" format. Only supported for some ad types.
+  string start_date_time = 20;
+
+  // The last day and time when ad group ad serves. This is added on top of
+  // the campaign's end date and time, if present, to further restrict the
+  // duration of an ad group ad. The timestamp is in the customer's time zone
+  // and in "yyyy-MM-dd HH:mm:ss" format. Only supported for some ad types.
+  string end_date_time = 21;
+
   // Output only. Policy information for the ad.
-  AdGroupAdPolicySummary policy_summary = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
+  AdGroupAdPolicySummary policy_summary = 6
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. Overall ad strength for this ad group ad.
-  google.ads.googleads.v11.enums.AdStrengthEnum.AdStrength ad_strength = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.AdStrengthEnum.AdStrength ad_strength = 7
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. A list of recommendations to improve the ad strength. For example, a
-  // recommendation could be "Your headlines are a little too similar.
-  // Try adding more distinct headlines.".
+  // Output only. A list of recommendations to improve the ad strength. For
+  // example, a recommendation could be "Try adding a few more unique headlines
+  // or unpinning some assets.".
   repeated string action_items = 13 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. The resource names of labels attached to this ad group ad.
@@ -86,17 +104,50 @@ message AdGroupAd {
       type: "googleads.googleapis.com/AdGroupAdLabel"
     }
   ];
+
+  // Output only. Provides aggregated view into why an ad group ad is not
+  // serving or not serving optimally.
+  google.ads.googleads.v26.enums.AdGroupAdPrimaryStatusEnum
+      .AdGroupAdPrimaryStatus primary_status = 16
+      [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Output only. Provides reasons for why an ad group ad is not serving or not
+  // serving optimally.
+  repeated google.ads.googleads.v26.enums.AdGroupAdPrimaryStatusReasonEnum
+      .AdGroupAdPrimaryStatusReason primary_status_reasons = 17
+      [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Settings that control the types of asset automation. See the
+  // AssetAutomationTypeEnum documentation for the default opt in/out behavior
+  // of each type.
+  repeated AdGroupAdAssetAutomationSetting
+      ad_group_ad_asset_automation_settings = 18;
 }
 
 // Contains policy information for an ad.
 message AdGroupAdPolicySummary {
   // Output only. The list of policy findings for this ad.
-  repeated google.ads.googleads.v11.common.PolicyTopicEntry policy_topic_entries = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
+  repeated google.ads.googleads.v26.common.PolicyTopicEntry
+      policy_topic_entries = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. Where in the review process this ad is.
-  google.ads.googleads.v11.enums.PolicyReviewStatusEnum.PolicyReviewStatus review_status = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.PolicyReviewStatusEnum.PolicyReviewStatus
+      review_status = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. The overall approval status of this ad, calculated based on the status of
-  // its individual policy topic entries.
-  google.ads.googleads.v11.enums.PolicyApprovalStatusEnum.PolicyApprovalStatus approval_status = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Output only. The overall approval status of this ad, calculated based on
+  // the status of its individual policy topic entries.
+  google.ads.googleads.v26.enums.PolicyApprovalStatusEnum.PolicyApprovalStatus
+      approval_status = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+// Asset automation setting for an AdGroupAd.
+message AdGroupAdAssetAutomationSetting {
+  // The asset automation type that this setting configures.
+  optional
+      google.ads.googleads.v26.enums.AssetAutomationTypeEnum.AssetAutomationType
+          asset_automation_type = 1;
+
+  // The opt-in/out status for the specified asset automation type.
+  optional google.ads.googleads.v26.enums.AssetAutomationStatusEnum
+      .AssetAutomationStatus asset_automation_status = 2;
 }

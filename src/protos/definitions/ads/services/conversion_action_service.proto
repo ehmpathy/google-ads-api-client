@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.services;
+package google.ads.googleads.v26.services;
 
 import "ads/enums/response_content_type.proto";
 import "ads/resources/conversion_action.proto";
@@ -25,14 +25,14 @@ import "google/api/resource.proto";
 import "google/protobuf/field_mask.proto";
 import "google/rpc/status.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Services";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/services;services";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Services";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/services;services";
 option java_multiple_files = true;
 option java_outer_classname = "ConversionActionServiceProto";
-option java_package = "com.google.ads.googleads.v11.services";
+option java_package = "com.google.ads.googleads.v26.services";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Services";
-option ruby_package = "Google::Ads::GoogleAds::V11::Services";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Services";
+option ruby_package = "Google::Ads::GoogleAds::V26::Services";
 
 // Proto file describing the Conversion Action service.
 
@@ -61,22 +61,27 @@ service ConversionActionService {
   //   [RequestError]()
   //   [ResourceCountLimitExceededError]()
   //   [StringLengthError]()
-  rpc MutateConversionActions(MutateConversionActionsRequest) returns (MutateConversionActionsResponse) {
+  rpc MutateConversionActions(MutateConversionActionsRequest)
+      returns (MutateConversionActionsResponse) {
     option (google.api.http) = {
-      post: "/v11/customers/{customer_id=*}/conversionActions:mutate"
+      post: "/v26/customers/{customer_id=*}/conversionActions:mutate"
       body: "*"
     };
     option (google.api.method_signature) = "customer_id,operations";
   }
 }
 
-// Request message for [ConversionActionService.MutateConversionActions][google.ads.googleads.v11.services.ConversionActionService.MutateConversionActions].
+// Request message for
+// [ConversionActionService.MutateConversionActions][google.ads.googleads.v26.services.ConversionActionService.MutateConversionActions].
 message MutateConversionActionsRequest {
-  // Required. The ID of the customer whose conversion actions are being modified.
+  // Required. The ID of the customer whose conversion actions are being
+  // modified.
   string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
 
-  // Required. The list of operations to perform on individual conversion actions.
-  repeated ConversionActionOperation operations = 2 [(google.api.field_behavior) = REQUIRED];
+  // Required. The list of operations to perform on individual conversion
+  // actions.
+  repeated ConversionActionOperation operations = 2
+      [(google.api.field_behavior) = REQUIRED];
 
   // If true, successful operations will be carried out and invalid
   // operations will return errors. If false, all operations will be carried
@@ -90,7 +95,8 @@ message MutateConversionActionsRequest {
 
   // The response content type setting. Determines whether the mutable resource
   // or just the resource name should be returned post mutation.
-  google.ads.googleads.v11.enums.ResponseContentTypeEnum.ResponseContentType response_content_type = 5;
+  google.ads.googleads.v26.enums.ResponseContentTypeEnum.ResponseContentType
+      response_content_type = 5;
 }
 
 // A single operation (create, update, remove) on a conversion action.
@@ -102,23 +108,24 @@ message ConversionActionOperation {
   oneof operation {
     // Create operation: No resource name is expected for the new conversion
     // action.
-    google.ads.googleads.v11.resources.ConversionAction create = 1;
+    google.ads.googleads.v26.resources.ConversionAction create = 1;
 
     // Update operation: The conversion action is expected to have a valid
     // resource name.
-    google.ads.googleads.v11.resources.ConversionAction update = 2;
+    google.ads.googleads.v26.resources.ConversionAction update = 2;
 
     // Remove operation: A resource name for the removed conversion action is
     // expected, in this format:
     //
     // `customers/{customer_id}/conversionActions/{conversion_action_id}`
     string remove = 3 [(google.api.resource_reference) = {
-                         type: "googleads.googleapis.com/ConversionAction"
-                       }];
+      type: "googleads.googleapis.com/ConversionAction"
+    }];
   }
 }
 
-// Response message for [ConversionActionService.MutateConversionActions][google.ads.googleads.v11.services.ConversionActionService.MutateConversionActions].
+// Response message for
+// [ConversionActionService.MutateConversionActions][google.ads.googleads.v26.services.ConversionActionService.MutateConversionActions].
 message MutateConversionActionsResponse {
   // Errors that pertain to operation failures in the partial failure mode.
   // Returned only when partial_failure = true and all errors occur inside the
@@ -134,11 +141,11 @@ message MutateConversionActionsResponse {
 message MutateConversionActionResult {
   // Returned for successful operations.
   string resource_name = 1 [(google.api.resource_reference) = {
-                              type: "googleads.googleapis.com/ConversionAction"
-                            }];
+    type: "googleads.googleapis.com/ConversionAction"
+  }];
 
   // The mutated conversion action with only mutable fields after mutate. The
   // field will only be returned when response_content_type is set to
   // "MUTABLE_RESOURCE".
-  google.ads.googleads.v11.resources.ConversionAction conversion_action = 2;
+  google.ads.googleads.v26.resources.ConversionAction conversion_action = 2;
 }

@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/common/bidding.proto";
 import "ads/enums/bidding_strategy_status.proto";
@@ -22,14 +22,14 @@ import "ads/enums/bidding_strategy_type.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "BiddingStrategyProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the BiddingStrategy resource
 
@@ -64,15 +64,18 @@ message BiddingStrategy {
   // Output only. The status of the bidding strategy.
   //
   // This field is read-only.
-  google.ads.googleads.v11.enums.BiddingStrategyStatusEnum.BiddingStrategyStatus status = 15 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.BiddingStrategyStatusEnum.BiddingStrategyStatus
+      status = 15 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. The type of the bidding strategy.
   // Create a bidding strategy by setting the bidding scheme.
   //
   // This field is read-only.
-  google.ads.googleads.v11.enums.BiddingStrategyTypeEnum.BiddingStrategyType type = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.BiddingStrategyTypeEnum.BiddingStrategyType
+      type = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Immutable. The currency used by the bidding strategy (ISO 4217 three-letter code).
+  // Immutable. The currency used by the bidding strategy (ISO 4217 three-letter
+  // code).
   //
   // For bidding strategies in manager customers, this currency can be set on
   // creation and defaults to the manager customer's currency. For serving
@@ -81,7 +84,8 @@ message BiddingStrategy {
   // effective_currency_code field returns the currency used by the strategy.
   string currency_code = 23 [(google.api.field_behavior) = IMMUTABLE];
 
-  // Output only. The currency used by the bidding strategy (ISO 4217 three-letter code).
+  // Output only. The currency used by the bidding strategy (ISO 4217
+  // three-letter code).
   //
   // For bidding strategies in manager customers, this is the currency set by
   // the advertiser when creating the strategy. For serving customers, this is
@@ -90,17 +94,28 @@ message BiddingStrategy {
   // Bidding strategy metrics are reported in this currency.
   //
   // This field is read-only.
-  optional string effective_currency_code = 20 [(google.api.field_behavior) = OUTPUT_ONLY];
+  optional string effective_currency_code = 20
+      [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // ID of the campaign budget that this portfolio bidding strategy
+  // is aligned with. When a portfolio and a campaign budget are aligned, that
+  // means that they are attached to the same set of campaigns. After a bidding
+  // strategy is aligned with a campaign budget, campaigns that are added to the
+  // bidding strategy must also use the aligned campaign budget.
+  int64 aligned_campaign_budget_id = 25;
 
   // Output only. The number of campaigns attached to this bidding strategy.
   //
   // This field is read-only.
-  optional int64 campaign_count = 18 [(google.api.field_behavior) = OUTPUT_ONLY];
+  optional int64 campaign_count = 18
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. The number of non-removed campaigns attached to this bidding strategy.
+  // Output only. The number of non-removed campaigns attached to this bidding
+  // strategy.
   //
   // This field is read-only.
-  optional int64 non_removed_campaign_count = 19 [(google.api.field_behavior) = OUTPUT_ONLY];
+  optional int64 non_removed_campaign_count = 19
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // The bidding scheme.
   //
@@ -109,30 +124,33 @@ message BiddingStrategy {
     // A bidding strategy that raises bids for clicks that seem more likely to
     // lead to a conversion and lowers them for clicks where they seem less
     // likely.
-    google.ads.googleads.v11.common.EnhancedCpc enhanced_cpc = 7;
+    google.ads.googleads.v26.common.EnhancedCpc enhanced_cpc = 7;
 
     // An automated bidding strategy to help get the most conversion value for
     // your campaigns while spending your budget.
-    google.ads.googleads.v11.common.MaximizeConversionValue maximize_conversion_value = 21;
+    google.ads.googleads.v26.common.MaximizeConversionValue
+        maximize_conversion_value = 21;
 
     // An automated bidding strategy to help get the most conversions for your
     // campaigns while spending your budget.
-    google.ads.googleads.v11.common.MaximizeConversions maximize_conversions = 22;
+    google.ads.googleads.v26.common.MaximizeConversions maximize_conversions =
+        22;
 
     // A bidding strategy that sets bids to help get as many conversions as
     // possible at the target cost-per-acquisition (CPA) you set.
-    google.ads.googleads.v11.common.TargetCpa target_cpa = 9;
+    google.ads.googleads.v26.common.TargetCpa target_cpa = 9;
 
     // A bidding strategy that automatically optimizes towards a chosen
     // percentage of impressions.
-    google.ads.googleads.v11.common.TargetImpressionShare target_impression_share = 48;
+    google.ads.googleads.v26.common.TargetImpressionShare
+        target_impression_share = 48;
 
     // A bidding strategy that helps you maximize revenue while averaging a
     // specific target Return On Ad Spend (ROAS).
-    google.ads.googleads.v11.common.TargetRoas target_roas = 11;
+    google.ads.googleads.v26.common.TargetRoas target_roas = 11;
 
     // A bid strategy that sets your bids to help get as many clicks as
     // possible within your budget.
-    google.ads.googleads.v11.common.TargetSpend target_spend = 12;
+    google.ads.googleads.v26.common.TargetSpend target_spend = 12;
   }
 }

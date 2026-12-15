@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,21 +14,21 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/common/text_label.proto";
 import "ads/enums/label_status.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "LabelProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // A label.
 message Label {
@@ -42,9 +42,7 @@ message Label {
   // `customers/{customer_id}/labels/{label_id}`
   string resource_name = 1 [
     (google.api.field_behavior) = IMMUTABLE,
-    (google.api.resource_reference) = {
-      type: "googleads.googleapis.com/Label"
-    }
+    (google.api.resource_reference) = { type: "googleads.googleapis.com/Label" }
   ];
 
   // Output only. ID of the label. Read only.
@@ -58,8 +56,9 @@ message Label {
   optional string name = 7;
 
   // Output only. Status of the label. Read only.
-  google.ads.googleads.v11.enums.LabelStatusEnum.LabelStatus status = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.LabelStatusEnum.LabelStatus status = 4
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // A type of label displaying text on a colored background.
-  google.ads.googleads.v11.common.TextLabel text_label = 5;
+  google.ads.googleads.v26.common.TextLabel text_label = 5;
 }

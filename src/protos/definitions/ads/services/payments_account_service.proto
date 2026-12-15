@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,21 +14,21 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.services;
+package google.ads.googleads.v26.services;
 
 import "ads/resources/payments_account.proto";
 import "google/api/annotations.proto";
 import "google/api/client.proto";
 import "google/api/field_behavior.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Services";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/services;services";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Services";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/services;services";
 option java_multiple_files = true;
 option java_outer_classname = "PaymentsAccountServiceProto";
-option java_package = "com.google.ads.googleads.v11.services";
+option java_package = "com.google.ads.googleads.v26.services";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Services";
-option ruby_package = "Google::Ads::GoogleAds::V11::Services";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Services";
+option ruby_package = "Google::Ads::GoogleAds::V26::Services";
 
 // Proto file describing the payments account service.
 
@@ -50,9 +50,10 @@ service PaymentsAccountService {
   //   [PaymentsAccountError]()
   //   [QuotaError]()
   //   [RequestError]()
-  rpc ListPaymentsAccounts(ListPaymentsAccountsRequest) returns (ListPaymentsAccountsResponse) {
+  rpc ListPaymentsAccounts(ListPaymentsAccountsRequest)
+      returns (ListPaymentsAccountsResponse) {
     option (google.api.http) = {
-      get: "/v11/customers/{customer_id=*}/paymentsAccounts"
+      get: "/v26/customers/{customer_id=*}/paymentsAccounts"
     };
     option (google.api.method_signature) = "customer_id";
   }
@@ -60,12 +61,15 @@ service PaymentsAccountService {
 
 // Request message for fetching all accessible payments accounts.
 message ListPaymentsAccountsRequest {
-  // Required. The ID of the customer to apply the PaymentsAccount list operation to.
+  // Required. The ID of the customer to apply the PaymentsAccount list
+  // operation to.
   string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
 }
 
-// Response message for [PaymentsAccountService.ListPaymentsAccounts][google.ads.googleads.v11.services.PaymentsAccountService.ListPaymentsAccounts].
+// Response message for
+// [PaymentsAccountService.ListPaymentsAccounts][google.ads.googleads.v26.services.PaymentsAccountService.ListPaymentsAccounts].
 message ListPaymentsAccountsResponse {
   // The list of accessible payments accounts.
-  repeated google.ads.googleads.v11.resources.PaymentsAccount payments_accounts = 1;
+  repeated google.ads.googleads.v26.resources.PaymentsAccount
+      payments_accounts = 1;
 }

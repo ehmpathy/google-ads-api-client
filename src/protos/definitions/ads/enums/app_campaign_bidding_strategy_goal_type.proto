@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.enums;
+package google.ads.googleads.v26.enums;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Enums";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/enums;enums";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Enums";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/enums;enums";
 option java_multiple_files = true;
 option java_outer_classname = "AppCampaignBiddingStrategyGoalTypeProto";
-option java_package = "com.google.ads.googleads.v11.enums";
+option java_package = "com.google.ads.googleads.v26.enums";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Enums";
-option ruby_package = "Google::Ads::GoogleAds::V11::Enums";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Enums";
+option ruby_package = "Google::Ads::GoogleAds::V26::Enums";
 
 // Proto file describing App Campaign bidding strategy goal types.
 
@@ -62,7 +62,14 @@ message AppCampaignBiddingStrategyGoalTypeEnum {
 
     // Aim to maximize installation of the app without target cost-per-install.
     OPTIMIZE_INSTALLS_WITHOUT_TARGET_INSTALL_COST = 7;
+
+    // Aim to maximize the selected in-app conversion's volume while spending
+    // the full budget. No advertiser-specific target CPA.
+    OPTIMIZE_IN_APP_CONVERSIONS_WITHOUT_TARGET_CPA = 8;
+
+    // Aim to maximize total conversion value, such as install and selected
+    // in-app conversions, while spending the full budget. No
+    // advertiser-specified target ROAS.
+    OPTIMIZE_TOTAL_VALUE_WITHOUT_TARGET_ROAS = 9;
   }
-
-
 }

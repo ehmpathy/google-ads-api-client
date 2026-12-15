@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.errors;
+package google.ads.googleads.v26.errors;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Errors";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/errors;errors";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Errors";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/errors;errors";
 option java_multiple_files = true;
 option java_outer_classname = "AssetGroupListingGroupFilterErrorProto";
-option java_package = "com.google.ads.googleads.v11.errors";
+option java_package = "com.google.ads.googleads.v26.errors";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Errors";
-option ruby_package = "Google::Ads::GoogleAds::V11::Errors";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Errors";
+option ruby_package = "Google::Ads::GoogleAds::V26::Errors";
 
 // Proto file describing asset group asset errors.
 
@@ -77,7 +77,42 @@ message AssetGroupListingGroupFilterErrorEnum {
 
     // Dimension can't subdivide everything-else node in its own hierarchy.
     CANNOT_REFINE_HIERARCHICAL_EVERYTHING_ELSE = 14;
+
+    // This dimension type is not allowed in this context.
+    DIMENSION_TYPE_NOT_ALLOWED = 15;
+
+    // All the webpage filters under an AssetGroup should be distinct.
+    DUPLICATE_WEBPAGE_FILTER_UNDER_ASSET_GROUP = 16;
+
+    // Filter of the listing source type is not allowed in the context.
+    LISTING_SOURCE_NOT_ALLOWED = 17;
+
+    // Exclusion filters are not allowed in the context.
+    FILTER_EXCLUSION_NOT_ALLOWED = 18;
+
+    // All the filters under an AssetGroup should have the same listing source.
+    MULTIPLE_LISTING_SOURCES = 19;
+
+    // All the conditions in a webpage needs to be of same type.
+    MULTIPLE_WEBPAGE_CONDITION_TYPES_NOT_ALLOWED = 20;
+
+    // All the webpage types of the filters under an AssetGroup should be of
+    // same type. Example: All the webpage types can be of type custom_label or
+    // url_contains but not both.
+    MULTIPLE_WEBPAGE_TYPES_PER_ASSET_GROUP = 21;
+
+    // All page feed filter nodes are root nodes and they can't have a parent.
+    PAGE_FEED_FILTER_HAS_PARENT = 22;
+
+    // There cannot be more than one mutate operation per request that targets a
+    // single asset group listing group filter.
+    MULTIPLE_OPERATIONS_ON_ONE_NODE = 23;
+
+    // The tree is in an invalid state in the database. Any changes that don't
+    // fix its issues will fail validation.
+    TREE_WAS_INVALID_BEFORE_MUTATION = 24;
+
+    // The shared set type is not supported for RetailFilterBundle.
+    RETAIL_INVALID_SHARED_SET_TYPE = 25;
   }
-
-
 }

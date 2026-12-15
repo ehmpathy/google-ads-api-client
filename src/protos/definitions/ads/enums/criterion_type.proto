@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.enums;
+package google.ads.googleads.v26.enums;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Enums";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/enums;enums";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Enums";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/enums;enums";
 option java_multiple_files = true;
 option java_outer_classname = "CriterionTypeProto";
-option java_package = "com.google.ads.googleads.v11.enums";
+option java_package = "com.google.ads.googleads.v26.enums";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Enums";
-option ruby_package = "Google::Ads::GoogleAds::V11::Enums";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Enums";
+option ruby_package = "Google::Ads::GoogleAds::V26::Enums";
 
 // Proto file describing criteria types.
 
@@ -138,7 +138,49 @@ message CriterionTypeEnum {
 
     // Audience
     AUDIENCE = 35;
+
+    // Negative Keyword List
+    NEGATIVE_KEYWORD_LIST = 36;
+
+    // Local Services Ads Service ID.
+    LOCAL_SERVICE_ID = 37;
+
+    // Search Theme.
+    SEARCH_THEME = 38;
+
+    // Brand
+    BRAND = 39;
+
+    // Brand List
+    BRAND_LIST = 40;
+
+    // Life Event
+    LIFE_EVENT = 41;
+
+    // Webpage List
+    WEBPAGE_LIST = 42;
+
+    // Video lineup
+    VIDEO_LINEUP = 43;
+
+    // Placement List
+    PLACEMENT_LIST = 44;
+
+    // A list of rules for item groups in Vertical Ads.
+    VERTICAL_ADS_ITEM_GROUP_RULE_LIST = 45;
+
+    // A rule for an item group in Vertical Ads.
+    VERTICAL_ADS_ITEM_GROUP_RULE = 46;
+
+    // A bid for a Vertical Ads item.
+    VERTICAL_ADS_ITEM_BID = 47;
+
+    // Retail Filter Bundle for linking a retail filter shared set to an ad
+    // group.
+    RETAIL_FILTER_BUNDLE = 180;
+
+    // Retail Filter for defining individual tag rules or expressions within a
+    // shared set.
+    RETAIL_FILTER = 181;
   }
-
-
 }

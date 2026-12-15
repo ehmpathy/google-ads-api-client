@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/metric.proto" (package "google.api", syntax proto3)
 // tslint:disable
 //
-// Copyright 2015 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -219,9 +219,10 @@ export interface MetricDescriptor {
     /**
      * Read-only. If present, then a [time
      * series][google.monitoring.v3.TimeSeries], which is identified partially by
-     * a metric type and a [MonitoredResourceDescriptor][google.api.MonitoredResourceDescriptor], that is associated
-     * with this metric type can only be associated with one of the monitored
-     * resource types listed here.
+     * a metric type and a
+     * [MonitoredResourceDescriptor][google.api.MonitoredResourceDescriptor], that
+     * is associated with this metric type can only be associated with one of the
+     * monitored resource types listed here.
      *
      * @generated from protobuf field: repeated string monitored_resource_types = 13;
      */
@@ -234,7 +235,9 @@ export interface MetricDescriptor {
  */
 export interface MetricDescriptor_MetricDescriptorMetadata {
     /**
-     * Deprecated. Must use the [MetricDescriptor.launch_stage][google.api.MetricDescriptor.launch_stage] instead.
+     * Deprecated. Must use the
+     * [MetricDescriptor.launch_stage][google.api.MetricDescriptor.launch_stage]
+     * instead.
      *
      * @deprecated
      * @generated from protobuf field: google.api.LaunchStage launch_stage = 1 [deprecated = true];
@@ -257,6 +260,43 @@ export interface MetricDescriptor_MetricDescriptorMetadata {
      * @generated from protobuf field: google.protobuf.Duration ingest_delay = 3;
      */
     ingestDelay?: Duration;
+    /**
+     * The scope of the timeseries data of the metric.
+     *
+     * @generated from protobuf field: repeated google.api.MetricDescriptor.MetricDescriptorMetadata.TimeSeriesResourceHierarchyLevel time_series_resource_hierarchy_level = 4;
+     */
+    timeSeriesResourceHierarchyLevel: MetricDescriptor_MetricDescriptorMetadata_TimeSeriesResourceHierarchyLevel[];
+}
+/**
+ * The resource hierarchy level of the timeseries data of a metric.
+ *
+ * @generated from protobuf enum google.api.MetricDescriptor.MetricDescriptorMetadata.TimeSeriesResourceHierarchyLevel
+ */
+export enum MetricDescriptor_MetricDescriptorMetadata_TimeSeriesResourceHierarchyLevel {
+    /**
+     * Do not use this default value.
+     *
+     * @generated from protobuf enum value: TIME_SERIES_RESOURCE_HIERARCHY_LEVEL_UNSPECIFIED = 0;
+     */
+    TIME_SERIES_RESOURCE_HIERARCHY_LEVEL_UNSPECIFIED = 0,
+    /**
+     * Scopes a metric to a project.
+     *
+     * @generated from protobuf enum value: PROJECT = 1;
+     */
+    PROJECT = 1,
+    /**
+     * Scopes a metric to an organization.
+     *
+     * @generated from protobuf enum value: ORGANIZATION = 2;
+     */
+    ORGANIZATION = 2,
+    /**
+     * Scopes a metric to a folder.
+     *
+     * @generated from protobuf enum value: FOLDER = 3;
+     */
+    FOLDER = 3
 }
 /**
  * The kind of measurement. It describes how the data is reported.
@@ -354,8 +394,9 @@ export enum MetricDescriptor_ValueType {
  */
 export interface Metric {
     /**
-     * An existing metric type, see [google.api.MetricDescriptor][google.api.MetricDescriptor].
-     * For example, `custom.googleapis.com/invoice/paid/amount`.
+     * An existing metric type, see
+     * [google.api.MetricDescriptor][google.api.MetricDescriptor]. For example,
+     * `custom.googleapis.com/invoice/paid/amount`.
      *
      * @generated from protobuf field: string type = 3;
      */
@@ -493,11 +534,12 @@ class MetricDescriptor_MetricDescriptorMetadata$Type extends MessageType<MetricD
         super("google.api.MetricDescriptor.MetricDescriptorMetadata", [
             { no: 1, name: "launch_stage", kind: "enum", T: () => ["google.api.LaunchStage", LaunchStage] },
             { no: 2, name: "sample_period", kind: "message", T: () => Duration },
-            { no: 3, name: "ingest_delay", kind: "message", T: () => Duration }
+            { no: 3, name: "ingest_delay", kind: "message", T: () => Duration },
+            { no: 4, name: "time_series_resource_hierarchy_level", kind: "enum", repeat: 1 /*RepeatType.PACKED*/, T: () => ["google.api.MetricDescriptor.MetricDescriptorMetadata.TimeSeriesResourceHierarchyLevel", MetricDescriptor_MetricDescriptorMetadata_TimeSeriesResourceHierarchyLevel] }
         ]);
     }
     create(value?: PartialMessage<MetricDescriptor_MetricDescriptorMetadata>): MetricDescriptor_MetricDescriptorMetadata {
-        const message = { launchStage: 0 };
+        const message = { launchStage: 0, timeSeriesResourceHierarchyLevel: [] };
         globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
         if (value !== undefined)
             reflectionMergePartial<MetricDescriptor_MetricDescriptorMetadata>(this, message, value);
@@ -516,6 +558,13 @@ class MetricDescriptor_MetricDescriptorMetadata$Type extends MessageType<MetricD
                     break;
                 case /* google.protobuf.Duration ingest_delay */ 3:
                     message.ingestDelay = Duration.internalBinaryRead(reader, reader.uint32(), options, message.ingestDelay);
+                    break;
+                case /* repeated google.api.MetricDescriptor.MetricDescriptorMetadata.TimeSeriesResourceHierarchyLevel time_series_resource_hierarchy_level */ 4:
+                    if (wireType === WireType.LengthDelimited)
+                        for (let e = reader.int32() + reader.pos; reader.pos < e;)
+                            message.timeSeriesResourceHierarchyLevel.push(reader.int32());
+                    else
+                        message.timeSeriesResourceHierarchyLevel.push(reader.int32());
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -538,6 +587,13 @@ class MetricDescriptor_MetricDescriptorMetadata$Type extends MessageType<MetricD
         /* google.protobuf.Duration ingest_delay = 3; */
         if (message.ingestDelay)
             Duration.internalBinaryWrite(message.ingestDelay, writer.tag(3, WireType.LengthDelimited).fork(), options).join();
+        /* repeated google.api.MetricDescriptor.MetricDescriptorMetadata.TimeSeriesResourceHierarchyLevel time_series_resource_hierarchy_level = 4; */
+        if (message.timeSeriesResourceHierarchyLevel.length) {
+            writer.tag(4, WireType.LengthDelimited).fork();
+            for (let i = 0; i < message.timeSeriesResourceHierarchyLevel.length; i++)
+                writer.int32(message.timeSeriesResourceHierarchyLevel[i]);
+            writer.join();
+        }
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);

@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,22 +14,25 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
+import "ads/common/asset_policy.proto";
 import "ads/enums/asset_field_type.proto";
+import "ads/enums/asset_link_primary_status.proto";
+import "ads/enums/asset_link_primary_status_reason.proto";
 import "ads/enums/asset_link_status.proto";
 import "ads/enums/asset_source.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "CustomerAssetProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the CustomerAsset resource.
 
@@ -55,20 +58,41 @@ message CustomerAsset {
   string asset = 2 [
     (google.api.field_behavior) = REQUIRED,
     (google.api.field_behavior) = IMMUTABLE,
-    (google.api.resource_reference) = {
-      type: "googleads.googleapis.com/Asset"
-    }
+    (google.api.resource_reference) = { type: "googleads.googleapis.com/Asset" }
   ];
 
   // Required. Immutable. Role that the asset takes for the customer link.
-  google.ads.googleads.v11.enums.AssetFieldTypeEnum.AssetFieldType field_type = 3 [
-    (google.api.field_behavior) = REQUIRED,
-    (google.api.field_behavior) = IMMUTABLE
-  ];
+  google.ads.googleads.v26.enums.AssetFieldTypeEnum.AssetFieldType field_type =
+      3 [
+        (google.api.field_behavior) = REQUIRED,
+        (google.api.field_behavior) = IMMUTABLE
+      ];
 
   // Output only. Source of the customer asset link.
-  google.ads.googleads.v11.enums.AssetSourceEnum.AssetSource source = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.AssetSourceEnum.AssetSource source = 5
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Status of the customer asset.
-  google.ads.googleads.v11.enums.AssetLinkStatusEnum.AssetLinkStatus status = 4;
+  google.ads.googleads.v26.enums.AssetLinkStatusEnum.AssetLinkStatus status = 4;
+
+  // Output only. Provides the PrimaryStatus of this asset link.
+  // Primary status is meant essentially to differentiate between the plain
+  // "status" field, which has advertiser set values of enabled, paused, or
+  // removed.  The primary status takes into account other signals (for assets
+  // its mainly policy and quality approvals) to come up with a more
+  // comprehensive status to indicate its serving state.
+  google.ads.googleads.v26.enums.AssetLinkPrimaryStatusEnum
+      .AssetLinkPrimaryStatus primary_status = 6
+      [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Output only. Provides the details of the primary status and its associated
+  // reasons.
+  repeated google.ads.googleads.v26.common.AssetLinkPrimaryStatusDetails
+      primary_status_details = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Output only. Provides a list of reasons for why an asset is not serving or
+  // not serving at full capacity.
+  repeated google.ads.googleads.v26.enums.AssetLinkPrimaryStatusReasonEnum
+      .AssetLinkPrimaryStatusReason primary_status_reasons = 8
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 }

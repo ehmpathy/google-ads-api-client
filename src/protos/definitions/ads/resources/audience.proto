@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,21 +14,22 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/common/audiences.proto";
+import "ads/enums/audience_scope.proto";
 import "ads/enums/audience_status.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "AudienceProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the Audience resource.
 
@@ -58,19 +59,39 @@ message Audience {
 
   // Output only. Status of this audience. Indicates whether the audience
   // is enabled or removed.
-  google.ads.googleads.v11.enums.AudienceStatusEnum.AudienceStatus status = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.AudienceStatusEnum.AudienceStatus status = 3
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Required. Name of the audience. It should be unique across all
-  // audiences. It must have a minimum length of 1 and
-  // maximum length of 255.
-  string name = 4 [(google.api.field_behavior) = REQUIRED];
+  // Name of the audience. It should be unique across all audiences within the
+  // account. It must have a minimum length of 1 and maximum length of 255.
+  // Required when scope is not set or is set to CUSTOMER. Cannot be set or
+  // updated when scope is ASSET_GROUP.
+  optional string name = 10;
 
   // Description of this audience.
   string description = 5;
 
   // Positive dimensions specifying the audience composition.
-  repeated google.ads.googleads.v11.common.AudienceDimension dimensions = 6;
+  repeated google.ads.googleads.v26.common.AudienceDimension dimensions = 6;
 
   // Negative dimension specifying the audience composition.
-  google.ads.googleads.v11.common.AudienceExclusionDimension exclusion_dimension = 7;
+  google.ads.googleads.v26.common.AudienceExclusionDimension
+      exclusion_dimension = 7;
+
+  // Defines the scope this audience can be used in. By default, the scope is
+  // CUSTOMER. Audiences can be created with a scope of ASSET_GROUP for
+  // exclusive use by a single asset_group. Scope may change from ASSET_GROUP to
+  // CUSTOMER but not from CUSTOMER to ASSET_GROUP.
+  google.ads.googleads.v26.enums.AudienceScopeEnum.AudienceScope scope = 8;
+
+  // Immutable. The asset group that this audience is scoped under. Must be set
+  // if and only if scope is ASSET_GROUP. Immutable after creation. If an
+  // audience with ASSET_GROUP scope is upgraded to CUSTOMER scope, this field
+  // will automatically be cleared.
+  string asset_group = 9 [
+    (google.api.field_behavior) = IMMUTABLE,
+    (google.api.resource_reference) = {
+      type: "googleads.googleapis.com/AssetGroup"
+    }
+  ];
 }

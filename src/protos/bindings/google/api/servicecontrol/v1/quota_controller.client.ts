@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/servicecontrol/v1/quota_controller.proto" (package "google.api.servicecontrol.v1", syntax proto3)
 // tslint:disable
 //
-// Copyright 2021 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import type { AllocateQuotaRequest } from "./quota_controller";
 import type { UnaryCall } from "@protobuf-ts/runtime-rpc";
 import type { RpcOptions } from "@protobuf-ts/runtime-rpc";
 /**
- * [Google Quota Control API](/service-control/overview)
+ * [Google Quota Control API](https://cloud.google.com/service-control/overview)
  *
  * Allows clients to allocate and release quota against a [managed
  * service](https://cloud.google.com/service-management/reference/rpc/google.api/servicemanagement.v1#google.api.servicemanagement.v1.ManagedService).
@@ -51,7 +51,7 @@ export interface IQuotaControllerClient {
     allocateQuota(input: AllocateQuotaRequest, options?: RpcOptions): UnaryCall<AllocateQuotaRequest, AllocateQuotaResponse>;
 }
 /**
- * [Google Quota Control API](/service-control/overview)
+ * [Google Quota Control API](https://cloud.google.com/service-control/overview)
  *
  * Allows clients to allocate and release quota against a [managed
  * service](https://cloud.google.com/service-management/reference/rpc/google.api/servicemanagement.v1#google.api.servicemanagement.v1.ManagedService).

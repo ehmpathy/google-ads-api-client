@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,30 +14,31 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.common;
+package google.ads.googleads.v26.common;
 
 import "ads/enums/tracking_code_page_format.proto";
 import "ads/enums/tracking_code_type.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Common";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/common;common";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Common";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/common;common";
 option java_multiple_files = true;
 option java_outer_classname = "TagSnippetProto";
-option java_package = "com.google.ads.googleads.v11.common";
+option java_package = "com.google.ads.googleads.v26.common";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Common";
-option ruby_package = "Google::Ads::GoogleAds::V11::Common";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Common";
+option ruby_package = "Google::Ads::GoogleAds::V26::Common";
 
 // Proto file describing TagSnippet
 
 // The site tag and event snippet pair for a TrackingCodeType.
 message TagSnippet {
   // The type of the generated tag snippets for tracking conversions.
-  google.ads.googleads.v11.enums.TrackingCodeTypeEnum.TrackingCodeType type = 1;
+  google.ads.googleads.v26.enums.TrackingCodeTypeEnum.TrackingCodeType type = 1;
 
   // The format of the web page where the tracking tag and snippet will be
   // installed, for example, HTML.
-  google.ads.googleads.v11.enums.TrackingCodePageFormatEnum.TrackingCodePageFormat page_format = 2;
+  google.ads.googleads.v26.enums.TrackingCodePageFormatEnum
+      .TrackingCodePageFormat page_format = 2;
 
   // The site tag that adds visitors to your basic remarketing lists and sets
   // new cookies on your domain.

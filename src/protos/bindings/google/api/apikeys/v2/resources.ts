@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/apikeys/v2/resources.proto" (package "google.api.apikeys.v2", syntax proto3)
 // tslint:disable
 //
-// Copyright 2022 Google LLC
+// Copyright 2025 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -81,8 +81,8 @@ export interface Key {
      */
     updateTime?: Timestamp;
     /**
-     * Output only. A timestamp when this key was deleted. If the resource is not deleted,
-     * this must be empty.
+     * Output only. A timestamp when this key was deleted. If the resource is not
+     * deleted, this must be empty.
      *
      * @generated from protobuf field: google.protobuf.Timestamp delete_time = 7;
      */
@@ -104,10 +104,10 @@ export interface Key {
      */
     restrictions?: Restrictions;
     /**
-     * Output only. A checksum computed by the server based on the current value of the Key
-     * resource. This may be sent on update and delete requests to ensure the
-     * client has an up-to-date value before proceeding.
-     * See https://google.aip.dev/154.
+     * Output only. A checksum computed by the server based on the current value
+     * of the Key resource. This may be sent on update and delete requests to
+     * ensure the client has an up-to-date value before proceeding. See
+     * https://google.aip.dev/154.
      *
      * @generated from protobuf field: string etag = 11;
      */

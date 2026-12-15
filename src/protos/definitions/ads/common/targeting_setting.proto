@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,18 +14,18 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.common;
+package google.ads.googleads.v26.common;
 
 import "ads/enums/targeting_dimension.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Common";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/common;common";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Common";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/common;common";
 option java_multiple_files = true;
 option java_outer_classname = "TargetingSettingProto";
-option java_package = "com.google.ads.googleads.v11.common";
+option java_package = "com.google.ads.googleads.v26.common";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Common";
-option ruby_package = "Google::Ads::GoogleAds::V11::Common";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Common";
+option ruby_package = "Google::Ads::GoogleAds::V26::Common";
 
 // Proto file describing TargetingSetting
 
@@ -47,7 +47,8 @@ message TargetingSetting {
 // The list of per-targeting-dimension targeting settings.
 message TargetRestriction {
   // The targeting dimension that these settings apply to.
-  google.ads.googleads.v11.enums.TargetingDimensionEnum.TargetingDimension targeting_dimension = 1;
+  google.ads.googleads.v26.enums.TargetingDimensionEnum.TargetingDimension
+      targeting_dimension = 1;
 
   // Indicates whether to restrict your ads to show only for the criteria you
   // have selected for this targeting_dimension, or to target all values for

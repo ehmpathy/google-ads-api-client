@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/serviceusage/v1/resources.proto" (package "google.api.serviceusage.v1", syntax proto3)
 // tslint:disable
 //
-// Copyright 2021 Google LLC
+// Copyright 2025 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -136,7 +136,8 @@ export interface ServiceConfig {
     endpoints: Endpoint[];
     /**
      * Defines the monitored resources used by this service. This is required
-     * by the [Service.monitoring][google.api.Service.monitoring] and [Service.logging][google.api.Service.logging] configurations.
+     * by the [Service.monitoring][google.api.Service.monitoring] and
+     * [Service.logging][google.api.Service.logging] configurations.
      *
      * @generated from protobuf field: repeated google.api.MonitoredResourceDescriptor monitored_resources = 25;
      */
@@ -199,7 +200,7 @@ class Service$Type extends MessageType<Service> {
             { no: 5, name: "parent", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
             { no: 2, name: "config", kind: "message", T: () => ServiceConfig },
             { no: 4, name: "state", kind: "enum", T: () => ["google.api.serviceusage.v1.State", State] }
-        ]);
+        ], { "google.api.resource": { type: "serviceusage.googleapis.com/Service", pattern: ["projects/{project}/services/{service}", "folders/{folder}/services/{service}", "organizations/{organization}/services/{service}"] } });
     }
     create(value?: PartialMessage<Service>): Service {
         const message = { name: "", parent: "", state: 0 };

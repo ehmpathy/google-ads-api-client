@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.errors;
+package google.ads.googleads.v26.errors;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Errors";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/errors;errors";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Errors";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/errors;errors";
 option java_multiple_files = true;
 option java_outer_classname = "CampaignConversionGoalErrorProto";
-option java_package = "com.google.ads.googleads.v11.errors";
+option java_package = "com.google.ads.googleads.v26.errors";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Errors";
-option ruby_package = "Google::Ads::GoogleAds::V11::Errors";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Errors";
+option ruby_package = "Google::Ads::GoogleAds::V26::Errors";
 
 // Proto file describing campaign conversion goal errors.
 
@@ -39,7 +39,20 @@ message CampaignConversionGoalErrorEnum {
 
     // Campaign is managed by Search Ads 360 but uses Unified Goal.
     CANNOT_USE_CAMPAIGN_GOAL_FOR_SEARCH_ADS_360_MANAGED_CAMPAIGN = 2;
+
+    // Performance Max campaign cannot use an included store sale campaign goal.
+    CANNOT_USE_STORE_SALE_GOAL_FOR_PERFORMANCE_MAX_CAMPAIGN = 3;
+
+    // Local Services conversion goals cannot be unlinked from a Local Services
+    // Performance Max campaign.
+    CANNOT_UNLINK_LOCAL_SERVICES_GOAL_FROM_LOCAL_SERVICES_CAMPAIGN = 4;
+
+    // Non-Local Services conversion goals are not allowed for a Local Services
+    // Performance Max campaign.
+    GOAL_NOT_ALLOWED_FOR_LOCAL_SERVICES_CAMPAIGN = 5;
+
+    // Local Services conversion goals cannot be used on a non-Local Services
+    // campaign.
+    LOCAL_SERVICES_GOAL_NOT_ALLOWED_FOR_NON_LOCAL_SERVICES_CAMPAIGN = 6;
   }
-
-
 }

@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.common;
+package google.ads.googleads.v26.common;
 
 import "ads/common/dates.proto";
 import "ads/enums/device.proto";
@@ -23,23 +23,23 @@ import "ads/enums/keyword_plan_competition_level.proto";
 import "ads/enums/keyword_plan_concept_group_type.proto";
 import "ads/enums/month_of_year.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Common";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/common;common";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Common";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/common;common";
 option java_multiple_files = true;
 option java_outer_classname = "KeywordPlanCommonProto";
-option java_package = "com.google.ads.googleads.v11.common";
+option java_package = "com.google.ads.googleads.v26.common";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Common";
-option ruby_package = "Google::Ads::GoogleAds::V11::Common";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Common";
+option ruby_package = "Google::Ads::GoogleAds::V26::Common";
 
 // Proto file describing Keyword Planner messages.
 
 // Historical metrics specific to the targeting options selected.
-// Targeting options include geographies, network, etc.
+// Targeting options include geographies, network, and so on.
 // Refer to https://support.google.com/google-ads/answer/3022575 for more
 // details.
 message KeywordPlanHistoricalMetrics {
-  // Approximate number of monthly searches on this query averaged
+  // Approximate number of monthly searches on this query, averaged
   // for the past 12 months.
   optional int64 avg_monthly_searches = 7;
 
@@ -47,7 +47,8 @@ message KeywordPlanHistoricalMetrics {
   repeated MonthlySearchVolume monthly_search_volumes = 6;
 
   // The competition level for the query.
-  google.ads.googleads.v11.enums.KeywordPlanCompetitionLevelEnum.KeywordPlanCompetitionLevel competition = 2;
+  google.ads.googleads.v26.enums.KeywordPlanCompetitionLevelEnum
+      .KeywordPlanCompetitionLevel competition = 2;
 
   // The competition index for the query in the range [0, 100].
   // Shows how competitive ad placement is for a keyword.
@@ -68,18 +69,15 @@ message KeywordPlanHistoricalMetrics {
 
 // Historical metrics options.
 message HistoricalMetricsOptions {
-  // The year month range for historical metrics. If not specified the searches
-  // will be returned for past 12 months.
-  // Searches data is available for the past 4 years. If the search volume is
+  // The year month range for historical metrics. If not specified, metrics
+  // for the past 12 months are returned.
+  // Search metrics are available for the past 4 years. If the search volume is
   // not available for the entire year_month_range provided, the subset of the
-  // year month range for which search volume is available will be returned.
+  // year month range for which search volume is available are returned.
   optional YearMonthRange year_month_range = 1;
 
   // Indicates whether to include average cost per click value.
-  // Average CPC is a legacy value that will be removed and replaced in the
-  // future, and as such we are including it as an optioanl value so clients
-  // only use it when strictly necessary and to better track clients that use
-  // this value.
+  // Average CPC is provided only for legacy support.
   bool include_average_cpc = 2;
 }
 
@@ -89,7 +87,7 @@ message MonthlySearchVolume {
   optional int64 year = 4;
 
   // The month of the search volume.
-  google.ads.googleads.v11.enums.MonthOfYearEnum.MonthOfYear month = 2;
+  google.ads.googleads.v26.enums.MonthOfYearEnum.MonthOfYear month = 2;
 
   // Approximate number of searches for the month.
   // A null value indicates the search volume is unavailable for
@@ -100,7 +98,8 @@ message MonthlySearchVolume {
 // The aggregate metrics specification of the request.
 message KeywordPlanAggregateMetrics {
   // The list of aggregate metrics to fetch data.
-  repeated google.ads.googleads.v11.enums.KeywordPlanAggregateMetricTypeEnum.KeywordPlanAggregateMetricType aggregate_metric_types = 1;
+  repeated google.ads.googleads.v26.enums.KeywordPlanAggregateMetricTypeEnum
+      .KeywordPlanAggregateMetricType aggregate_metric_types = 1;
 }
 
 // The aggregated historical metrics for keyword plan keywords.
@@ -117,13 +116,13 @@ message KeywordPlanAggregateMetricResults {
 // The total searches for the device type during the specified time period.
 message KeywordPlanDeviceSearches {
   // The device type.
-  google.ads.googleads.v11.enums.DeviceEnum.Device device = 1;
+  google.ads.googleads.v26.enums.DeviceEnum.Device device = 1;
 
   // The total searches for the device.
   optional int64 search_count = 2;
 }
 
-// The Annotations for the Keyword plan keywords.
+// The annotations for the keyword plan keywords.
 message KeywordAnnotations {
   // The list of concepts for the keyword.
   repeated KeywordConcept concepts = 1;
@@ -144,5 +143,6 @@ message ConceptGroup {
   string name = 1;
 
   // The concept group type.
-  google.ads.googleads.v11.enums.KeywordPlanConceptGroupTypeEnum.KeywordPlanConceptGroupType type = 2;
+  google.ads.googleads.v26.enums.KeywordPlanConceptGroupTypeEnum
+      .KeywordPlanConceptGroupType type = 2;
 }

@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/expr/v1alpha1/syntax.proto" (package "google.api.expr.v1alpha1", syntax proto3)
 // tslint:disable
 //
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -56,16 +56,18 @@ export interface ParsedExpr {
  * Expressions are abstractly represented as a collection of identifiers,
  * select statements, function calls, literals, and comprehensions. All
  * operators with the exception of the '.' operator are modelled as function
- * calls. This makes it easy to represent new operators into the existing AST.
+ * calls. This makes it easy to represent new operators in the existing AST.
  *
- * All references within expressions must resolve to a [Decl][google.api.expr.v1alpha1.Decl] provided at
- * type-check for an expression to be valid. A reference may either be a bare
- * identifier `name` or a qualified identifier `google.api.name`. References
- * may either refer to a value or a function declaration.
+ * All references within expressions must resolve to a
+ * [Decl][google.api.expr.v1alpha1.Decl] provided at type-check for an
+ * expression to be valid. A reference may either be a bare identifier `name` or
+ * a qualified identifier `google.api.name`. References may refer to either a
+ * value or a function declaration.
  *
  * For example, the expression `google.api.name.startsWith('expr')` references
- * the declaration `google.api.name` within a [Expr.Select][google.api.expr.v1alpha1.Expr.Select] expression, and
- * the function declaration `startsWith`.
+ * the declaration `google.api.name` within a
+ * [Expr.Select][google.api.expr.v1alpha1.Expr.Select] expression, and the
+ * function declaration `startsWith`.
  *
  * @generated from protobuf message google.api.expr.v1alpha1.Expr
  */
@@ -73,7 +75,7 @@ export interface Expr {
     /**
      * Required. An id assigned to this node by the parser which is unique in a
      * given expression tree. This is used to associate type information and other
-     * attributes to a node in the parse tree.
+     * attributes with a node in the parse tree.
      *
      * @generated from protobuf field: int64 id = 2;
      */
@@ -151,7 +153,8 @@ export interface Expr_Ident {
      * Required. Holds a single, unqualified identifier, possibly preceded by a
      * '.'.
      *
-     * Qualified names are represented by the [Expr.Select][google.api.expr.v1alpha1.Expr.Select] expression.
+     * Qualified names are represented by the
+     * [Expr.Select][google.api.expr.v1alpha1.Expr.Select] expression.
      *
      * @generated from protobuf field: string name = 1;
      */
@@ -199,7 +202,7 @@ export interface Expr_Select {
  */
 export interface Expr_Call {
     /**
-     * The target of an method call-style expression. For example, `x` in
+     * The target of a method call-style expression. For example, `x` in
      * `x.f()`.
      *
      * @generated from protobuf field: google.api.expr.v1alpha1.Expr target = 1;
@@ -221,7 +224,7 @@ export interface Expr_Call {
 /**
  * A list creation expression.
  *
- * Lists may either be homogenous, e.g. `[1, 2, 3]`, or heterogeneous, e.g.
+ * Lists may either be homogeneous, e.g. `[1, 2, 3]`, or heterogeneous, e.g.
  * `dyn([1, 'hello', 2.0])`
  *
  * @generated from protobuf message google.api.expr.v1alpha1.Expr.CreateList
@@ -233,6 +236,17 @@ export interface Expr_CreateList {
      * @generated from protobuf field: repeated google.api.expr.v1alpha1.Expr elements = 1;
      */
     elements: Expr[];
+    /**
+     * The indices within the elements list which are marked as optional
+     * elements.
+     *
+     * When an optional-typed value is present, the value it contains
+     * is included in the list. If the optional-typed value is absent, the list
+     * element is omitted from the CreateList result.
+     *
+     * @generated from protobuf field: repeated int32 optional_indices = 2;
+     */
+    optionalIndices: number[];
 }
 /**
  * A map or message creation expression.
@@ -245,7 +259,7 @@ export interface Expr_CreateList {
  */
 export interface Expr_CreateStruct {
     /**
-     * The type name of the message to be created, empty when creating map
+     * The type name of the message to be created; empty when creating map
      * literals.
      *
      * @generated from protobuf field: string message_name = 1;
@@ -267,7 +281,7 @@ export interface Expr_CreateStruct_Entry {
     /**
      * Required. An id assigned to this node by the parser which is unique
      * in a given expression tree. This is used to associate type
-     * information and other attributes to the node.
+     * information and other attributes with the node.
      *
      * @generated from protobuf field: int64 id = 1;
      */
@@ -335,21 +349,61 @@ export interface Expr_CreateStruct_Entry {
  *
  * The `has(m.x)` macro tests whether the property `x` is present in struct
  * `m`. The semantics of this macro depend on the type of `m`. For proto2
- * messages `has(m.x)` is defined as 'defined, but not set`. For proto3, the
+ * messages `has(m.x)` is defined as 'defined, but not set'. For proto3, the
  * macro tests whether the property is set to its default. For map and struct
  * types, the macro tests whether the property `x` is defined on `m`.
+ *
+ * Comprehensions for the standard environment macros evaluation can be best
+ * visualized as the following pseudocode:
+ *
+ * ```
+ * let `accu_var` = `accu_init`
+ * for (let `iter_var` in `iter_range`) {
+ *   if (!`loop_condition`) {
+ *     break
+ *   }
+ *   `accu_var` = `loop_step`
+ * }
+ * return `result`
+ * ```
+ *
+ * Comprehensions for the optional V2 macros which support map-to-map
+ * translation differ slightly from the standard environment macros in that
+ * they expose the key or index in addition to the value for each list
+ * or map entry:
+ *
+ * ```
+ * let `accu_var` = `accu_init`
+ * for (let `iter_var`, `iter_var2` in `iter_range`) {
+ *   if (!`loop_condition`) {
+ *     break
+ *   }
+ *   `accu_var` = `loop_step`
+ * }
+ * return `result`
+ * ```
  *
  * @generated from protobuf message google.api.expr.v1alpha1.Expr.Comprehension
  */
 export interface Expr_Comprehension {
     /**
-     * The name of the iteration variable.
+     * The name of the first iteration variable.
+     * For the single iteration variable macros, when iter_range is a list, this
+     * variable is the list element and when the iter_range is a map, this
+     * variable is the map key.
      *
      * @generated from protobuf field: string iter_var = 1;
      */
     iterVar: string;
     /**
-     * The range over which var iterates.
+     * The name of the second iteration variable; empty if not set.
+     * This field is only set for comprehension v2 macros.
+     *
+     * @generated from protobuf field: string iter_var2 = 8;
+     */
+    iterVar2: string;
+    /**
+     * The range over which the comprehension iterates.
      *
      * @generated from protobuf field: google.api.expr.v1alpha1.Expr iter_range = 2;
      */
@@ -367,7 +421,7 @@ export interface Expr_Comprehension {
      */
     accuInit?: Expr;
     /**
-     * An expression which can contain iter_var and accu_var.
+     * An expression which can contain iter_var, iter_var2, and accu_var.
      *
      * Returns false when the result has been computed and may be used as
      * a hint to short-circuit the remainder of the comprehension.
@@ -376,7 +430,7 @@ export interface Expr_Comprehension {
      */
     loopCondition?: Expr;
     /**
-     * An expression which can contain iter_var and accu_var.
+     * An expression which can contain iter_var, iter_var2, and accu_var.
      *
      * Computes the next value of accu_var.
      *
@@ -397,12 +451,13 @@ export interface Expr_Comprehension {
  *
  * Named 'Constant' here for backwards compatibility.
  *
- * This is similar as the primitives supported in the well-known type
+ * This is similar to the primitives supported in the well-known type
  * `google.protobuf.Value`, but richer so it can represent CEL's full range of
  * primitives.
  *
  * Lists and structs are not included as constants as these aggregate types may
- * contain [Expr][google.api.expr.v1alpha1.Expr] elements which require evaluation and are thus not constant.
+ * contain [Expr][google.api.expr.v1alpha1.Expr] elements which require
+ * evaluation and are thus not constant.
  *
  * Examples of literals include: `"hello"`, `b'bytes'`, `1u`, `4.2`, `-2`,
  * `true`, `null`.
@@ -474,7 +529,7 @@ export interface Constant {
         /**
          * protobuf.Duration value.
          *
-         * Deprecated: duration is no longer considered a builtin cel type.
+         * Deprecated: duration is no longer considered a builtin CEL type.
          *
          * @deprecated
          * @generated from protobuf field: google.protobuf.Duration duration_value = 8 [deprecated = true];
@@ -485,7 +540,7 @@ export interface Constant {
         /**
          * protobuf.Timestamp value.
          *
-         * Deprecated: timestamp is no longer considered a builtin cel type.
+         * Deprecated: timestamp is no longer considered a builtin CEL type.
          *
          * @deprecated
          * @generated from protobuf field: google.protobuf.Timestamp timestamp_value = 9 [deprecated = true];
@@ -523,7 +578,7 @@ export interface SourceInfo {
      *
      * The line number of a given position is the index `i` where for a given
      * `id` the `line_offsets[i] < id_positions[id] < line_offsets[i+1]`. The
-     * column may be derivd from `id_positions[id] - line_offsets[i]`.
+     * column may be derived from `id_positions[id] - line_offsets[i]`.
      *
      * @generated from protobuf field: repeated int32 line_offsets = 3;
      */
@@ -552,6 +607,101 @@ export interface SourceInfo {
     macroCalls: {
         [key: string]: Expr;
     };
+    /**
+     * A list of tags for extensions that were used while parsing or type checking
+     * the source expression. For example, optimizations that require special
+     * runtime support may be specified.
+     *
+     * These are used to check feature support between components in separate
+     * implementations. This can be used to either skip redundant work or
+     * report an error if the extension is unsupported.
+     *
+     * @generated from protobuf field: repeated google.api.expr.v1alpha1.SourceInfo.Extension extensions = 6;
+     */
+    extensions: SourceInfo_Extension[];
+}
+/**
+ * An extension that was requested for the source expression.
+ *
+ * @generated from protobuf message google.api.expr.v1alpha1.SourceInfo.Extension
+ */
+export interface SourceInfo_Extension {
+    /**
+     * Identifier for the extension. Example: constant_folding
+     *
+     * @generated from protobuf field: string id = 1;
+     */
+    id: string;
+    /**
+     * If set, the listed components must understand the extension for the
+     * expression to evaluate correctly.
+     *
+     * This field has set semantics; repeated values should be deduplicated.
+     *
+     * @generated from protobuf field: repeated google.api.expr.v1alpha1.SourceInfo.Extension.Component affected_components = 2;
+     */
+    affectedComponents: SourceInfo_Extension_Component[];
+    /**
+     * Version info. May be skipped if it isn't meaningful for the extension.
+     * (for example constant_folding might always be v0.0).
+     *
+     * @generated from protobuf field: google.api.expr.v1alpha1.SourceInfo.Extension.Version version = 3;
+     */
+    version?: SourceInfo_Extension_Version;
+}
+/**
+ * Version
+ *
+ * @generated from protobuf message google.api.expr.v1alpha1.SourceInfo.Extension.Version
+ */
+export interface SourceInfo_Extension_Version {
+    /**
+     * Major version changes indicate different required support level from
+     * the required components.
+     *
+     * @generated from protobuf field: int64 major = 1;
+     */
+    major: bigint;
+    /**
+     * Minor version changes must not change the observed behavior from
+     * existing implementations, but may be provided informationally.
+     *
+     * @generated from protobuf field: int64 minor = 2;
+     */
+    minor: bigint;
+}
+/**
+ * CEL component specifier.
+ *
+ * @generated from protobuf enum google.api.expr.v1alpha1.SourceInfo.Extension.Component
+ */
+export enum SourceInfo_Extension_Component {
+    /**
+     * Unspecified, default.
+     *
+     * @generated from protobuf enum value: COMPONENT_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * Parser. Converts a CEL string to an AST.
+     *
+     * @generated from protobuf enum value: COMPONENT_PARSER = 1;
+     */
+    PARSER = 1,
+    /**
+     * Type checker. Checks that references in an AST are defined and types
+     * agree.
+     *
+     * @generated from protobuf enum value: COMPONENT_TYPE_CHECKER = 2;
+     */
+    TYPE_CHECKER = 2,
+    /**
+     * Runtime. Evaluates a parsed and optionally checked CEL AST against a
+     * context.
+     *
+     * @generated from protobuf enum value: COMPONENT_RUNTIME = 3;
+     */
+    RUNTIME = 3
 }
 /**
  * A specific position in source.
@@ -560,7 +710,7 @@ export interface SourceInfo {
  */
 export interface SourcePosition {
     /**
-     * The soucre location name (e.g. file name).
+     * The source location name (e.g. file name).
      *
      * @generated from protobuf field: string location = 1;
      */
@@ -930,11 +1080,12 @@ export const Expr_Call = new Expr_Call$Type();
 class Expr_CreateList$Type extends MessageType<Expr_CreateList> {
     constructor() {
         super("google.api.expr.v1alpha1.Expr.CreateList", [
-            { no: 1, name: "elements", kind: "message", repeat: 1 /*RepeatType.PACKED*/, T: () => Expr }
+            { no: 1, name: "elements", kind: "message", repeat: 1 /*RepeatType.PACKED*/, T: () => Expr },
+            { no: 2, name: "optional_indices", kind: "scalar", repeat: 1 /*RepeatType.PACKED*/, T: 5 /*ScalarType.INT32*/ }
         ]);
     }
     create(value?: PartialMessage<Expr_CreateList>): Expr_CreateList {
-        const message = { elements: [] };
+        const message = { elements: [], optionalIndices: [] };
         globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
         if (value !== undefined)
             reflectionMergePartial<Expr_CreateList>(this, message, value);
@@ -947,6 +1098,13 @@ class Expr_CreateList$Type extends MessageType<Expr_CreateList> {
             switch (fieldNo) {
                 case /* repeated google.api.expr.v1alpha1.Expr elements */ 1:
                     message.elements.push(Expr.internalBinaryRead(reader, reader.uint32(), options));
+                    break;
+                case /* repeated int32 optional_indices */ 2:
+                    if (wireType === WireType.LengthDelimited)
+                        for (let e = reader.int32() + reader.pos; reader.pos < e;)
+                            message.optionalIndices.push(reader.int32());
+                    else
+                        message.optionalIndices.push(reader.int32());
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -963,6 +1121,13 @@ class Expr_CreateList$Type extends MessageType<Expr_CreateList> {
         /* repeated google.api.expr.v1alpha1.Expr elements = 1; */
         for (let i = 0; i < message.elements.length; i++)
             Expr.internalBinaryWrite(message.elements[i], writer.tag(1, WireType.LengthDelimited).fork(), options).join();
+        /* repeated int32 optional_indices = 2; */
+        if (message.optionalIndices.length) {
+            writer.tag(2, WireType.LengthDelimited).fork();
+            for (let i = 0; i < message.optionalIndices.length; i++)
+                writer.int32(message.optionalIndices[i]);
+            writer.join();
+        }
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
@@ -1113,6 +1278,7 @@ class Expr_Comprehension$Type extends MessageType<Expr_Comprehension> {
     constructor() {
         super("google.api.expr.v1alpha1.Expr.Comprehension", [
             { no: 1, name: "iter_var", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
+            { no: 8, name: "iter_var2", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
             { no: 2, name: "iter_range", kind: "message", T: () => Expr },
             { no: 3, name: "accu_var", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
             { no: 4, name: "accu_init", kind: "message", T: () => Expr },
@@ -1122,7 +1288,7 @@ class Expr_Comprehension$Type extends MessageType<Expr_Comprehension> {
         ]);
     }
     create(value?: PartialMessage<Expr_Comprehension>): Expr_Comprehension {
-        const message = { iterVar: "", accuVar: "" };
+        const message = { iterVar: "", iterVar2: "", accuVar: "" };
         globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
         if (value !== undefined)
             reflectionMergePartial<Expr_Comprehension>(this, message, value);
@@ -1135,6 +1301,9 @@ class Expr_Comprehension$Type extends MessageType<Expr_Comprehension> {
             switch (fieldNo) {
                 case /* string iter_var */ 1:
                     message.iterVar = reader.string();
+                    break;
+                case /* string iter_var2 */ 8:
+                    message.iterVar2 = reader.string();
                     break;
                 case /* google.api.expr.v1alpha1.Expr iter_range */ 2:
                     message.iterRange = Expr.internalBinaryRead(reader, reader.uint32(), options, message.iterRange);
@@ -1169,6 +1338,9 @@ class Expr_Comprehension$Type extends MessageType<Expr_Comprehension> {
         /* string iter_var = 1; */
         if (message.iterVar !== "")
             writer.tag(1, WireType.LengthDelimited).string(message.iterVar);
+        /* string iter_var2 = 8; */
+        if (message.iterVar2 !== "")
+            writer.tag(8, WireType.LengthDelimited).string(message.iterVar2);
         /* google.api.expr.v1alpha1.Expr iter_range = 2; */
         if (message.iterRange)
             Expr.internalBinaryWrite(message.iterRange, writer.tag(2, WireType.LengthDelimited).fork(), options).join();
@@ -1335,11 +1507,12 @@ class SourceInfo$Type extends MessageType<SourceInfo> {
             { no: 2, name: "location", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
             { no: 3, name: "line_offsets", kind: "scalar", repeat: 1 /*RepeatType.PACKED*/, T: 5 /*ScalarType.INT32*/ },
             { no: 4, name: "positions", kind: "map", K: 3 /*ScalarType.INT64*/, V: { kind: "scalar", T: 5 /*ScalarType.INT32*/ } },
-            { no: 5, name: "macro_calls", kind: "map", K: 3 /*ScalarType.INT64*/, V: { kind: "message", T: () => Expr } }
+            { no: 5, name: "macro_calls", kind: "map", K: 3 /*ScalarType.INT64*/, V: { kind: "message", T: () => Expr } },
+            { no: 6, name: "extensions", kind: "message", repeat: 1 /*RepeatType.PACKED*/, T: () => SourceInfo_Extension }
         ]);
     }
     create(value?: PartialMessage<SourceInfo>): SourceInfo {
-        const message = { syntaxVersion: "", location: "", lineOffsets: [], positions: {}, macroCalls: {} };
+        const message = { syntaxVersion: "", location: "", lineOffsets: [], positions: {}, macroCalls: {}, extensions: [] };
         globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
         if (value !== undefined)
             reflectionMergePartial<SourceInfo>(this, message, value);
@@ -1368,6 +1541,9 @@ class SourceInfo$Type extends MessageType<SourceInfo> {
                     break;
                 case /* map<int64, google.api.expr.v1alpha1.Expr> macro_calls */ 5:
                     this.binaryReadMap5(message.macroCalls, reader, options);
+                    break;
+                case /* repeated google.api.expr.v1alpha1.SourceInfo.Extension extensions */ 6:
+                    message.extensions.push(SourceInfo_Extension.internalBinaryRead(reader, reader.uint32(), options));
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -1436,6 +1612,9 @@ class SourceInfo$Type extends MessageType<SourceInfo> {
             Expr.internalBinaryWrite(message.macroCalls[k], writer, options);
             writer.join().join();
         }
+        /* repeated google.api.expr.v1alpha1.SourceInfo.Extension extensions = 6; */
+        for (let i = 0; i < message.extensions.length; i++)
+            SourceInfo_Extension.internalBinaryWrite(message.extensions[i], writer.tag(6, WireType.LengthDelimited).fork(), options).join();
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
@@ -1446,6 +1625,129 @@ class SourceInfo$Type extends MessageType<SourceInfo> {
  * @generated MessageType for protobuf message google.api.expr.v1alpha1.SourceInfo
  */
 export const SourceInfo = new SourceInfo$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class SourceInfo_Extension$Type extends MessageType<SourceInfo_Extension> {
+    constructor() {
+        super("google.api.expr.v1alpha1.SourceInfo.Extension", [
+            { no: 1, name: "id", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
+            { no: 2, name: "affected_components", kind: "enum", repeat: 1 /*RepeatType.PACKED*/, T: () => ["google.api.expr.v1alpha1.SourceInfo.Extension.Component", SourceInfo_Extension_Component, "COMPONENT_"] },
+            { no: 3, name: "version", kind: "message", T: () => SourceInfo_Extension_Version }
+        ]);
+    }
+    create(value?: PartialMessage<SourceInfo_Extension>): SourceInfo_Extension {
+        const message = { id: "", affectedComponents: [] };
+        globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
+        if (value !== undefined)
+            reflectionMergePartial<SourceInfo_Extension>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: SourceInfo_Extension): SourceInfo_Extension {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* string id */ 1:
+                    message.id = reader.string();
+                    break;
+                case /* repeated google.api.expr.v1alpha1.SourceInfo.Extension.Component affected_components */ 2:
+                    if (wireType === WireType.LengthDelimited)
+                        for (let e = reader.int32() + reader.pos; reader.pos < e;)
+                            message.affectedComponents.push(reader.int32());
+                    else
+                        message.affectedComponents.push(reader.int32());
+                    break;
+                case /* google.api.expr.v1alpha1.SourceInfo.Extension.Version version */ 3:
+                    message.version = SourceInfo_Extension_Version.internalBinaryRead(reader, reader.uint32(), options, message.version);
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: SourceInfo_Extension, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* string id = 1; */
+        if (message.id !== "")
+            writer.tag(1, WireType.LengthDelimited).string(message.id);
+        /* repeated google.api.expr.v1alpha1.SourceInfo.Extension.Component affected_components = 2; */
+        if (message.affectedComponents.length) {
+            writer.tag(2, WireType.LengthDelimited).fork();
+            for (let i = 0; i < message.affectedComponents.length; i++)
+                writer.int32(message.affectedComponents[i]);
+            writer.join();
+        }
+        /* google.api.expr.v1alpha1.SourceInfo.Extension.Version version = 3; */
+        if (message.version)
+            SourceInfo_Extension_Version.internalBinaryWrite(message.version, writer.tag(3, WireType.LengthDelimited).fork(), options).join();
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message google.api.expr.v1alpha1.SourceInfo.Extension
+ */
+export const SourceInfo_Extension = new SourceInfo_Extension$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class SourceInfo_Extension_Version$Type extends MessageType<SourceInfo_Extension_Version> {
+    constructor() {
+        super("google.api.expr.v1alpha1.SourceInfo.Extension.Version", [
+            { no: 1, name: "major", kind: "scalar", T: 3 /*ScalarType.INT64*/, L: 0 /*LongType.BIGINT*/ },
+            { no: 2, name: "minor", kind: "scalar", T: 3 /*ScalarType.INT64*/, L: 0 /*LongType.BIGINT*/ }
+        ]);
+    }
+    create(value?: PartialMessage<SourceInfo_Extension_Version>): SourceInfo_Extension_Version {
+        const message = { major: 0n, minor: 0n };
+        globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
+        if (value !== undefined)
+            reflectionMergePartial<SourceInfo_Extension_Version>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: SourceInfo_Extension_Version): SourceInfo_Extension_Version {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* int64 major */ 1:
+                    message.major = reader.int64().toBigInt();
+                    break;
+                case /* int64 minor */ 2:
+                    message.minor = reader.int64().toBigInt();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: SourceInfo_Extension_Version, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* int64 major = 1; */
+        if (message.major !== 0n)
+            writer.tag(1, WireType.Varint).int64(message.major);
+        /* int64 minor = 2; */
+        if (message.minor !== 0n)
+            writer.tag(2, WireType.Varint).int64(message.minor);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message google.api.expr.v1alpha1.SourceInfo.Extension.Version
+ */
+export const SourceInfo_Extension_Version = new SourceInfo_Extension_Version$Type();
 // @generated message type with reflection information, may provide speed optimized methods
 class SourcePosition$Type extends MessageType<SourcePosition> {
     constructor() {

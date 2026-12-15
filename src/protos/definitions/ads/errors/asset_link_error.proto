@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.errors;
+package google.ads.googleads.v26.errors;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Errors";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/errors;errors";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Errors";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/errors;errors";
 option java_multiple_files = true;
 option java_outer_classname = "AssetLinkErrorProto";
-option java_package = "com.google.ads.googleads.v11.errors";
+option java_package = "com.google.ads.googleads.v26.errors";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Errors";
-option ruby_package = "Google::Ads::GoogleAds::V11::Errors";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Errors";
+option ruby_package = "Google::Ads::GoogleAds::V26::Errors";
 
 // Proto file describing asset link errors.
 
@@ -107,13 +107,30 @@ message AssetLinkErrorEnum {
     // User cannot create automatically created links.
     CANNOT_CREATE_AUTOMATICALLY_CREATED_LINKS = 19;
 
-    // Advertiser links cannot link to automatically created asset.
+    // Advertiser links cannot link to text customization (formerly
+    // automatically created asset).
     CANNOT_LINK_TO_AUTOMATICALLY_CREATED_ASSET = 20;
 
-    // Automatically created links cannot be changed into adveritser links or
+    // Automatically created links cannot be changed into advertiser links or
     // the reverse.
     CANNOT_MODIFY_ASSET_LINK_SOURCE = 21;
+
+    // Lead Form asset with Location answer type can't be linked to the
+    // Customer/Campaign because there are no Location assets.
+    CANNOT_LINK_LOCATION_LEAD_FORM_WITHOUT_LOCATION_ASSET = 22;
+
+    // Customer is not verified.
+    CUSTOMER_NOT_VERIFIED = 23;
+
+    // Call to action value is not supported.
+    UNSUPPORTED_CALL_TO_ACTION = 24;
+
+    // For Performance Max campaigns where brand_guidelines_enabled is false,
+    // business name and logo assets must be linked as AssetGroupAssets.
+    BRAND_ASSETS_NOT_LINKED_AT_ASSET_GROUP_LEVEL = 25;
+
+    // For Performance Max campaigns where brand_guidelines_enabled is true,
+    // business name and logo assets must be linked as CampaignAssets.
+    BRAND_ASSETS_NOT_LINKED_AT_CAMPAIGN_LEVEL = 26;
   }
-
-
 }

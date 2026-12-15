@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,23 +14,37 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "DisplayKeywordViewProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the display keyword view resource.
 
 // A display keyword view.
+//
+// Provides performance data for keywords used in Display Network campaigns.
+// This view lets you analyze how your display keywords are performing
+// across various segments.
+//
+// This view is primarily used to track the effectiveness of keyword targeting
+// within your Display campaigns. To understand which network the metrics apply
+// to, you can select the `segments.ad_network_type` field in your query. This
+// field will segment the data by networks such as the Google Display Network,
+// YouTube, Gmail, and so on.
+//
+// You can select fields from this resource along with metrics like impressions,
+// clicks, and conversions to gauge performance. Attributed resources like
+// `ad_group` and `campaign` can also be selected without segmenting metrics.
 message DisplayKeywordView {
   option (google.api.resource) = {
     type: "googleads.googleapis.com/DisplayKeywordView"

@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/expr/v1alpha1/checked.proto" (package "google.api.expr.v1alpha1", syntax proto3)
 // tslint:disable
 //
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -485,6 +485,22 @@ export interface Decl_FunctionDecl {
      * @generated from protobuf field: repeated google.api.expr.v1alpha1.Decl.FunctionDecl.Overload overloads = 1;
      */
     overloads: Decl_FunctionDecl_Overload[];
+    /**
+     * Documentation string for the function that indicates the general purpose
+     * of the function and its behavior.
+     *
+     * Documentation strings for the function should be general purpose with
+     * specific examples provided in the overload doc string.
+     *
+     * Examples:
+     *
+     *     The 'in' operator tests whether an item exists in a collection.
+     *
+     *     The 'substring' function returns a substring of a target string.
+     *
+     * @generated from protobuf field: string doc = 2;
+     */
+    doc: string;
 }
 /**
  * An overload indicates a function's parameter types and return type, and
@@ -555,7 +571,23 @@ export interface Decl_FunctionDecl_Overload {
      */
     isInstanceFunction: boolean;
     /**
-     * Documentation string for the overload.
+     * Examples for the overload and its expected return value, separated by
+     * newlines.
+     *
+     * Prefer using CEL literals in examples as they are easily consumed by
+     * humans and simple to validate with machines. The example should contain
+     * an expression with a literal return value in comments inline. If the
+     * expression example is too complex or would need an example for a
+     * variable that cannot be expressed in CEL, document the input and return
+     * in a comment preceding the example.
+     *
+     * Examples:
+     *
+     *     1 in [1, 2, 3] // true
+     *     'key' in {'key1: 1, 'key2': 2} // false
+     *     // Test whether one or more keys exist within a map.
+     *     // returns true if list_of_keys contains 'key2' or 'key3'
+     *     list_of_keys.exists(key, key in {'key3': 1, 'key2': 2})
      *
      * @generated from protobuf field: string doc = 6;
      */
@@ -1221,11 +1253,12 @@ export const Decl_IdentDecl = new Decl_IdentDecl$Type();
 class Decl_FunctionDecl$Type extends MessageType<Decl_FunctionDecl> {
     constructor() {
         super("google.api.expr.v1alpha1.Decl.FunctionDecl", [
-            { no: 1, name: "overloads", kind: "message", repeat: 1 /*RepeatType.PACKED*/, T: () => Decl_FunctionDecl_Overload }
+            { no: 1, name: "overloads", kind: "message", repeat: 1 /*RepeatType.PACKED*/, T: () => Decl_FunctionDecl_Overload },
+            { no: 2, name: "doc", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
         ]);
     }
     create(value?: PartialMessage<Decl_FunctionDecl>): Decl_FunctionDecl {
-        const message = { overloads: [] };
+        const message = { overloads: [], doc: "" };
         globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
         if (value !== undefined)
             reflectionMergePartial<Decl_FunctionDecl>(this, message, value);
@@ -1238,6 +1271,9 @@ class Decl_FunctionDecl$Type extends MessageType<Decl_FunctionDecl> {
             switch (fieldNo) {
                 case /* repeated google.api.expr.v1alpha1.Decl.FunctionDecl.Overload overloads */ 1:
                     message.overloads.push(Decl_FunctionDecl_Overload.internalBinaryRead(reader, reader.uint32(), options));
+                    break;
+                case /* string doc */ 2:
+                    message.doc = reader.string();
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -1254,6 +1290,9 @@ class Decl_FunctionDecl$Type extends MessageType<Decl_FunctionDecl> {
         /* repeated google.api.expr.v1alpha1.Decl.FunctionDecl.Overload overloads = 1; */
         for (let i = 0; i < message.overloads.length; i++)
             Decl_FunctionDecl_Overload.internalBinaryWrite(message.overloads[i], writer.tag(1, WireType.LengthDelimited).fork(), options).join();
+        /* string doc = 2; */
+        if (message.doc !== "")
+            writer.tag(2, WireType.LengthDelimited).string(message.doc);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);

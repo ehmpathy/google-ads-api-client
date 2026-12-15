@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.errors;
+package google.ads.googleads.v26.errors;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Errors";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/errors;errors";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Errors";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/errors;errors";
 option java_multiple_files = true;
 option java_outer_classname = "CampaignCriterionErrorProto";
-option java_package = "com.google.ads.googleads.v11.errors";
+option java_package = "com.google.ads.googleads.v26.errors";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Errors";
-option ruby_package = "Google::Ads::GoogleAds::V11::Errors";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Errors";
+option ruby_package = "Google::Ads::GoogleAds::V26::Errors";
 
 // Proto file describing campaign criterion errors.
 
@@ -91,7 +91,52 @@ message CampaignCriterionErrorEnum {
 
     // A Smart campaign may not target multiple proximity criteria.
     CANNOT_TARGET_MULTIPLE_PROXIMITY_CRITERIA_FOR_SMART_CAMPAIGN = 17;
+
+    // Location is not launched for Local Services Campaigns.
+    LOCATION_NOT_LAUNCHED_FOR_LOCAL_SERVICES_CAMPAIGN = 18;
+
+    // A Local Services campaign may not target certain criteria types.
+    LOCATION_INVALID_FOR_LOCAL_SERVICES_CAMPAIGN = 19;
+
+    // Country locations are not supported for Local Services campaign.
+    CANNOT_TARGET_COUNTRY_FOR_LOCAL_SERVICES_CAMPAIGN = 20;
+
+    // Location is not within the home country of Local Services campaign.
+    LOCATION_NOT_IN_HOME_COUNTRY_FOR_LOCAL_SERVICES_CAMPAIGN = 21;
+
+    // Local Services profile does not exist for a particular Local Services
+    // campaign.
+    CANNOT_ADD_OR_REMOVE_LOCATION_FOR_LOCAL_SERVICES_CAMPAIGN = 22;
+
+    // Local Services campaign must have at least one target location.
+    AT_LEAST_ONE_POSITIVE_LOCATION_REQUIRED_FOR_LOCAL_SERVICES_CAMPAIGN = 23;
+
+    // At least one positive local service ID criterion is required for a Local
+    // Services campaign.
+    AT_LEAST_ONE_LOCAL_SERVICE_ID_CRITERION_REQUIRED_FOR_LOCAL_SERVICES_CAMPAIGN =
+        24;
+
+    // Local service ID is not found under selected categories in local
+    // services campaign setting.
+    LOCAL_SERVICE_ID_NOT_FOUND_FOR_CATEGORY = 25;
+
+    // For search advertising channel, brand lists can only be applied to
+    // exclusive targeting, broad match campaigns for inclusive targeting or
+    // PMax generated campaigns.
+    CANNOT_ATTACH_BRAND_LIST_TO_NON_QUALIFIED_SEARCH_CAMPAIGN = 26;
+
+    // Campaigns that target all countries and territories are limited to a
+    // certain number of top-level location exclusions. If removing a criterion
+    // causes the campaign to target all countries and territories and the
+    // campaign has more top-level location exclusions than the limit allows,
+    // then this error is returned.
+    CANNOT_REMOVE_ALL_LOCATIONS_DUE_TO_TOO_MANY_COUNTRY_EXCLUSIONS = 27;
+
+    // Video lineup ID does not exist.
+    INVALID_VIDEO_LINEUP_ID = 28;
+
+    // For Local Services PMax campaigns, at least one positive location
+    // criterion must remain.
+    CANNOT_REMOVE_ALL_LOCATIONS_FROM_LOCAL_SERVICES_PMAX_CAMPAIGN = 29;
   }
-
-
 }

@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/distribution.proto" (package "google.api", syntax proto3)
 // tslint:disable
 //
-// Copyright 2015 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -196,6 +196,7 @@ export interface Distribution_BucketOptions {
  * following boundaries:
  *
  *    Upper bound (0 <= i < N-1):     offset + (width * i).
+ *
  *    Lower bound (1 <= i < N):       offset + (width * (i - 1)).
  *
  * @generated from protobuf message google.api.Distribution.BucketOptions.Linear
@@ -229,6 +230,7 @@ export interface Distribution_BucketOptions_Linear {
  * following boundaries:
  *
  *    Upper bound (0 <= i < N-1):     scale * (growth_factor ^ i).
+ *
  *    Lower bound (1 <= i < N):       scale * (growth_factor ^ (i - 1)).
  *
  * @generated from protobuf message google.api.Distribution.BucketOptions.Exponential

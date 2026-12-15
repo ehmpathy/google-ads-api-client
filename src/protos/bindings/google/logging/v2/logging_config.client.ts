@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/logging/v2/logging_config.proto" (package "google.logging.v2", syntax proto3)
 // tslint:disable
 //
-// Copyright 2022 Google LLC
+// Copyright 2025 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,7 +19,6 @@
 import type { RpcTransport } from "@protobuf-ts/runtime-rpc";
 import type { ServiceInfo } from "@protobuf-ts/runtime-rpc";
 import { ConfigServiceV2 } from "./logging_config";
-import type { Operation } from "../../longrunning/operations";
 import type { CopyLogEntriesRequest } from "./logging_config";
 import type { UpdateSettingsRequest } from "./logging_config";
 import type { Settings } from "./logging_config";
@@ -34,6 +33,12 @@ import type { LogExclusion } from "./logging_config";
 import type { GetExclusionRequest } from "./logging_config";
 import type { ListExclusionsResponse } from "./logging_config";
 import type { ListExclusionsRequest } from "./logging_config";
+import type { Link } from "./logging_config";
+import type { GetLinkRequest } from "./logging_config";
+import type { ListLinksResponse } from "./logging_config";
+import type { ListLinksRequest } from "./logging_config";
+import type { DeleteLinkRequest } from "./logging_config";
+import type { CreateLinkRequest } from "./logging_config";
 import type { DeleteSinkRequest } from "./logging_config";
 import type { UpdateSinkRequest } from "./logging_config";
 import type { CreateSinkRequest } from "./logging_config";
@@ -52,6 +57,7 @@ import type { UndeleteBucketRequest } from "./logging_config";
 import type { Empty } from "../../protobuf/empty";
 import type { DeleteBucketRequest } from "./logging_config";
 import type { UpdateBucketRequest } from "./logging_config";
+import type { Operation } from "../../longrunning/operations";
 import type { CreateBucketRequest } from "./logging_config";
 import type { LogBucket } from "./logging_config";
 import type { GetBucketRequest } from "./logging_config";
@@ -79,6 +85,25 @@ export interface IConfigServiceV2Client {
      */
     getBucket(input: GetBucketRequest, options?: RpcOptions): UnaryCall<GetBucketRequest, LogBucket>;
     /**
+     * Creates a log bucket asynchronously that can be used to store log entries.
+     *
+     * After a bucket has been created, the bucket's location cannot be changed.
+     *
+     * @generated from protobuf rpc: CreateBucketAsync(google.logging.v2.CreateBucketRequest) returns (google.longrunning.Operation);
+     */
+    createBucketAsync(input: CreateBucketRequest, options?: RpcOptions): UnaryCall<CreateBucketRequest, Operation>;
+    /**
+     * Updates a log bucket asynchronously.
+     *
+     * If the bucket has a `lifecycle_state` of `DELETE_REQUESTED`, then
+     * `FAILED_PRECONDITION` will be returned.
+     *
+     * After a bucket has been created, the bucket's location cannot be changed.
+     *
+     * @generated from protobuf rpc: UpdateBucketAsync(google.logging.v2.UpdateBucketRequest) returns (google.longrunning.Operation);
+     */
+    updateBucketAsync(input: UpdateBucketRequest, options?: RpcOptions): UnaryCall<UpdateBucketRequest, Operation>;
+    /**
      * Creates a log bucket that can be used to store log entries. After a bucket
      * has been created, the bucket's location cannot be changed.
      *
@@ -86,11 +111,7 @@ export interface IConfigServiceV2Client {
      */
     createBucket(input: CreateBucketRequest, options?: RpcOptions): UnaryCall<CreateBucketRequest, LogBucket>;
     /**
-     * Updates a log bucket. This method replaces the following fields in the
-     * existing bucket with values from the new bucket: `retention_period`
-     *
-     * If the retention period is decreased and the bucket is locked,
-     * `FAILED_PRECONDITION` will be returned.
+     * Updates a log bucket.
      *
      * If the bucket has a `lifecycle_state` of `DELETE_REQUESTED`, then
      * `FAILED_PRECONDITION` will be returned.
@@ -193,6 +214,33 @@ export interface IConfigServiceV2Client {
      * @generated from protobuf rpc: DeleteSink(google.logging.v2.DeleteSinkRequest) returns (google.protobuf.Empty);
      */
     deleteSink(input: DeleteSinkRequest, options?: RpcOptions): UnaryCall<DeleteSinkRequest, Empty>;
+    /**
+     * Asynchronously creates a linked dataset in BigQuery which makes it possible
+     * to use BigQuery to read the logs stored in the log bucket. A log bucket may
+     * currently only contain one link.
+     *
+     * @generated from protobuf rpc: CreateLink(google.logging.v2.CreateLinkRequest) returns (google.longrunning.Operation);
+     */
+    createLink(input: CreateLinkRequest, options?: RpcOptions): UnaryCall<CreateLinkRequest, Operation>;
+    /**
+     * Deletes a link. This will also delete the corresponding BigQuery linked
+     * dataset.
+     *
+     * @generated from protobuf rpc: DeleteLink(google.logging.v2.DeleteLinkRequest) returns (google.longrunning.Operation);
+     */
+    deleteLink(input: DeleteLinkRequest, options?: RpcOptions): UnaryCall<DeleteLinkRequest, Operation>;
+    /**
+     * Lists links.
+     *
+     * @generated from protobuf rpc: ListLinks(google.logging.v2.ListLinksRequest) returns (google.logging.v2.ListLinksResponse);
+     */
+    listLinks(input: ListLinksRequest, options?: RpcOptions): UnaryCall<ListLinksRequest, ListLinksResponse>;
+    /**
+     * Gets a link.
+     *
+     * @generated from protobuf rpc: GetLink(google.logging.v2.GetLinkRequest) returns (google.logging.v2.Link);
+     */
+    getLink(input: GetLinkRequest, options?: RpcOptions): UnaryCall<GetLinkRequest, Link>;
     /**
      * Lists all the exclusions on the _Default sink in a parent resource.
      *
@@ -334,21 +382,42 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
         return stackIntercept<GetBucketRequest, LogBucket>("unary", this._transport, method, opt, input);
     }
     /**
+     * Creates a log bucket asynchronously that can be used to store log entries.
+     *
+     * After a bucket has been created, the bucket's location cannot be changed.
+     *
+     * @generated from protobuf rpc: CreateBucketAsync(google.logging.v2.CreateBucketRequest) returns (google.longrunning.Operation);
+     */
+    createBucketAsync(input: CreateBucketRequest, options?: RpcOptions): UnaryCall<CreateBucketRequest, Operation> {
+        const method = this.methods[2], opt = this._transport.mergeOptions(options);
+        return stackIntercept<CreateBucketRequest, Operation>("unary", this._transport, method, opt, input);
+    }
+    /**
+     * Updates a log bucket asynchronously.
+     *
+     * If the bucket has a `lifecycle_state` of `DELETE_REQUESTED`, then
+     * `FAILED_PRECONDITION` will be returned.
+     *
+     * After a bucket has been created, the bucket's location cannot be changed.
+     *
+     * @generated from protobuf rpc: UpdateBucketAsync(google.logging.v2.UpdateBucketRequest) returns (google.longrunning.Operation);
+     */
+    updateBucketAsync(input: UpdateBucketRequest, options?: RpcOptions): UnaryCall<UpdateBucketRequest, Operation> {
+        const method = this.methods[3], opt = this._transport.mergeOptions(options);
+        return stackIntercept<UpdateBucketRequest, Operation>("unary", this._transport, method, opt, input);
+    }
+    /**
      * Creates a log bucket that can be used to store log entries. After a bucket
      * has been created, the bucket's location cannot be changed.
      *
      * @generated from protobuf rpc: CreateBucket(google.logging.v2.CreateBucketRequest) returns (google.logging.v2.LogBucket);
      */
     createBucket(input: CreateBucketRequest, options?: RpcOptions): UnaryCall<CreateBucketRequest, LogBucket> {
-        const method = this.methods[2], opt = this._transport.mergeOptions(options);
+        const method = this.methods[4], opt = this._transport.mergeOptions(options);
         return stackIntercept<CreateBucketRequest, LogBucket>("unary", this._transport, method, opt, input);
     }
     /**
-     * Updates a log bucket. This method replaces the following fields in the
-     * existing bucket with values from the new bucket: `retention_period`
-     *
-     * If the retention period is decreased and the bucket is locked,
-     * `FAILED_PRECONDITION` will be returned.
+     * Updates a log bucket.
      *
      * If the bucket has a `lifecycle_state` of `DELETE_REQUESTED`, then
      * `FAILED_PRECONDITION` will be returned.
@@ -358,7 +427,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: UpdateBucket(google.logging.v2.UpdateBucketRequest) returns (google.logging.v2.LogBucket);
      */
     updateBucket(input: UpdateBucketRequest, options?: RpcOptions): UnaryCall<UpdateBucketRequest, LogBucket> {
-        const method = this.methods[3], opt = this._transport.mergeOptions(options);
+        const method = this.methods[5], opt = this._transport.mergeOptions(options);
         return stackIntercept<UpdateBucketRequest, LogBucket>("unary", this._transport, method, opt, input);
     }
     /**
@@ -371,7 +440,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: DeleteBucket(google.logging.v2.DeleteBucketRequest) returns (google.protobuf.Empty);
      */
     deleteBucket(input: DeleteBucketRequest, options?: RpcOptions): UnaryCall<DeleteBucketRequest, Empty> {
-        const method = this.methods[4], opt = this._transport.mergeOptions(options);
+        const method = this.methods[6], opt = this._transport.mergeOptions(options);
         return stackIntercept<DeleteBucketRequest, Empty>("unary", this._transport, method, opt, input);
     }
     /**
@@ -381,7 +450,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: UndeleteBucket(google.logging.v2.UndeleteBucketRequest) returns (google.protobuf.Empty);
      */
     undeleteBucket(input: UndeleteBucketRequest, options?: RpcOptions): UnaryCall<UndeleteBucketRequest, Empty> {
-        const method = this.methods[5], opt = this._transport.mergeOptions(options);
+        const method = this.methods[7], opt = this._transport.mergeOptions(options);
         return stackIntercept<UndeleteBucketRequest, Empty>("unary", this._transport, method, opt, input);
     }
     /**
@@ -390,7 +459,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: ListViews(google.logging.v2.ListViewsRequest) returns (google.logging.v2.ListViewsResponse);
      */
     listViews(input: ListViewsRequest, options?: RpcOptions): UnaryCall<ListViewsRequest, ListViewsResponse> {
-        const method = this.methods[6], opt = this._transport.mergeOptions(options);
+        const method = this.methods[8], opt = this._transport.mergeOptions(options);
         return stackIntercept<ListViewsRequest, ListViewsResponse>("unary", this._transport, method, opt, input);
     }
     /**
@@ -399,7 +468,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: GetView(google.logging.v2.GetViewRequest) returns (google.logging.v2.LogView);
      */
     getView(input: GetViewRequest, options?: RpcOptions): UnaryCall<GetViewRequest, LogView> {
-        const method = this.methods[7], opt = this._transport.mergeOptions(options);
+        const method = this.methods[9], opt = this._transport.mergeOptions(options);
         return stackIntercept<GetViewRequest, LogView>("unary", this._transport, method, opt, input);
     }
     /**
@@ -409,7 +478,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: CreateView(google.logging.v2.CreateViewRequest) returns (google.logging.v2.LogView);
      */
     createView(input: CreateViewRequest, options?: RpcOptions): UnaryCall<CreateViewRequest, LogView> {
-        const method = this.methods[8], opt = this._transport.mergeOptions(options);
+        const method = this.methods[10], opt = this._transport.mergeOptions(options);
         return stackIntercept<CreateViewRequest, LogView>("unary", this._transport, method, opt, input);
     }
     /**
@@ -422,7 +491,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: UpdateView(google.logging.v2.UpdateViewRequest) returns (google.logging.v2.LogView);
      */
     updateView(input: UpdateViewRequest, options?: RpcOptions): UnaryCall<UpdateViewRequest, LogView> {
-        const method = this.methods[9], opt = this._transport.mergeOptions(options);
+        const method = this.methods[11], opt = this._transport.mergeOptions(options);
         return stackIntercept<UpdateViewRequest, LogView>("unary", this._transport, method, opt, input);
     }
     /**
@@ -434,7 +503,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: DeleteView(google.logging.v2.DeleteViewRequest) returns (google.protobuf.Empty);
      */
     deleteView(input: DeleteViewRequest, options?: RpcOptions): UnaryCall<DeleteViewRequest, Empty> {
-        const method = this.methods[10], opt = this._transport.mergeOptions(options);
+        const method = this.methods[12], opt = this._transport.mergeOptions(options);
         return stackIntercept<DeleteViewRequest, Empty>("unary", this._transport, method, opt, input);
     }
     /**
@@ -443,7 +512,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: ListSinks(google.logging.v2.ListSinksRequest) returns (google.logging.v2.ListSinksResponse);
      */
     listSinks(input: ListSinksRequest, options?: RpcOptions): UnaryCall<ListSinksRequest, ListSinksResponse> {
-        const method = this.methods[11], opt = this._transport.mergeOptions(options);
+        const method = this.methods[13], opt = this._transport.mergeOptions(options);
         return stackIntercept<ListSinksRequest, ListSinksResponse>("unary", this._transport, method, opt, input);
     }
     /**
@@ -452,7 +521,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: GetSink(google.logging.v2.GetSinkRequest) returns (google.logging.v2.LogSink);
      */
     getSink(input: GetSinkRequest, options?: RpcOptions): UnaryCall<GetSinkRequest, LogSink> {
-        const method = this.methods[12], opt = this._transport.mergeOptions(options);
+        const method = this.methods[14], opt = this._transport.mergeOptions(options);
         return stackIntercept<GetSinkRequest, LogSink>("unary", this._transport, method, opt, input);
     }
     /**
@@ -464,7 +533,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: CreateSink(google.logging.v2.CreateSinkRequest) returns (google.logging.v2.LogSink);
      */
     createSink(input: CreateSinkRequest, options?: RpcOptions): UnaryCall<CreateSinkRequest, LogSink> {
-        const method = this.methods[13], opt = this._transport.mergeOptions(options);
+        const method = this.methods[15], opt = this._transport.mergeOptions(options);
         return stackIntercept<CreateSinkRequest, LogSink>("unary", this._transport, method, opt, input);
     }
     /**
@@ -477,7 +546,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: UpdateSink(google.logging.v2.UpdateSinkRequest) returns (google.logging.v2.LogSink);
      */
     updateSink(input: UpdateSinkRequest, options?: RpcOptions): UnaryCall<UpdateSinkRequest, LogSink> {
-        const method = this.methods[14], opt = this._transport.mergeOptions(options);
+        const method = this.methods[16], opt = this._transport.mergeOptions(options);
         return stackIntercept<UpdateSinkRequest, LogSink>("unary", this._transport, method, opt, input);
     }
     /**
@@ -487,8 +556,47 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: DeleteSink(google.logging.v2.DeleteSinkRequest) returns (google.protobuf.Empty);
      */
     deleteSink(input: DeleteSinkRequest, options?: RpcOptions): UnaryCall<DeleteSinkRequest, Empty> {
-        const method = this.methods[15], opt = this._transport.mergeOptions(options);
+        const method = this.methods[17], opt = this._transport.mergeOptions(options);
         return stackIntercept<DeleteSinkRequest, Empty>("unary", this._transport, method, opt, input);
+    }
+    /**
+     * Asynchronously creates a linked dataset in BigQuery which makes it possible
+     * to use BigQuery to read the logs stored in the log bucket. A log bucket may
+     * currently only contain one link.
+     *
+     * @generated from protobuf rpc: CreateLink(google.logging.v2.CreateLinkRequest) returns (google.longrunning.Operation);
+     */
+    createLink(input: CreateLinkRequest, options?: RpcOptions): UnaryCall<CreateLinkRequest, Operation> {
+        const method = this.methods[18], opt = this._transport.mergeOptions(options);
+        return stackIntercept<CreateLinkRequest, Operation>("unary", this._transport, method, opt, input);
+    }
+    /**
+     * Deletes a link. This will also delete the corresponding BigQuery linked
+     * dataset.
+     *
+     * @generated from protobuf rpc: DeleteLink(google.logging.v2.DeleteLinkRequest) returns (google.longrunning.Operation);
+     */
+    deleteLink(input: DeleteLinkRequest, options?: RpcOptions): UnaryCall<DeleteLinkRequest, Operation> {
+        const method = this.methods[19], opt = this._transport.mergeOptions(options);
+        return stackIntercept<DeleteLinkRequest, Operation>("unary", this._transport, method, opt, input);
+    }
+    /**
+     * Lists links.
+     *
+     * @generated from protobuf rpc: ListLinks(google.logging.v2.ListLinksRequest) returns (google.logging.v2.ListLinksResponse);
+     */
+    listLinks(input: ListLinksRequest, options?: RpcOptions): UnaryCall<ListLinksRequest, ListLinksResponse> {
+        const method = this.methods[20], opt = this._transport.mergeOptions(options);
+        return stackIntercept<ListLinksRequest, ListLinksResponse>("unary", this._transport, method, opt, input);
+    }
+    /**
+     * Gets a link.
+     *
+     * @generated from protobuf rpc: GetLink(google.logging.v2.GetLinkRequest) returns (google.logging.v2.Link);
+     */
+    getLink(input: GetLinkRequest, options?: RpcOptions): UnaryCall<GetLinkRequest, Link> {
+        const method = this.methods[21], opt = this._transport.mergeOptions(options);
+        return stackIntercept<GetLinkRequest, Link>("unary", this._transport, method, opt, input);
     }
     /**
      * Lists all the exclusions on the _Default sink in a parent resource.
@@ -496,7 +604,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: ListExclusions(google.logging.v2.ListExclusionsRequest) returns (google.logging.v2.ListExclusionsResponse);
      */
     listExclusions(input: ListExclusionsRequest, options?: RpcOptions): UnaryCall<ListExclusionsRequest, ListExclusionsResponse> {
-        const method = this.methods[16], opt = this._transport.mergeOptions(options);
+        const method = this.methods[22], opt = this._transport.mergeOptions(options);
         return stackIntercept<ListExclusionsRequest, ListExclusionsResponse>("unary", this._transport, method, opt, input);
     }
     /**
@@ -505,7 +613,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: GetExclusion(google.logging.v2.GetExclusionRequest) returns (google.logging.v2.LogExclusion);
      */
     getExclusion(input: GetExclusionRequest, options?: RpcOptions): UnaryCall<GetExclusionRequest, LogExclusion> {
-        const method = this.methods[17], opt = this._transport.mergeOptions(options);
+        const method = this.methods[23], opt = this._transport.mergeOptions(options);
         return stackIntercept<GetExclusionRequest, LogExclusion>("unary", this._transport, method, opt, input);
     }
     /**
@@ -516,7 +624,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: CreateExclusion(google.logging.v2.CreateExclusionRequest) returns (google.logging.v2.LogExclusion);
      */
     createExclusion(input: CreateExclusionRequest, options?: RpcOptions): UnaryCall<CreateExclusionRequest, LogExclusion> {
-        const method = this.methods[18], opt = this._transport.mergeOptions(options);
+        const method = this.methods[24], opt = this._transport.mergeOptions(options);
         return stackIntercept<CreateExclusionRequest, LogExclusion>("unary", this._transport, method, opt, input);
     }
     /**
@@ -526,7 +634,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: UpdateExclusion(google.logging.v2.UpdateExclusionRequest) returns (google.logging.v2.LogExclusion);
      */
     updateExclusion(input: UpdateExclusionRequest, options?: RpcOptions): UnaryCall<UpdateExclusionRequest, LogExclusion> {
-        const method = this.methods[19], opt = this._transport.mergeOptions(options);
+        const method = this.methods[25], opt = this._transport.mergeOptions(options);
         return stackIntercept<UpdateExclusionRequest, LogExclusion>("unary", this._transport, method, opt, input);
     }
     /**
@@ -535,7 +643,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: DeleteExclusion(google.logging.v2.DeleteExclusionRequest) returns (google.protobuf.Empty);
      */
     deleteExclusion(input: DeleteExclusionRequest, options?: RpcOptions): UnaryCall<DeleteExclusionRequest, Empty> {
-        const method = this.methods[20], opt = this._transport.mergeOptions(options);
+        const method = this.methods[26], opt = this._transport.mergeOptions(options);
         return stackIntercept<DeleteExclusionRequest, Empty>("unary", this._transport, method, opt, input);
     }
     /**
@@ -553,7 +661,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: GetCmekSettings(google.logging.v2.GetCmekSettingsRequest) returns (google.logging.v2.CmekSettings);
      */
     getCmekSettings(input: GetCmekSettingsRequest, options?: RpcOptions): UnaryCall<GetCmekSettingsRequest, CmekSettings> {
-        const method = this.methods[21], opt = this._transport.mergeOptions(options);
+        const method = this.methods[27], opt = this._transport.mergeOptions(options);
         return stackIntercept<GetCmekSettingsRequest, CmekSettings>("unary", this._transport, method, opt, input);
     }
     /**
@@ -576,7 +684,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: UpdateCmekSettings(google.logging.v2.UpdateCmekSettingsRequest) returns (google.logging.v2.CmekSettings);
      */
     updateCmekSettings(input: UpdateCmekSettingsRequest, options?: RpcOptions): UnaryCall<UpdateCmekSettingsRequest, CmekSettings> {
-        const method = this.methods[22], opt = this._transport.mergeOptions(options);
+        const method = this.methods[28], opt = this._transport.mergeOptions(options);
         return stackIntercept<UpdateCmekSettingsRequest, CmekSettings>("unary", this._transport, method, opt, input);
     }
     /**
@@ -594,7 +702,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: GetSettings(google.logging.v2.GetSettingsRequest) returns (google.logging.v2.Settings);
      */
     getSettings(input: GetSettingsRequest, options?: RpcOptions): UnaryCall<GetSettingsRequest, Settings> {
-        const method = this.methods[23], opt = this._transport.mergeOptions(options);
+        const method = this.methods[29], opt = this._transport.mergeOptions(options);
         return stackIntercept<GetSettingsRequest, Settings>("unary", this._transport, method, opt, input);
     }
     /**
@@ -618,7 +726,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: UpdateSettings(google.logging.v2.UpdateSettingsRequest) returns (google.logging.v2.Settings);
      */
     updateSettings(input: UpdateSettingsRequest, options?: RpcOptions): UnaryCall<UpdateSettingsRequest, Settings> {
-        const method = this.methods[24], opt = this._transport.mergeOptions(options);
+        const method = this.methods[30], opt = this._transport.mergeOptions(options);
         return stackIntercept<UpdateSettingsRequest, Settings>("unary", this._transport, method, opt, input);
     }
     /**
@@ -627,7 +735,7 @@ export class ConfigServiceV2Client implements IConfigServiceV2Client, ServiceInf
      * @generated from protobuf rpc: CopyLogEntries(google.logging.v2.CopyLogEntriesRequest) returns (google.longrunning.Operation);
      */
     copyLogEntries(input: CopyLogEntriesRequest, options?: RpcOptions): UnaryCall<CopyLogEntriesRequest, Operation> {
-        const method = this.methods[25], opt = this._transport.mergeOptions(options);
+        const method = this.methods[31], opt = this._transport.mergeOptions(options);
         return stackIntercept<CopyLogEntriesRequest, Operation>("unary", this._transport, method, opt, input);
     }
 }

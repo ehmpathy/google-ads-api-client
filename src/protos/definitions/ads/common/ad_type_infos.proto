@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,10 +14,9 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.common;
+package google.ads.googleads.v26.common;
 
 import "ads/common/ad_asset.proto";
-import "ads/enums/call_conversion_reporting_state.proto";
 import "ads/enums/display_ad_format_setting.proto";
 import "ads/enums/display_upload_product_type.proto";
 import "ads/enums/legacy_app_install_ad_app_store.proto";
@@ -25,14 +24,14 @@ import "ads/enums/mime_type.proto";
 import "ads/enums/video_thumbnail.proto";
 import "google/api/field_behavior.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Common";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/common;common";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Common";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/common;common";
 option java_multiple_files = true;
 option java_outer_classname = "AdTypeInfosProto";
-option java_package = "com.google.ads.googleads.v11.common";
+option java_package = "com.google.ads.googleads.v26.common";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Common";
-option ruby_package = "Google::Ads::GoogleAds::V11::Common";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Common";
+option ruby_package = "Google::Ads::GoogleAds::V26::Common";
 
 // Proto file containing info messages for specific ad types.
 
@@ -48,7 +47,7 @@ message TextAdInfo {
   optional string description2 = 6;
 }
 
-// An expanded text ad.
+// An expanded text ad. Expanded text ads are deprecated.
 message ExpandedTextAdInfo {
   // The first part of the ad's headline.
   optional string headline_part1 = 8;
@@ -82,112 +81,22 @@ message ExpandedDynamicSearchAdInfo {
 }
 
 // A hotel ad.
-message HotelAdInfo {
+message HotelAdInfo {}
 
-}
+// A travel ad.
+message TravelAdInfo {}
 
 // A Smart Shopping ad.
-message ShoppingSmartAdInfo {
-
-}
+message ShoppingSmartAdInfo {}
 
 // A standard Shopping ad.
-message ShoppingProductAdInfo {
-
-}
+message ShoppingProductAdInfo {}
 
 // A Shopping Comparison Listing ad.
 message ShoppingComparisonListingAdInfo {
   // Headline of the ad. This field is required. Allowed length is between 25
   // and 45 characters.
   optional string headline = 2;
-}
-
-// A Gmail ad.
-message GmailAdInfo {
-  // The Gmail teaser.
-  GmailTeaser teaser = 1;
-
-  // The MediaFile resource name of the header image. Valid image types are GIF,
-  // JPEG and PNG. The minimum size is 300x100 pixels and the aspect ratio must
-  // be between 3:1 and 5:1 (+-1%).
-  optional string header_image = 10;
-
-  // The MediaFile resource name of the marketing image. Valid image types are
-  // GIF, JPEG and PNG. The image must either be landscape with a minimum size
-  // of 600x314 pixels and aspect ratio of 600:314 (+-1%) or square with a
-  // minimum size of 300x300 pixels and aspect ratio of 1:1 (+-1%)
-  optional string marketing_image = 11;
-
-  // Headline of the marketing image.
-  optional string marketing_image_headline = 12;
-
-  // Description of the marketing image.
-  optional string marketing_image_description = 13;
-
-  // Display-call-to-action of the marketing image.
-  DisplayCallToAction marketing_image_display_call_to_action = 6;
-
-  // Product images. Up to 15 images are supported.
-  repeated ProductImage product_images = 7;
-
-  // Product videos. Up to 7 videos are supported. At least one product video
-  // or a marketing image must be specified.
-  repeated ProductVideo product_videos = 8;
-}
-
-// Gmail teaser data. The teaser is a small header that acts as an invitation
-// to view the rest of the ad (the body).
-message GmailTeaser {
-  // Headline of the teaser.
-  optional string headline = 5;
-
-  // Description of the teaser.
-  optional string description = 6;
-
-  // Business name of the advertiser.
-  optional string business_name = 7;
-
-  // The MediaFile resource name of the logo image. Valid image types are GIF,
-  // JPEG and PNG. The minimum size is 144x144 pixels and the aspect ratio must
-  // be 1:1 (+-1%).
-  optional string logo_image = 8;
-}
-
-// Data for display call to action. The call to action is a piece of the ad
-// that prompts the user to do something. Like clicking a link or making a phone
-// call.
-message DisplayCallToAction {
-  // Text for the display-call-to-action.
-  optional string text = 5;
-
-  // Text color for the display-call-to-action in hexadecimal, for example,
-  // # ffffff for white.
-  optional string text_color = 6;
-
-  // Identifies the URL collection in the `ad.url_collections` field. If not
-  // set, the URL defaults to `final_url`.
-  optional string url_collection_id = 7;
-}
-
-// Product image specific data.
-message ProductImage {
-  // The MediaFile resource name of the product image. Valid image types are
-  // GIF, JPEG and PNG. The minimum size is 300x300 pixels and the aspect ratio
-  // must be 1:1 (+-1%).
-  optional string product_image = 4;
-
-  // Description of the product.
-  optional string description = 5;
-
-  // Display-call-to-action of the product image.
-  DisplayCallToAction display_call_to_action = 3;
-}
-
-// Product video specific data.
-message ProductVideo {
-  // The MediaFile resource name of a video which must be hosted on YouTube.
-  optional string product_video = 2;
 }
 
 // An image ad.
@@ -211,7 +120,7 @@ message ImageAdInfo {
   optional string preview_image_url = 20;
 
   // The mime type of the image.
-  google.ads.googleads.v11.enums.MimeTypeEnum.MimeType mime_type = 10;
+  google.ads.googleads.v26.enums.MimeTypeEnum.MimeType mime_type = 10;
 
   // The name of the image. If the image was created from a MediaFile, this is
   // the MediaFile's name. If the image was created from bytes, this is empty.
@@ -222,8 +131,8 @@ message ImageAdInfo {
   // 1. An existing MediaFile resource.
   // 2. The raw image data as bytes.
   oneof image {
-    // The MediaFile resource to use for the image.
-    string media_file = 12;
+    // The image assets used for the ad.
+    AdImageAsset image_asset = 22;
 
     // Raw image data as bytes.
     bytes data = 13;
@@ -238,6 +147,14 @@ message ImageAdInfo {
 message VideoBumperInStreamAdInfo {
   // The image assets of the companion banner used with the ad.
   AdImageAsset companion_banner = 3;
+
+  // Label on the "Call To Action" button taking the user to the video ad's
+  // final URL.
+  string action_button_label = 4;
+
+  // Additional text displayed with the CTA (call-to-action) button to give
+  // context and encourage clicking on the button.
+  string action_headline = 5;
 }
 
 // Representation of video non-skippable in-stream ad format (15 second
@@ -294,8 +211,12 @@ message InFeedVideoAdInfo {
   string description2 = 3;
 
   // Video thumbnail image to use.
-  google.ads.googleads.v11.enums.VideoThumbnailEnum.VideoThumbnail thumbnail = 4;
+  google.ads.googleads.v26.enums.VideoThumbnailEnum.VideoThumbnail thumbnail =
+      4;
 }
+
+// Representation of YouTube Audio ad format.
+message YouTubeAudioAdInfo {}
 
 // A video ad.
 message VideoAdInfo {
@@ -318,14 +239,16 @@ message VideoAdInfo {
 
     // In-feed video ad format.
     InFeedVideoAdInfo in_feed = 9;
+
+    // YouTube Audio ad format.
+    YouTubeAudioAdInfo audio = 10;
   }
 }
 
 // A video responsive ad.
 message VideoResponsiveAdInfo {
-  // List of text assets used for the short headline, for example, the "Call To
-  // Action" banner. Currently, only a single value for the short headline is
-  // supported.
+  // List of text assets used for the short headline. Currently, only a single
+  // value for the short headline is supported.
   repeated AdTextAsset headlines = 1;
 
   // List of text assets used for the long headline.
@@ -340,9 +263,17 @@ message VideoResponsiveAdInfo {
   // button. Currently, only a single value for the button is supported.
   repeated AdTextAsset call_to_actions = 4;
 
-  // List of YouTube video assets used for the ad.
+  // Required. List of YouTube video assets used for the ad.
   // Currently, only a single value for the YouTube video asset is supported.
-  repeated AdVideoAsset videos = 5;
+  repeated AdVideoAsset videos = 5 [(google.api.field_behavior) = REQUIRED];
+
+  // Required. Advertiser/brand name. Maximum display width is 25 characters.
+  AdTextAsset business_name = 9 [(google.api.field_behavior) = REQUIRED];
+
+  // Required. Logo image to be used in the ad. The minimum size is 128x128 and
+  // the aspect ratio must be 1:1(+-1%).
+  repeated AdImageAsset logo_images = 10
+      [(google.api.field_behavior) = REQUIRED];
 
   // List of image assets used for the companion banner.
   // Currently, only a single value for the companion banner asset is supported.
@@ -431,7 +362,8 @@ message LegacyResponsiveDisplayAdInfo {
   optional string square_marketing_image = 27;
 
   // Specifies which format the ad will be served in. Default is ALL_FORMATS.
-  google.ads.googleads.v11.enums.DisplayAdFormatSettingEnum.DisplayAdFormatSetting format_setting = 13;
+  google.ads.googleads.v26.enums.DisplayAdFormatSettingEnum
+      .DisplayAdFormatSetting format_setting = 13;
 
   // Prefix before price. For example, 'as low as'.
   optional string price_prefix = 28;
@@ -462,6 +394,9 @@ message AppAdInfo {
 
   // List of media bundle assets that may be used with the ad.
   repeated AdMediaBundleAsset html5_media_bundles = 6;
+
+  // An app deep link asset that may be used with the ad.
+  AdAppDeepLinkAsset app_deep_link = 7;
 }
 
 // App engagement ads allow you to write text encouraging a specific action in
@@ -511,7 +446,8 @@ message LegacyAppInstallAdInfo {
   optional string app_id = 6;
 
   // The app store the mobile app is available in.
-  google.ads.googleads.v11.enums.LegacyAppInstallAdAppStoreEnum.LegacyAppInstallAdAppStore app_store = 2;
+  google.ads.googleads.v26.enums.LegacyAppInstallAdAppStoreEnum
+      .LegacyAppInstallAdAppStore app_store = 2;
 
   // The headline of the ad.
   optional string headline = 7;
@@ -544,7 +480,7 @@ message ResponsiveDisplayAdInfo {
 
   // Square logo images to be used in the ad. Valid image types are GIF,
   // JPEG, and PNG. The minimum size is 128x128 and the aspect ratio must
-  // be 1:1 (+-1%). Combined with `square_logo_images`, the maximum is 5.
+  // be 1:1 (+-1%). Combined with `logo_images`, the maximum is 5.
   repeated AdImageAsset square_logo_images = 4;
 
   // Short format headlines for the ad. The maximum length is 30 characters.
@@ -592,7 +528,8 @@ message ResponsiveDisplayAdInfo {
   optional string promo_text = 23;
 
   // Specifies which format the ad will be served in. Default is ALL_FORMATS.
-  google.ads.googleads.v11.enums.DisplayAdFormatSettingEnum.DisplayAdFormatSetting format_setting = 16;
+  google.ads.googleads.v26.enums.DisplayAdFormatSettingEnum
+      .DisplayAdFormatSetting format_setting = 16;
 
   // Specification for various creative controls.
   ResponsiveDisplayAdControlSpec control_spec = 24;
@@ -611,8 +548,8 @@ message LocalAdInfo {
   repeated AdTextAsset descriptions = 2;
 
   // List of text assets for call-to-actions. When the ad serves the
-  // call-to-actions will be selected from this list. Call-to-actions are
-  // optional and at most 5 can be specified.
+  // call-to-actions will be selected from this list. At least 1 and at most
+  // 5 call-to-actions must be specified.
   repeated AdTextAsset call_to_actions = 3;
 
   // List of marketing image assets that may be displayed with the ad. The
@@ -625,8 +562,8 @@ message LocalAdInfo {
   // image assets must be specified.
   repeated AdImageAsset logo_images = 5;
 
-  // List of YouTube video assets that may be displayed with the ad. Videos
-  // are optional and at most 20 can be specified.
+  // List of YouTube video assets that may be displayed with the ad. At least 1
+  // and at most 20 video assets must be specified.
   repeated AdVideoAsset videos = 6;
 
   // First part of optional text that can be appended to the URL in the ad.
@@ -642,7 +579,8 @@ message LocalAdInfo {
 // need to be included with the ad.
 message DisplayUploadAdInfo {
   // The product type of this ad. See comments on the enum for details.
-  google.ads.googleads.v11.enums.DisplayUploadProductTypeEnum.DisplayUploadProductType display_upload_product_type = 1;
+  google.ads.googleads.v26.enums.DisplayUploadProductTypeEnum
+      .DisplayUploadProductType display_upload_product_type = 1;
 
   // The asset data that makes up the ad.
   oneof media_asset {
@@ -677,84 +615,46 @@ message SmartCampaignAdInfo {
   repeated AdTextAsset descriptions = 2;
 }
 
-// A call ad.
-message CallAdInfo {
-  // The country code in the ad.
-  string country_code = 1;
-
-  // The phone number in the ad.
-  string phone_number = 2;
-
-  // The business name in the ad.
-  string business_name = 3;
-
-  // First headline in the ad.
-  string headline1 = 11;
-
-  // Second headline in the ad.
-  string headline2 = 12;
-
-  // The first line of the ad's description.
-  string description1 = 4;
-
-  // The second line of the ad's description.
-  string description2 = 5;
-
-  // Whether to enable call tracking for the creative. Enabling call
-  // tracking also enables call conversions.
-  bool call_tracked = 6;
-
-  // Whether to disable call conversion for the creative.
-  // If set to `true`, disables call conversions even when `call_tracked` is
-  // `true`.
-  // If `call_tracked` is `false`, this field is ignored.
-  bool disable_call_conversion = 7;
-
-  // The URL to be used for phone number verification.
-  string phone_number_verification_url = 8;
-
-  // The conversion action to attribute a call conversion to. If not set a
-  // default conversion action is used. This field only has effect if
-  // `call_tracked` is set to `true`. Otherwise this field is ignored.
-  string conversion_action = 9;
-
-  // The call conversion behavior of this call ad. It can use its own call
-  // conversion setting, inherit the account level setting, or be disabled.
-  google.ads.googleads.v11.enums.CallConversionReportingStateEnum.CallConversionReportingState conversion_reporting_state = 10;
-
-  // First part of text that can be appended to the URL in the ad. Optional.
-  string path1 = 13;
-
-  // Second part of text that can be appended to the URL in the ad. This field
-  // can only be set when `path1` is also set. Optional.
-  string path2 = 14;
-}
-
-// A discovery multi asset ad.
-message DiscoveryMultiAssetAdInfo {
+// A Demand Gen multi asset ad.
+message DemandGenMultiAssetAdInfo {
   // Marketing image assets to be used in the ad. Valid image types are GIF,
   // JPEG, and PNG. The minimum size is 600x314 and the aspect ratio must
   // be 1.91:1 (+-1%). Required if square_marketing_images is
-  // not present. Combined with `square_marketing_images` and
-  // `portrait_marketing_images` the maximum is 20.
+  // not present. Combined with
+  // `square_marketing_images`, `portrait_marketing_images`, and
+  // `tall_portrait_marketing_images` the maximum is 20.
   repeated AdImageAsset marketing_images = 1;
 
   // Square marketing image assets to be used in the ad. Valid image types are
   // GIF, JPEG, and PNG. The minimum size is 300x300 and the aspect ratio must
-  // be 1:1 (+-1%). Required if marketing_images is not present.  Combined with
-  // `marketing_images` and `portrait_marketing_images` the maximum is 20.
+  // be 1:1 (+-1%). Required if marketing_images is not present. Combined with
+  // `marketing_images`, `portrait_marketing_images`, and
+  // `tall_portrait_marketing_images` the maximum is 20.
   repeated AdImageAsset square_marketing_images = 2;
 
   // Portrait marketing image assets to be used in the ad. Valid image types are
   // GIF, JPEG, and PNG. The minimum size is 480x600 and the aspect ratio must
-  // be 4:5 (+-1%).  Combined with `marketing_images` and
-  // `square_marketing_images` the maximum is 20.
+  // be 4:5 (+-1%). Combined
+  // with `marketing_images`, `square_marketing_images`, and
+  // `tall_portrait_marketing_images` the maximum is 20.
   repeated AdImageAsset portrait_marketing_images = 3;
+
+  // Tall portrait marketing image assets to be used in the ad. Valid image
+  // types are GIF, JPEG, and PNG. The minimum size is 600x1067 and the aspect
+  // ratio must be 9:16 (+-1%). Combined with `marketing_images`,
+  // `square_marketing_images`, and `portrait_marketing_images`, the maximum
+  // is 20.
+  repeated AdImageAsset tall_portrait_marketing_images = 10;
 
   // Logo image assets to be used in the ad. Valid image types are GIF,
   // JPEG, and PNG. The minimum size is 128x128 and the aspect ratio must be
-  // 1:1(+-1%). At least 1 and max 5 logo images can be specified.
+  // 1:1 (+-1%). At least 1 and max 5 logo images can be specified.
   repeated AdImageAsset logo_images = 4;
+
+  // Classic display image assets to be used in the ad. Valid image types are
+  // GIF, JPEG, and PNG. At most 20 classic display images can be specified per
+  // ad.
+  repeated AdImageAsset classic_display_images = 11;
 
   // Headline text asset of the ad. Maximum display width is 30. At least 1 and
   // max 5 headlines can be specified.
@@ -769,18 +669,15 @@ message DiscoveryMultiAssetAdInfo {
 
   // Call to action text.
   optional string call_to_action_text = 8;
-
-  // Boolean option that indicates if this ad must be served with lead form.
-  optional bool lead_form_only = 9;
 }
 
-// A discovery carousel ad.
-message DiscoveryCarouselAdInfo {
+// A Demand Gen carousel ad.
+message DemandGenCarouselAdInfo {
   // Required. The Advertiser/brand name.
   string business_name = 1 [(google.api.field_behavior) = REQUIRED];
 
-  // Required. Logo image to be used in the ad.  The minimum size is 128x128 and the
-  // aspect ratio must be 1:1(+-1%).
+  // Required. Logo image to be used in the ad.  The minimum size is 128x128 and
+  // the aspect ratio must be 1:1 (+-1%).
   AdImageAsset logo_image = 2 [(google.api.field_behavior) = REQUIRED];
 
   // Required. Headline of the ad.
@@ -793,5 +690,69 @@ message DiscoveryCarouselAdInfo {
   string call_to_action_text = 5;
 
   // Required. Carousel cards that will display with the ad. Min 2 max 10.
-  repeated AdDiscoveryCarouselCardAsset carousel_cards = 6 [(google.api.field_behavior) = REQUIRED];
+  repeated AdDemandGenCarouselCardAsset carousel_cards = 6
+      [(google.api.field_behavior) = REQUIRED];
+}
+
+// A Demand Gen video responsive ad.
+message DemandGenVideoResponsiveAdInfo {
+  // List of text assets used for the short headline.
+  repeated AdTextAsset headlines = 1;
+
+  // List of text assets used for the long headline.
+  repeated AdTextAsset long_headlines = 2;
+
+  // List of text assets used for the description.
+  repeated AdTextAsset descriptions = 3;
+
+  // Required. List of YouTube video assets used for the ad.
+  repeated AdVideoAsset videos = 4 [(google.api.field_behavior) = REQUIRED];
+
+  // Required. Logo image to be used in the ad. Valid image types are GIF, JPEG,
+  // and PNG. The minimum size is 128x128 and the aspect ratio must be 1:1
+  // (+-1%).
+  repeated AdImageAsset logo_images = 5
+      [(google.api.field_behavior) = REQUIRED];
+
+  // List of image assets used for the companion banner.
+  // Currently, only a single value for the companion banner asset is supported.
+  repeated AdImageAsset companion_banners = 10;
+
+  // First part of text that appears in the ad with the displayed URL.
+  string breadcrumb1 = 6;
+
+  // Second part of text that appears in the ad with the displayed URL.
+  string breadcrumb2 = 7;
+
+  // Required. The advertiser/brand name.
+  AdTextAsset business_name = 8 [(google.api.field_behavior) = REQUIRED];
+
+  // Assets of type CallToActionAsset used for the "Call To Action" button.
+  repeated AdCallToActionAsset call_to_actions = 9;
+}
+
+// A Demand Gen product ad.
+message DemandGenProductAdInfo {
+  // Required. Text asset used for the short headline.
+  optional AdTextAsset headline = 1 [(google.api.field_behavior) = REQUIRED];
+
+  // Required. Text asset used for the description.
+  optional AdTextAsset description = 2 [(google.api.field_behavior) = REQUIRED];
+
+  // Required. Logo image to be used in the ad. Valid image types are GIF, JPEG,
+  // and PNG. The minimum size is 128x128 and the aspect ratio must be 1:1
+  // (+-1%).
+  optional AdImageAsset logo_image = 3 [(google.api.field_behavior) = REQUIRED];
+
+  // First part of text that appears in the ad with the displayed URL.
+  string breadcrumb1 = 4;
+
+  // Second part of text that appears in the ad with the displayed URL.
+  string breadcrumb2 = 5;
+
+  // Required. The advertiser/brand name.
+  AdTextAsset business_name = 6 [(google.api.field_behavior) = REQUIRED];
+
+  // Asset of type CallToActionAsset used for the "Call To Action" button.
+  optional AdCallToActionAsset call_to_action = 7;
 }

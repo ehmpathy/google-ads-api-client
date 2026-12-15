@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/servicecontrol/v1/quota_controller.proto" (package "google.api.servicecontrol.v1", syntax proto3)
 // tslint:disable
 //
-// Copyright 2021 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -39,7 +39,8 @@ export interface AllocateQuotaRequest {
      * Name of the service as specified in the service configuration. For example,
      * `"pubsub.googleapis.com"`.
      *
-     * See [google.api.Service][google.api.Service] for the definition of a service name.
+     * See [google.api.Service][google.api.Service] for the definition of a
+     * service name.
      *
      * @generated from protobuf field: string service_name = 1;
      */
@@ -66,9 +67,9 @@ export interface AllocateQuotaRequest {
  */
 export interface QuotaOperation {
     /**
-     * Identity of the operation. This is expected to be unique within the scope
-     * of the service that generated the operation, and guarantees idempotency in
-     * case of retries.
+     * Identity of the operation. For Allocation Quota, this is expected to be
+     * unique within the scope of the service that generated the operation, and
+     * guarantees idempotency in case of retries.
      *
      * In order to ensure best performance and latency in the Quota backends,
      * operation_ids are optimally associated with time, so that related
@@ -245,7 +246,8 @@ export interface AllocateQuotaResponse {
     serviceConfigId: string;
 }
 /**
- * Represents error information for [QuotaOperation][google.api.servicecontrol.v1.QuotaOperation].
+ * Represents error information for
+ * [QuotaOperation][google.api.servicecontrol.v1.QuotaOperation].
  *
  * @generated from protobuf message google.api.servicecontrol.v1.QuotaError
  */
@@ -296,7 +298,8 @@ export enum QuotaError_Code {
     UNSPECIFIED = 0,
     /**
      * Quota allocation failed.
-     * Same as [google.rpc.Code.RESOURCE_EXHAUSTED][google.rpc.Code.RESOURCE_EXHAUSTED].
+     * Same as
+     * [google.rpc.Code.RESOURCE_EXHAUSTED][google.rpc.Code.RESOURCE_EXHAUSTED].
      *
      * @generated from protobuf enum value: RESOURCE_EXHAUSTED = 8;
      */

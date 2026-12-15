@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,21 +14,22 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/enums/shared_set_status.proto";
 import "ads/enums/shared_set_type.proto";
+import "ads/enums/vertical_ads_item_vertical_type.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "SharedSetProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the SharedSet resource.
 
@@ -54,9 +55,10 @@ message SharedSet {
   // Output only. The ID of this shared set. Read only.
   optional int64 id = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Immutable. The type of this shared set: each shared set holds only a single kind
-  // of resource. Required. Immutable.
-  google.ads.googleads.v11.enums.SharedSetTypeEnum.SharedSetType type = 3 [(google.api.field_behavior) = IMMUTABLE];
+  // Immutable. The type of this shared set: each shared set holds only a single
+  // kind of resource. Required. Immutable.
+  google.ads.googleads.v26.enums.SharedSetTypeEnum.SharedSetType type = 3
+      [(google.api.field_behavior) = IMMUTABLE];
 
   // The name of this shared set. Required.
   // Shared Sets must have names that are unique among active shared sets of
@@ -66,11 +68,23 @@ message SharedSet {
   optional string name = 9;
 
   // Output only. The status of this shared set. Read only.
-  google.ads.googleads.v11.enums.SharedSetStatusEnum.SharedSetStatus status = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.SharedSetStatusEnum.SharedSetStatus status = 5
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. The number of shared criteria within this shared set. Read only.
+  // Output only. The number of shared criteria within this shared set. Read
+  // only.
   optional int64 member_count = 10 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. The number of campaigns associated with this shared set. Read only.
-  optional int64 reference_count = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Output only. The number of campaigns associated with this shared set. Read
+  // only.
+  optional int64 reference_count = 11
+      [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Immutable. Shared sets of type VERTICAL_ADS_ITEM_GROUP_RULE_LIST are
+  // associated with a particular vertical (e.g. hotels, things to do, flights,
+  // etc.). This field is required for shared sets of type
+  // VERTICAL_ADS_ITEM_GROUP_RULE_LIST.
+  optional google.ads.googleads.v26.enums.VerticalAdsItemVerticalTypeEnum
+      .VerticalAdsItemVerticalType vertical_ads_item_vertical_type = 12
+      [(google.api.field_behavior) = IMMUTABLE];
 }

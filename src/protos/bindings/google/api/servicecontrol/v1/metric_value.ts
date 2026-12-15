@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/servicecontrol/v1/metric_value.proto" (package "google.api.servicecontrol.v1", syntax proto3)
 // tslint:disable
 //
-// Copyright 2021 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -36,9 +36,10 @@ import { Timestamp } from "../../../protobuf/timestamp";
 export interface MetricValue {
     /**
      * The labels describing the metric value.
-     * See comments on [google.api.servicecontrol.v1.Operation.labels][google.api.servicecontrol.v1.Operation.labels] for
-     * the overriding relationship.
-     * Note that this map must not contain monitored resource labels.
+     * See comments on
+     * [google.api.servicecontrol.v1.Operation.labels][google.api.servicecontrol.v1.Operation.labels]
+     * for the overriding relationship. Note that this map must not contain
+     * monitored resource labels.
      *
      * @generated from protobuf field: map<string, string> labels = 1;
      */
@@ -50,7 +51,8 @@ export interface MetricValue {
      * applies. The time period has different semantics for different metric
      * types (cumulative, delta, and gauge). See the metric definition
      * documentation in the service configuration for details. If not specified,
-     * [google.api.servicecontrol.v1.Operation.start_time][google.api.servicecontrol.v1.Operation.start_time] will be used.
+     * [google.api.servicecontrol.v1.Operation.start_time][google.api.servicecontrol.v1.Operation.start_time]
+     * will be used.
      *
      * @generated from protobuf field: google.protobuf.Timestamp start_time = 2;
      */
@@ -58,7 +60,8 @@ export interface MetricValue {
     /**
      * The end of the time period over which this metric value's measurement
      * applies.  If not specified,
-     * [google.api.servicecontrol.v1.Operation.end_time][google.api.servicecontrol.v1.Operation.end_time] will be used.
+     * [google.api.servicecontrol.v1.Operation.end_time][google.api.servicecontrol.v1.Operation.end_time]
+     * will be used.
      *
      * @generated from protobuf field: google.protobuf.Timestamp end_time = 3;
      */

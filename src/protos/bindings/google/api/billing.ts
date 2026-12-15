@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/billing.proto" (package "google.api", syntax proto3)
 // tslint:disable
 //
-// Copyright 2015 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -82,14 +82,16 @@ export interface Billing {
 export interface Billing_BillingDestination {
     /**
      * The monitored resource type. The type must be defined in
-     * [Service.monitored_resources][google.api.Service.monitored_resources] section.
+     * [Service.monitored_resources][google.api.Service.monitored_resources]
+     * section.
      *
      * @generated from protobuf field: string monitored_resource = 1;
      */
     monitoredResource: string;
     /**
      * Names of the metrics to report to this billing destination.
-     * Each name must be defined in [Service.metrics][google.api.Service.metrics] section.
+     * Each name must be defined in
+     * [Service.metrics][google.api.Service.metrics] section.
      *
      * @generated from protobuf field: repeated string metrics = 2;
      */

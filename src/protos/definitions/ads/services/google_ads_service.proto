@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,8 +14,10 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.services;
+package google.ads.googleads.v26.services;
 
+import "ads/actions/book_campaigns.proto";
+import "ads/actions/quote_campaigns.proto";
 import "ads/common/metrics.proto";
 import "ads/common/segments.proto";
 import "ads/enums/response_content_type.proto";
@@ -24,12 +26,14 @@ import "ads/resources/accessible_bidding_strategy.proto";
 import "ads/resources/account_budget.proto";
 import "ads/resources/account_budget_proposal.proto";
 import "ads/resources/account_link.proto";
+import "ads/resources/ad.proto";
 import "ads/resources/ad_group.proto";
 import "ads/resources/ad_group_ad.proto";
 import "ads/resources/ad_group_ad_asset_combination_view.proto";
 import "ads/resources/ad_group_ad_asset_view.proto";
 import "ads/resources/ad_group_ad_label.proto";
 import "ads/resources/ad_group_asset.proto";
+import "ads/resources/ad_group_asset_set.proto";
 import "ads/resources/ad_group_audience_view.proto";
 import "ads/resources/ad_group_bid_modifier.proto";
 import "ads/resources/ad_group_criterion.proto";
@@ -37,13 +41,17 @@ import "ads/resources/ad_group_criterion_customizer.proto";
 import "ads/resources/ad_group_criterion_label.proto";
 import "ads/resources/ad_group_criterion_simulation.proto";
 import "ads/resources/ad_group_customizer.proto";
-import "ads/resources/ad_group_extension_setting.proto";
-import "ads/resources/ad_group_feed.proto";
 import "ads/resources/ad_group_label.proto";
 import "ads/resources/ad_group_simulation.proto";
 import "ads/resources/ad_parameter.proto";
 import "ads/resources/ad_schedule_view.proto";
 import "ads/resources/age_range_view.proto";
+import "ads/resources/ai_max_search_term_ad_combination_view.proto";
+import "ads/resources/android_privacy_shared_key_google_ad_group.proto";
+import "ads/resources/android_privacy_shared_key_google_campaign.proto";
+import "ads/resources/android_privacy_shared_key_google_network_type.proto";
+import "ads/resources/app_top_combination_view.proto";
+import "ads/resources/applied_incentive.proto";
 import "ads/resources/asset.proto";
 import "ads/resources/asset_field_type_view.proto";
 import "ads/resources/asset_group.proto";
@@ -51,8 +59,10 @@ import "ads/resources/asset_group_asset.proto";
 import "ads/resources/asset_group_listing_group_filter.proto";
 import "ads/resources/asset_group_product_group_view.proto";
 import "ads/resources/asset_group_signal.proto";
+import "ads/resources/asset_group_top_combination_view.proto";
 import "ads/resources/asset_set.proto";
 import "ads/resources/asset_set_asset.proto";
+import "ads/resources/asset_set_type_view.proto";
 import "ads/resources/audience.proto";
 import "ads/resources/batch_job.proto";
 import "ads/resources/bidding_data_exclusion.proto";
@@ -62,6 +72,7 @@ import "ads/resources/bidding_strategy_simulation.proto";
 import "ads/resources/billing_setup.proto";
 import "ads/resources/call_view.proto";
 import "ads/resources/campaign.proto";
+import "ads/resources/campaign_aggregate_asset_view.proto";
 import "ads/resources/campaign_asset.proto";
 import "ads/resources/campaign_asset_set.proto";
 import "ads/resources/campaign_audience_view.proto";
@@ -69,21 +80,23 @@ import "ads/resources/campaign_bid_modifier.proto";
 import "ads/resources/campaign_budget.proto";
 import "ads/resources/campaign_conversion_goal.proto";
 import "ads/resources/campaign_criterion.proto";
-import "ads/resources/campaign_criterion_simulation.proto";
 import "ads/resources/campaign_customizer.proto";
 import "ads/resources/campaign_draft.proto";
-import "ads/resources/campaign_experiment.proto";
-import "ads/resources/campaign_extension_setting.proto";
-import "ads/resources/campaign_feed.proto";
+import "ads/resources/campaign_goal_config.proto";
 import "ads/resources/campaign_group.proto";
 import "ads/resources/campaign_label.proto";
+import "ads/resources/campaign_search_term_insight.proto";
+import "ads/resources/campaign_search_term_view.proto";
 import "ads/resources/campaign_shared_set.proto";
 import "ads/resources/campaign_simulation.proto";
 import "ads/resources/carrier_constant.proto";
+import "ads/resources/cart_data_sales_view.proto";
 import "ads/resources/change_event.proto";
 import "ads/resources/change_status.proto";
+import "ads/resources/channel_aggregate_asset_view.proto";
 import "ads/resources/click_view.proto";
 import "ads/resources/combined_audience.proto";
+import "ads/resources/content_criterion_view.proto";
 import "ads/resources/conversion_action.proto";
 import "ads/resources/conversion_custom_variable.proto";
 import "ads/resources/conversion_goal_campaign_config.proto";
@@ -95,18 +108,21 @@ import "ads/resources/custom_conversion_goal.proto";
 import "ads/resources/custom_interest.proto";
 import "ads/resources/customer.proto";
 import "ads/resources/customer_asset.proto";
+import "ads/resources/customer_asset_set.proto";
+import "ads/resources/customer_budget_network_setting.proto";
 import "ads/resources/customer_client.proto";
 import "ads/resources/customer_client_link.proto";
 import "ads/resources/customer_conversion_goal.proto";
 import "ads/resources/customer_customizer.proto";
-import "ads/resources/customer_extension_setting.proto";
-import "ads/resources/customer_feed.proto";
 import "ads/resources/customer_label.proto";
 import "ads/resources/customer_manager_link.proto";
 import "ads/resources/customer_negative_criterion.proto";
+import "ads/resources/customer_search_term_insight.proto";
 import "ads/resources/customer_user_access.proto";
 import "ads/resources/customer_user_access_invitation.proto";
 import "ads/resources/customizer_attribute.proto";
+import "ads/resources/data_link.proto";
+import "ads/resources/detail_content_suitability_placement_view.proto";
 import "ads/resources/detail_placement_view.proto";
 import "ads/resources/detailed_demographic.proto";
 import "ads/resources/display_keyword_view.proto";
@@ -116,17 +132,12 @@ import "ads/resources/dynamic_search_ads_search_term_view.proto";
 import "ads/resources/expanded_landing_page_view.proto";
 import "ads/resources/experiment.proto";
 import "ads/resources/experiment_arm.proto";
-import "ads/resources/extension_feed_item.proto";
-import "ads/resources/feed.proto";
-import "ads/resources/feed_item.proto";
-import "ads/resources/feed_item_set.proto";
-import "ads/resources/feed_item_set_link.proto";
-import "ads/resources/feed_item_target.proto";
-import "ads/resources/feed_mapping.proto";
-import "ads/resources/feed_placeholder_view.proto";
+import "ads/resources/final_url_expansion_asset_view.proto";
 import "ads/resources/gender_view.proto";
 import "ads/resources/geo_target_constant.proto";
 import "ads/resources/geographic_view.proto";
+import "ads/resources/goal.proto";
+import "ads/resources/group_content_suitability_placement_view.proto";
 import "ads/resources/group_placement_view.proto";
 import "ads/resources/hotel_group_view.proto";
 import "ads/resources/hotel_performance_view.proto";
@@ -144,33 +155,64 @@ import "ads/resources/landing_page_view.proto";
 import "ads/resources/language_constant.proto";
 import "ads/resources/lead_form_submission_data.proto";
 import "ads/resources/life_event.proto";
+import "ads/resources/lift_measurement_age_range.proto";
+import "ads/resources/lift_measurement_campaign.proto";
+import "ads/resources/lift_measurement_config.proto";
+import "ads/resources/lift_measurement_device.proto";
+import "ads/resources/lift_measurement_flight.proto";
+import "ads/resources/lift_measurement_gender.proto";
+import "ads/resources/lift_measurement_video.proto";
+import "ads/resources/local_services_employee.proto";
+import "ads/resources/local_services_lead.proto";
+import "ads/resources/local_services_lead_conversation.proto";
+import "ads/resources/local_services_verification_artifact.proto";
+import "ads/resources/location_interest_view.proto";
 import "ads/resources/location_view.proto";
 import "ads/resources/managed_placement_view.proto";
+import "ads/resources/matched_location_interest_view.proto";
 import "ads/resources/media_file.proto";
 import "ads/resources/mobile_app_category_constant.proto";
 import "ads/resources/mobile_device_constant.proto";
+import "ads/resources/multi_party_auth_review.proto";
+import "ads/resources/offline_conversion_upload_client_summary.proto";
+import "ads/resources/offline_conversion_upload_conversion_action_summary.proto";
 import "ads/resources/offline_user_data_job.proto";
 import "ads/resources/operating_system_version_constant.proto";
 import "ads/resources/paid_organic_search_term_view.proto";
 import "ads/resources/parental_status_view.proto";
-import "ads/resources/product_bidding_category_constant.proto";
+import "ads/resources/partner_match_user_list_view.proto";
+import "ads/resources/per_store_view.proto";
+import "ads/resources/performance_max_placement_view.proto";
+import "ads/resources/product_category_constant.proto";
 import "ads/resources/product_group_view.proto";
+import "ads/resources/product_link.proto";
+import "ads/resources/product_link_invitation.proto";
+import "ads/resources/qualifying_question.proto";
 import "ads/resources/recommendation.proto";
+import "ads/resources/recommendation_subscription.proto";
 import "ads/resources/remarketing_action.proto";
+import "ads/resources/search_lift_keyword_bundle.proto";
 import "ads/resources/search_term_view.proto";
 import "ads/resources/shared_criterion.proto";
 import "ads/resources/shared_set.proto";
 import "ads/resources/shopping_performance_view.proto";
+import "ads/resources/shopping_product.proto";
 import "ads/resources/smart_campaign_search_term_view.proto";
 import "ads/resources/smart_campaign_setting.proto";
+import "ads/resources/targeting_expansion_view.proto";
 import "ads/resources/third_party_app_analytics_link.proto";
 import "ads/resources/topic_constant.proto";
 import "ads/resources/topic_view.proto";
+import "ads/resources/travel_activity_group_view.proto";
+import "ads/resources/travel_activity_performance_view.proto";
 import "ads/resources/user_interest.proto";
 import "ads/resources/user_list.proto";
+import "ads/resources/user_list_customer_type.proto";
 import "ads/resources/user_location_view.proto";
 import "ads/resources/video.proto";
+import "ads/resources/video_enhancement.proto";
 import "ads/resources/webpage_view.proto";
+import "ads/resources/youtube_video_upload.proto";
 import "ads/services/ad_group_ad_label_service.proto";
 import "ads/services/ad_group_ad_service.proto";
 import "ads/services/ad_group_asset_service.proto";
@@ -179,8 +221,6 @@ import "ads/services/ad_group_criterion_customizer_service.proto";
 import "ads/services/ad_group_criterion_label_service.proto";
 import "ads/services/ad_group_criterion_service.proto";
 import "ads/services/ad_group_customizer_service.proto";
-import "ads/services/ad_group_extension_setting_service.proto";
-import "ads/services/ad_group_feed_service.proto";
 import "ads/services/ad_group_label_service.proto";
 import "ads/services/ad_group_service.proto";
 import "ads/services/ad_parameter_service.proto";
@@ -204,9 +244,6 @@ import "ads/services/campaign_conversion_goal_service.proto";
 import "ads/services/campaign_criterion_service.proto";
 import "ads/services/campaign_customizer_service.proto";
 import "ads/services/campaign_draft_service.proto";
-import "ads/services/campaign_experiment_service.proto";
-import "ads/services/campaign_extension_setting_service.proto";
-import "ads/services/campaign_feed_service.proto";
 import "ads/services/campaign_group_service.proto";
 import "ads/services/campaign_label_service.proto";
 import "ads/services/campaign_service.proto";
@@ -218,30 +255,22 @@ import "ads/services/conversion_value_rule_service.proto";
 import "ads/services/conversion_value_rule_set_service.proto";
 import "ads/services/custom_conversion_goal_service.proto";
 import "ads/services/customer_asset_service.proto";
+import "ads/services/customer_budget_network_setting_service.proto";
 import "ads/services/customer_conversion_goal_service.proto";
 import "ads/services/customer_customizer_service.proto";
-import "ads/services/customer_extension_setting_service.proto";
-import "ads/services/customer_feed_service.proto";
 import "ads/services/customer_label_service.proto";
 import "ads/services/customer_negative_criterion_service.proto";
 import "ads/services/customer_service.proto";
 import "ads/services/customizer_attribute_service.proto";
 import "ads/services/experiment_arm_service.proto";
 import "ads/services/experiment_service.proto";
-import "ads/services/extension_feed_item_service.proto";
-import "ads/services/feed_item_service.proto";
-import "ads/services/feed_item_set_link_service.proto";
-import "ads/services/feed_item_set_service.proto";
-import "ads/services/feed_item_target_service.proto";
-import "ads/services/feed_mapping_service.proto";
-import "ads/services/feed_service.proto";
 import "ads/services/keyword_plan_ad_group_keyword_service.proto";
 import "ads/services/keyword_plan_ad_group_service.proto";
 import "ads/services/keyword_plan_campaign_keyword_service.proto";
 import "ads/services/keyword_plan_campaign_service.proto";
 import "ads/services/keyword_plan_service.proto";
 import "ads/services/label_service.proto";
-import "ads/services/media_file_service.proto";
+import "ads/services/recommendation_subscription_service.proto";
 import "ads/services/remarketing_action_service.proto";
 import "ads/services/shared_criterion_service.proto";
 import "ads/services/shared_set_service.proto";
@@ -253,23 +282,45 @@ import "google/api/field_behavior.proto";
 import "google/protobuf/field_mask.proto";
 import "google/rpc/status.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Services";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/services;services";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Services";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/services;services";
 option java_multiple_files = true;
 option java_outer_classname = "GoogleAdsServiceProto";
-option java_package = "com.google.ads.googleads.v11.services";
+option java_package = "com.google.ads.googleads.v26.services";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Services";
-option ruby_package = "Google::Ads::GoogleAds::V11::Services";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Services";
+option ruby_package = "Google::Ads::GoogleAds::V26::Services";
 
 // Proto file describing the GoogleAdsService.
 
 // Service to fetch data and metrics across resources.
+// Use the interactive
+// [Google Ads Query
+// Builder](https://developers.google.com/google-ads/api/fields/latest/overview_query_builder)
+// to construct and validate Google Ads Query Language (GAQL) queries.
+//
+// Search versus SearchStream:
+//
+// * `Search`: Paginated using `next_page_token` with up to 10,000 rows per
+// page. Caches pages across requests. Best for small result sets (< 10,000
+// rows) or user-driven paginated interfaces.
+// * `SearchStream`: Delivers a single stream of response batches with up to
+// 10,000 rows per batch. Lower overhead without request caching. Best for large
+// result sets (> 10,000 rows) or batch reporting workloads.
+//
+// For more details, see
+// [Streaming versus
+// paging](https://developers.google.com/google-ads/api/docs/reporting/streaming).
 service GoogleAdsService {
   option (google.api.default_host) = "googleads.googleapis.com";
   option (google.api.oauth_scopes) = "https://www.googleapis.com/auth/adwords";
 
   // Returns all rows that match the search query.
+  // Uses pagination (`next_page_token`) with up to 10,000 rows per page. For
+  // result sets larger than 10,000 rows, prefer
+  // [GoogleAdsService.SearchStream][google.ads.googleads.v26.services.GoogleAdsService.SearchStream].
+  // To build and validate queries, use the [Google Ads Query
+  // Builder](https://developers.google.com/google-ads/api/fields/latest/overview_query_builder).
   //
   // List of thrown errors:
   //   [AuthenticationError]()
@@ -284,13 +335,19 @@ service GoogleAdsService {
   //   [RequestError]()
   rpc Search(SearchGoogleAdsRequest) returns (SearchGoogleAdsResponse) {
     option (google.api.http) = {
-      post: "/v11/customers/{customer_id=*}/googleAds:search"
+      post: "/v26/customers/{customer_id=*}/googleAds:search"
       body: "*"
     };
     option (google.api.method_signature) = "customer_id,query";
   }
 
   // Returns all rows that match the search stream query.
+  // Streams batches of rows over a single connection without pagination
+  // overhead, making it preferred over
+  // [GoogleAdsService.Search][google.ads.googleads.v26.services.GoogleAdsService.Search]
+  // for large result sets (> 10,000 rows). To build and validate queries, use
+  // the [Google Ads Query
+  // Builder](https://developers.google.com/google-ads/api/fields/latest/overview_query_builder).
   //
   // List of thrown errors:
   //   [AuthenticationError]()
@@ -303,18 +360,20 @@ service GoogleAdsService {
   //   [QueryError]()
   //   [QuotaError]()
   //   [RequestError]()
-  rpc SearchStream(SearchGoogleAdsStreamRequest) returns (stream SearchGoogleAdsStreamResponse) {
+  rpc SearchStream(SearchGoogleAdsStreamRequest)
+      returns (stream SearchGoogleAdsStreamResponse) {
     option (google.api.http) = {
-      post: "/v11/customers/{customer_id=*}/googleAds:searchStream"
+      post: "/v26/customers/{customer_id=*}/googleAds:searchStream"
       body: "*"
     };
     option (google.api.method_signature) = "customer_id,query";
   }
 
-  // Creates, updates, or removes resources. This method supports atomic
-  // transactions with multiple types of resources. For example, you can
-  // atomically create a campaign and a campaign budget, or perform up to
-  // thousands of mutates atomically.
+  // Executes mutate and actions operations. Mutate operations create, update,
+  // or remove resources. Actions perform custom operations. This method
+  // supports atomic transactions with multiple types of resources and
+  // actions. For example, you can atomically create a campaign and a campaign
+  // budget, or perform up to thousands of mutates atomically.
   //
   // This method is essentially a wrapper around a series of mutate methods. The
   // only features it offers over calling those methods directly are:
@@ -425,14 +484,15 @@ service GoogleAdsService {
   //   [YoutubeVideoRegistrationError]()
   rpc Mutate(MutateGoogleAdsRequest) returns (MutateGoogleAdsResponse) {
     option (google.api.http) = {
-      post: "/v11/customers/{customer_id=*}/googleAds:mutate"
+      post: "/v26/customers/{customer_id=*}/googleAds:mutate"
       body: "*"
     };
     option (google.api.method_signature) = "customer_id,mutate_operations";
   }
 }
 
-// Request message for [GoogleAdsService.Search][google.ads.googleads.v11.services.GoogleAdsService.Search].
+// Request message for
+// [GoogleAdsService.Search][google.ads.googleads.v26.services.GoogleAdsService.Search].
 message SearchGoogleAdsRequest {
   // Required. The ID of the customer being queried.
   string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
@@ -446,26 +506,22 @@ message SearchGoogleAdsRequest {
   // the next page of results.
   string page_token = 3;
 
-  // Number of elements to retrieve in a single page.
-  // When too large a page is requested, the server may decide to
-  // further limit the number of returned resources.
+  // This field is deprecated and will be removed in
+  // a future version of the API. Google Ads API returns a
+  // `PAGE_SIZE_NOT_SUPPORTED` error if this field is set in the request
+  // body.
   int32 page_size = 4;
 
   // If true, the request is validated but not executed.
   bool validate_only = 5;
 
-  // If true, the total number of results that match the query ignoring the
-  // LIMIT clause will be included in the response.
-  // Default is false.
-  bool return_total_results_count = 7;
-
-  // Determines whether a summary row will be returned. By default, summary row
-  // is not returned. If requested, the summary row will be sent in a response
-  // by itself after all other query results are returned.
-  google.ads.googleads.v11.enums.SummaryRowSettingEnum.SummaryRowSetting summary_row_setting = 8;
+  // Settings that allow users to specify request count, summary row, and
+  // results behavior.
+  SearchSettings search_settings = 10;
 }
 
-// Response message for [GoogleAdsService.Search][google.ads.googleads.v11.services.GoogleAdsService.Search].
+// Response message for
+// [GoogleAdsService.Search][google.ads.googleads.v26.services.GoogleAdsService.Search].
 message SearchGoogleAdsResponse {
   // The list of rows that matched the query.
   repeated GoogleAdsRow results = 1;
@@ -487,9 +543,16 @@ message SearchGoogleAdsResponse {
   // Summary of metrics means aggregation of metrics across all results,
   // here aggregation could be sum, average, rate, etc.
   GoogleAdsRow summary_row = 6;
+
+  // The amount of resources consumed to serve the query.
+  int64 query_resource_consumption = 8;
+
+  // The metric attributes of the metrics in the results.
+  repeated MetricAttributes metric_attributes = 13;
 }
 
-// Request message for [GoogleAdsService.SearchStream][google.ads.googleads.v11.services.GoogleAdsService.SearchStream].
+// Request message for
+// [GoogleAdsService.SearchStream][google.ads.googleads.v26.services.GoogleAdsService.SearchStream].
 message SearchGoogleAdsStreamRequest {
   // Required. The ID of the customer being queried.
   string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
@@ -500,10 +563,12 @@ message SearchGoogleAdsStreamRequest {
   // Determines whether a summary row will be returned. By default, summary row
   // is not returned. If requested, the summary row will be sent in a response
   // by itself after all other query results are returned.
-  google.ads.googleads.v11.enums.SummaryRowSettingEnum.SummaryRowSetting summary_row_setting = 3;
+  google.ads.googleads.v26.enums.SummaryRowSettingEnum.SummaryRowSetting
+      summary_row_setting = 3;
 }
 
-// Response message for [GoogleAdsService.SearchStream][google.ads.googleads.v11.services.GoogleAdsService.SearchStream].
+// Response message for
+// [GoogleAdsService.SearchStream][google.ads.googleads.v26.services.GoogleAdsService.SearchStream].
 message SearchGoogleAdsStreamResponse {
   // The list of rows that matched the query.
   repeated GoogleAdsRow results = 1;
@@ -518,477 +583,716 @@ message SearchGoogleAdsStreamResponse {
 
   // The unique id of the request that is used for debugging purposes.
   string request_id = 4;
+
+  // The amount of resources consumed to serve the query.
+  // query_resource_consumption for the Summary row and non-Summary responses
+  // are returned separately in their respective rows.
+  // query_resource_consumption for non-Summary responses is returned in the
+  // final batch of results.
+  int64 query_resource_consumption = 6;
+
+  // The metric attributes of the metrics in the results.
+  repeated MetricAttributes metric_attributes = 11;
 }
 
 // A returned row from the query.
 message GoogleAdsRow {
   // The account budget in the query.
-  google.ads.googleads.v11.resources.AccountBudget account_budget = 42;
+  google.ads.googleads.v26.resources.AccountBudget account_budget = 42;
 
   // The account budget proposal referenced in the query.
-  google.ads.googleads.v11.resources.AccountBudgetProposal account_budget_proposal = 43;
+  google.ads.googleads.v26.resources.AccountBudgetProposal
+      account_budget_proposal = 43;
 
   // The AccountLink referenced in the query.
-  google.ads.googleads.v11.resources.AccountLink account_link = 143;
+  google.ads.googleads.v26.resources.AccountLink account_link = 143;
+
+  // The Ad referenced in the query.
+  google.ads.googleads.v26.resources.Ad ad = 227;
 
   // The ad group referenced in the query.
-  google.ads.googleads.v11.resources.AdGroup ad_group = 3;
+  google.ads.googleads.v26.resources.AdGroup ad_group = 3;
 
   // The ad referenced in the query.
-  google.ads.googleads.v11.resources.AdGroupAd ad_group_ad = 16;
+  google.ads.googleads.v26.resources.AdGroupAd ad_group_ad = 16;
 
   // The ad group ad asset combination view in the query.
-  google.ads.googleads.v11.resources.AdGroupAdAssetCombinationView ad_group_ad_asset_combination_view = 193;
+  google.ads.googleads.v26.resources.AdGroupAdAssetCombinationView
+      ad_group_ad_asset_combination_view = 193;
+
+  // The app top combination view in the query.
+  google.ads.googleads.v26.resources.AppTopCombinationView
+      app_top_combination_view = 247;
 
   // The ad group ad asset view in the query.
-  google.ads.googleads.v11.resources.AdGroupAdAssetView ad_group_ad_asset_view = 131;
+  google.ads.googleads.v26.resources.AdGroupAdAssetView ad_group_ad_asset_view =
+      131;
 
   // The ad group ad label referenced in the query.
-  google.ads.googleads.v11.resources.AdGroupAdLabel ad_group_ad_label = 120;
+  google.ads.googleads.v26.resources.AdGroupAdLabel ad_group_ad_label = 120;
 
   // The ad group asset referenced in the query.
-  google.ads.googleads.v11.resources.AdGroupAsset ad_group_asset = 154;
+  google.ads.googleads.v26.resources.AdGroupAsset ad_group_asset = 154;
+
+  // The ad group asset set referenced in the query.
+  google.ads.googleads.v26.resources.AdGroupAssetSet ad_group_asset_set = 196;
 
   // The ad group audience view referenced in the query.
-  google.ads.googleads.v11.resources.AdGroupAudienceView ad_group_audience_view = 57;
+  google.ads.googleads.v26.resources.AdGroupAudienceView
+      ad_group_audience_view = 57;
 
   // The bid modifier referenced in the query.
-  google.ads.googleads.v11.resources.AdGroupBidModifier ad_group_bid_modifier = 24;
+  google.ads.googleads.v26.resources.AdGroupBidModifier ad_group_bid_modifier =
+      24;
 
   // The criterion referenced in the query.
-  google.ads.googleads.v11.resources.AdGroupCriterion ad_group_criterion = 17;
+  google.ads.googleads.v26.resources.AdGroupCriterion ad_group_criterion = 17;
 
   // The ad group criterion customizer referenced in the query.
-  google.ads.googleads.v11.resources.AdGroupCriterionCustomizer ad_group_criterion_customizer = 187;
+  google.ads.googleads.v26.resources.AdGroupCriterionCustomizer
+      ad_group_criterion_customizer = 187;
 
   // The ad group criterion label referenced in the query.
-  google.ads.googleads.v11.resources.AdGroupCriterionLabel ad_group_criterion_label = 121;
+  google.ads.googleads.v26.resources.AdGroupCriterionLabel
+      ad_group_criterion_label = 121;
 
   // The ad group criterion simulation referenced in the query.
-  google.ads.googleads.v11.resources.AdGroupCriterionSimulation ad_group_criterion_simulation = 110;
+  google.ads.googleads.v26.resources.AdGroupCriterionSimulation
+      ad_group_criterion_simulation = 110;
 
   // The ad group customizer referenced in the query.
-  google.ads.googleads.v11.resources.AdGroupCustomizer ad_group_customizer = 185;
-
-  // The ad group extension setting referenced in the query.
-  google.ads.googleads.v11.resources.AdGroupExtensionSetting ad_group_extension_setting = 112;
-
-  // The ad group feed referenced in the query.
-  google.ads.googleads.v11.resources.AdGroupFeed ad_group_feed = 67;
+  google.ads.googleads.v26.resources.AdGroupCustomizer ad_group_customizer =
+      185;
 
   // The ad group label referenced in the query.
-  google.ads.googleads.v11.resources.AdGroupLabel ad_group_label = 115;
+  google.ads.googleads.v26.resources.AdGroupLabel ad_group_label = 115;
 
   // The ad group simulation referenced in the query.
-  google.ads.googleads.v11.resources.AdGroupSimulation ad_group_simulation = 107;
+  google.ads.googleads.v26.resources.AdGroupSimulation ad_group_simulation =
+      107;
 
   // The ad parameter referenced in the query.
-  google.ads.googleads.v11.resources.AdParameter ad_parameter = 130;
+  google.ads.googleads.v26.resources.AdParameter ad_parameter = 130;
 
   // The age range view referenced in the query.
-  google.ads.googleads.v11.resources.AgeRangeView age_range_view = 48;
+  google.ads.googleads.v26.resources.AgeRangeView age_range_view = 48;
 
   // The ad schedule view referenced in the query.
-  google.ads.googleads.v11.resources.AdScheduleView ad_schedule_view = 89;
+  google.ads.googleads.v26.resources.AdScheduleView ad_schedule_view = 89;
+
+  // The AI Max search term ad combination view referenced in the query.
+  google.ads.googleads.v26.resources.AiMaxSearchTermAdCombinationView
+      ai_max_search_term_ad_combination_view = 242;
 
   // The domain category referenced in the query.
-  google.ads.googleads.v11.resources.DomainCategory domain_category = 91;
+  google.ads.googleads.v26.resources.DomainCategory domain_category = 91;
 
   // The asset referenced in the query.
-  google.ads.googleads.v11.resources.Asset asset = 105;
+  google.ads.googleads.v26.resources.Asset asset = 105;
 
   // The asset field type view referenced in the query.
-  google.ads.googleads.v11.resources.AssetFieldTypeView asset_field_type_view = 168;
+  google.ads.googleads.v26.resources.AssetFieldTypeView asset_field_type_view =
+      168;
+
+  // The channel aggregate asset view referenced in the query.
+  google.ads.googleads.v26.resources.ChannelAggregateAssetView
+      channel_aggregate_asset_view = 222;
+
+  // The campaign aggregate asset view referenced in the query.
+  google.ads.googleads.v26.resources.CampaignAggregateAssetView
+      campaign_aggregate_asset_view = 224;
 
   // The asset group asset referenced in the query.
-  google.ads.googleads.v11.resources.AssetGroupAsset asset_group_asset = 173;
+  google.ads.googleads.v26.resources.AssetGroupAsset asset_group_asset = 173;
 
   // The asset group signal referenced in the query.
-  google.ads.googleads.v11.resources.AssetGroupSignal asset_group_signal = 191;
+  google.ads.googleads.v26.resources.AssetGroupSignal asset_group_signal = 191;
 
   // The asset group listing group filter referenced in the query.
-  google.ads.googleads.v11.resources.AssetGroupListingGroupFilter asset_group_listing_group_filter = 182;
+  google.ads.googleads.v26.resources.AssetGroupListingGroupFilter
+      asset_group_listing_group_filter = 182;
 
   // The asset group product group view referenced in the query.
-  google.ads.googleads.v11.resources.AssetGroupProductGroupView asset_group_product_group_view = 189;
+  google.ads.googleads.v26.resources.AssetGroupProductGroupView
+      asset_group_product_group_view = 189;
+
+  // The asset group top combination view referenced in the query.
+  google.ads.googleads.v26.resources.AssetGroupTopCombinationView
+      asset_group_top_combination_view = 199;
 
   // The asset group referenced in the query.
-  google.ads.googleads.v11.resources.AssetGroup asset_group = 172;
+  google.ads.googleads.v26.resources.AssetGroup asset_group = 172;
 
   // The asset set asset referenced in the query.
-  google.ads.googleads.v11.resources.AssetSetAsset asset_set_asset = 180;
+  google.ads.googleads.v26.resources.AssetSetAsset asset_set_asset = 180;
 
   // The asset set referenced in the query.
-  google.ads.googleads.v11.resources.AssetSet asset_set = 179;
+  google.ads.googleads.v26.resources.AssetSet asset_set = 179;
+
+  // The asset set type view referenced in the query.
+  google.ads.googleads.v26.resources.AssetSetTypeView asset_set_type_view = 197;
 
   // The batch job referenced in the query.
-  google.ads.googleads.v11.resources.BatchJob batch_job = 139;
+  google.ads.googleads.v26.resources.BatchJob batch_job = 139;
 
   // The bidding data exclusion referenced in the query.
-  google.ads.googleads.v11.resources.BiddingDataExclusion bidding_data_exclusion = 159;
+  google.ads.googleads.v26.resources.BiddingDataExclusion
+      bidding_data_exclusion = 159;
 
   // The bidding seasonality adjustment referenced in the query.
-  google.ads.googleads.v11.resources.BiddingSeasonalityAdjustment bidding_seasonality_adjustment = 160;
+  google.ads.googleads.v26.resources.BiddingSeasonalityAdjustment
+      bidding_seasonality_adjustment = 160;
 
   // The bidding strategy referenced in the query.
-  google.ads.googleads.v11.resources.BiddingStrategy bidding_strategy = 18;
+  google.ads.googleads.v26.resources.BiddingStrategy bidding_strategy = 18;
 
   // The bidding strategy simulation referenced in the query.
-  google.ads.googleads.v11.resources.BiddingStrategySimulation bidding_strategy_simulation = 158;
+  google.ads.googleads.v26.resources.BiddingStrategySimulation
+      bidding_strategy_simulation = 158;
 
   // The billing setup referenced in the query.
-  google.ads.googleads.v11.resources.BillingSetup billing_setup = 41;
+  google.ads.googleads.v26.resources.BillingSetup billing_setup = 41;
 
   // The call view referenced in the query.
-  google.ads.googleads.v11.resources.CallView call_view = 152;
+  google.ads.googleads.v26.resources.CallView call_view = 152;
 
   // The campaign budget referenced in the query.
-  google.ads.googleads.v11.resources.CampaignBudget campaign_budget = 19;
+  google.ads.googleads.v26.resources.CampaignBudget campaign_budget = 19;
 
   // The campaign referenced in the query.
-  google.ads.googleads.v11.resources.Campaign campaign = 2;
+  google.ads.googleads.v26.resources.Campaign campaign = 2;
 
   // The campaign asset referenced in the query.
-  google.ads.googleads.v11.resources.CampaignAsset campaign_asset = 142;
+  google.ads.googleads.v26.resources.CampaignAsset campaign_asset = 142;
 
   // The campaign asset set referenced in the query.
-  google.ads.googleads.v11.resources.CampaignAssetSet campaign_asset_set = 181;
+  google.ads.googleads.v26.resources.CampaignAssetSet campaign_asset_set = 181;
 
   // The campaign audience view referenced in the query.
-  google.ads.googleads.v11.resources.CampaignAudienceView campaign_audience_view = 69;
+  google.ads.googleads.v26.resources.CampaignAudienceView
+      campaign_audience_view = 69;
 
   // The campaign bid modifier referenced in the query.
-  google.ads.googleads.v11.resources.CampaignBidModifier campaign_bid_modifier = 26;
+  google.ads.googleads.v26.resources.CampaignBidModifier campaign_bid_modifier =
+      26;
 
   // The CampaignConversionGoal referenced in the query.
-  google.ads.googleads.v11.resources.CampaignConversionGoal campaign_conversion_goal = 175;
+  google.ads.googleads.v26.resources.CampaignConversionGoal
+      campaign_conversion_goal = 175;
 
   // The campaign criterion referenced in the query.
-  google.ads.googleads.v11.resources.CampaignCriterion campaign_criterion = 20;
-
-  // The campaign criterion simulation referenced in the query.
-  google.ads.googleads.v11.resources.CampaignCriterionSimulation campaign_criterion_simulation = 111;
+  google.ads.googleads.v26.resources.CampaignCriterion campaign_criterion = 20;
 
   // The campaign customizer referenced in the query.
-  google.ads.googleads.v11.resources.CampaignCustomizer campaign_customizer = 186;
+  google.ads.googleads.v26.resources.CampaignCustomizer campaign_customizer =
+      186;
 
   // The campaign draft referenced in the query.
-  google.ads.googleads.v11.resources.CampaignDraft campaign_draft = 49;
-
-  // The campaign experiment referenced in the query.
-  google.ads.googleads.v11.resources.CampaignExperiment campaign_experiment = 84;
-
-  // The campaign extension setting referenced in the query.
-  google.ads.googleads.v11.resources.CampaignExtensionSetting campaign_extension_setting = 113;
-
-  // The campaign feed referenced in the query.
-  google.ads.googleads.v11.resources.CampaignFeed campaign_feed = 63;
+  google.ads.googleads.v26.resources.CampaignDraft campaign_draft = 49;
 
   // Campaign Group referenced in AWQL query.
-  google.ads.googleads.v11.resources.CampaignGroup campaign_group = 25;
+  google.ads.googleads.v26.resources.CampaignGroup campaign_group = 25;
+
+  // The campaign goal config referenced in the query.
+  google.ads.googleads.v26.resources.CampaignGoalConfig campaign_goal_config =
+      236;
 
   // The campaign label referenced in the query.
-  google.ads.googleads.v11.resources.CampaignLabel campaign_label = 108;
+  google.ads.googleads.v26.resources.CampaignLabel campaign_label = 108;
+
+  // The campaign search term insight referenced in the query.
+  google.ads.googleads.v26.resources.CampaignSearchTermInsight
+      campaign_search_term_insight = 204;
+
+  // The campaign-level search term view referenced in the query.
+  google.ads.googleads.v26.resources.CampaignSearchTermView
+      campaign_search_term_view = 243;
 
   // Campaign Shared Set referenced in AWQL query.
-  google.ads.googleads.v11.resources.CampaignSharedSet campaign_shared_set = 30;
+  google.ads.googleads.v26.resources.CampaignSharedSet campaign_shared_set = 30;
 
   // The campaign simulation referenced in the query.
-  google.ads.googleads.v11.resources.CampaignSimulation campaign_simulation = 157;
+  google.ads.googleads.v26.resources.CampaignSimulation campaign_simulation =
+      157;
 
   // The carrier constant referenced in the query.
-  google.ads.googleads.v11.resources.CarrierConstant carrier_constant = 66;
+  google.ads.googleads.v26.resources.CarrierConstant carrier_constant = 66;
+
+  // The cart data sales view referenced in the query.
+  google.ads.googleads.v26.resources.CartDataSalesView cart_data_sales_view =
+      221;
 
   // The ChangeEvent referenced in the query.
-  google.ads.googleads.v11.resources.ChangeEvent change_event = 145;
+  google.ads.googleads.v26.resources.ChangeEvent change_event = 145;
 
   // The ChangeStatus referenced in the query.
-  google.ads.googleads.v11.resources.ChangeStatus change_status = 37;
+  google.ads.googleads.v26.resources.ChangeStatus change_status = 37;
 
   // The CombinedAudience referenced in the query.
-  google.ads.googleads.v11.resources.CombinedAudience combined_audience = 148;
+  google.ads.googleads.v26.resources.CombinedAudience combined_audience = 148;
 
   // The Audience referenced in the query.
-  google.ads.googleads.v11.resources.Audience audience = 190;
+  google.ads.googleads.v26.resources.Audience audience = 190;
 
   // The conversion action referenced in the query.
-  google.ads.googleads.v11.resources.ConversionAction conversion_action = 103;
+  google.ads.googleads.v26.resources.ConversionAction conversion_action = 103;
 
   // The conversion custom variable referenced in the query.
-  google.ads.googleads.v11.resources.ConversionCustomVariable conversion_custom_variable = 153;
+  google.ads.googleads.v26.resources.ConversionCustomVariable
+      conversion_custom_variable = 153;
 
   // The ConversionGoalCampaignConfig referenced in the query.
-  google.ads.googleads.v11.resources.ConversionGoalCampaignConfig conversion_goal_campaign_config = 177;
+  google.ads.googleads.v26.resources.ConversionGoalCampaignConfig
+      conversion_goal_campaign_config = 177;
 
   // The conversion value rule referenced in the query.
-  google.ads.googleads.v11.resources.ConversionValueRule conversion_value_rule = 164;
+  google.ads.googleads.v26.resources.ConversionValueRule conversion_value_rule =
+      164;
 
   // The conversion value rule set referenced in the query.
-  google.ads.googleads.v11.resources.ConversionValueRuleSet conversion_value_rule_set = 165;
+  google.ads.googleads.v26.resources.ConversionValueRuleSet
+      conversion_value_rule_set = 165;
 
   // The ClickView referenced in the query.
-  google.ads.googleads.v11.resources.ClickView click_view = 122;
+  google.ads.googleads.v26.resources.ClickView click_view = 122;
 
   // The currency constant referenced in the query.
-  google.ads.googleads.v11.resources.CurrencyConstant currency_constant = 134;
+  google.ads.googleads.v26.resources.CurrencyConstant currency_constant = 134;
 
   // The CustomAudience referenced in the query.
-  google.ads.googleads.v11.resources.CustomAudience custom_audience = 147;
+  google.ads.googleads.v26.resources.CustomAudience custom_audience = 147;
 
   // The CustomConversionGoal referenced in the query.
-  google.ads.googleads.v11.resources.CustomConversionGoal custom_conversion_goal = 176;
+  google.ads.googleads.v26.resources.CustomConversionGoal
+      custom_conversion_goal = 176;
 
   // The CustomInterest referenced in the query.
-  google.ads.googleads.v11.resources.CustomInterest custom_interest = 104;
+  google.ads.googleads.v26.resources.CustomInterest custom_interest = 104;
 
   // The customer referenced in the query.
-  google.ads.googleads.v11.resources.Customer customer = 1;
+  google.ads.googleads.v26.resources.Customer customer = 1;
 
   // The customer asset referenced in the query.
-  google.ads.googleads.v11.resources.CustomerAsset customer_asset = 155;
+  google.ads.googleads.v26.resources.CustomerAsset customer_asset = 155;
+
+  // The customer asset set referenced in the query.
+  google.ads.googleads.v26.resources.CustomerAssetSet customer_asset_set = 195;
+
+  // The customer budget network setting referenced in the query.
+  google.ads.googleads.v26.resources.CustomerBudgetNetworkSetting
+      customer_budget_network_setting = 268;
 
   // The accessible bidding strategy referenced in the query.
-  google.ads.googleads.v11.resources.AccessibleBiddingStrategy accessible_bidding_strategy = 169;
+  google.ads.googleads.v26.resources.AccessibleBiddingStrategy
+      accessible_bidding_strategy = 169;
 
   // The customer customizer referenced in the query.
-  google.ads.googleads.v11.resources.CustomerCustomizer customer_customizer = 184;
+  google.ads.googleads.v26.resources.CustomerCustomizer customer_customizer =
+      184;
 
   // The CustomerManagerLink referenced in the query.
-  google.ads.googleads.v11.resources.CustomerManagerLink customer_manager_link = 61;
+  google.ads.googleads.v26.resources.CustomerManagerLink customer_manager_link =
+      61;
 
   // The CustomerClientLink referenced in the query.
-  google.ads.googleads.v11.resources.CustomerClientLink customer_client_link = 62;
+  google.ads.googleads.v26.resources.CustomerClientLink customer_client_link =
+      62;
 
   // The CustomerClient referenced in the query.
-  google.ads.googleads.v11.resources.CustomerClient customer_client = 70;
+  google.ads.googleads.v26.resources.CustomerClient customer_client = 70;
 
   // The CustomerConversionGoal referenced in the query.
-  google.ads.googleads.v11.resources.CustomerConversionGoal customer_conversion_goal = 174;
-
-  // The customer extension setting referenced in the query.
-  google.ads.googleads.v11.resources.CustomerExtensionSetting customer_extension_setting = 114;
-
-  // The customer feed referenced in the query.
-  google.ads.googleads.v11.resources.CustomerFeed customer_feed = 64;
+  google.ads.googleads.v26.resources.CustomerConversionGoal
+      customer_conversion_goal = 174;
 
   // The customer label referenced in the query.
-  google.ads.googleads.v11.resources.CustomerLabel customer_label = 124;
+  google.ads.googleads.v26.resources.CustomerLabel customer_label = 124;
 
   // The customer negative criterion referenced in the query.
-  google.ads.googleads.v11.resources.CustomerNegativeCriterion customer_negative_criterion = 88;
+  google.ads.googleads.v26.resources.CustomerNegativeCriterion
+      customer_negative_criterion = 88;
+
+  // The customer search term insight referenced in the query.
+  google.ads.googleads.v26.resources.CustomerSearchTermInsight
+      customer_search_term_insight = 205;
 
   // The CustomerUserAccess referenced in the query.
-  google.ads.googleads.v11.resources.CustomerUserAccess customer_user_access = 146;
+  google.ads.googleads.v26.resources.CustomerUserAccess customer_user_access =
+      146;
 
   // The CustomerUserAccessInvitation referenced in the query.
-  google.ads.googleads.v11.resources.CustomerUserAccessInvitation customer_user_access_invitation = 150;
+  google.ads.googleads.v26.resources.CustomerUserAccessInvitation
+      customer_user_access_invitation = 150;
 
   // The customizer attribute referenced in the query.
-  google.ads.googleads.v11.resources.CustomizerAttribute customizer_attribute = 178;
+  google.ads.googleads.v26.resources.CustomizerAttribute customizer_attribute =
+      178;
+
+  // The data link referenced in the query.
+  google.ads.googleads.v26.resources.DataLink data_link = 230;
+
+  // The detail content suitability placement view referenced in the query.
+  google.ads.googleads.v26.resources.DetailContentSuitabilityPlacementView
+      detail_content_suitability_placement_view = 238;
 
   // The detail placement view referenced in the query.
-  google.ads.googleads.v11.resources.DetailPlacementView detail_placement_view = 118;
+  google.ads.googleads.v26.resources.DetailPlacementView detail_placement_view =
+      118;
 
   // The detailed demographic referenced in the query.
-  google.ads.googleads.v11.resources.DetailedDemographic detailed_demographic = 166;
+  google.ads.googleads.v26.resources.DetailedDemographic detailed_demographic =
+      166;
 
   // The display keyword view referenced in the query.
-  google.ads.googleads.v11.resources.DisplayKeywordView display_keyword_view = 47;
+  google.ads.googleads.v26.resources.DisplayKeywordView display_keyword_view =
+      47;
 
   // The distance view referenced in the query.
-  google.ads.googleads.v11.resources.DistanceView distance_view = 132;
+  google.ads.googleads.v26.resources.DistanceView distance_view = 132;
 
   // The dynamic search ads search term view referenced in the query.
-  google.ads.googleads.v11.resources.DynamicSearchAdsSearchTermView dynamic_search_ads_search_term_view = 106;
+  google.ads.googleads.v26.resources.DynamicSearchAdsSearchTermView
+      dynamic_search_ads_search_term_view = 106;
 
   // The expanded landing page view referenced in the query.
-  google.ads.googleads.v11.resources.ExpandedLandingPageView expanded_landing_page_view = 128;
+  google.ads.googleads.v26.resources.ExpandedLandingPageView
+      expanded_landing_page_view = 128;
 
-  // The extension feed item referenced in the query.
-  google.ads.googleads.v11.resources.ExtensionFeedItem extension_feed_item = 85;
-
-  // The feed referenced in the query.
-  google.ads.googleads.v11.resources.Feed feed = 46;
-
-  // The feed item referenced in the query.
-  google.ads.googleads.v11.resources.FeedItem feed_item = 50;
-
-  // The feed item set referenced in the query.
-  google.ads.googleads.v11.resources.FeedItemSet feed_item_set = 149;
-
-  // The feed item set link referenced in the query.
-  google.ads.googleads.v11.resources.FeedItemSetLink feed_item_set_link = 151;
-
-  // The feed item target referenced in the query.
-  google.ads.googleads.v11.resources.FeedItemTarget feed_item_target = 116;
-
-  // The feed mapping referenced in the query.
-  google.ads.googleads.v11.resources.FeedMapping feed_mapping = 58;
-
-  // The feed placeholder view referenced in the query.
-  google.ads.googleads.v11.resources.FeedPlaceholderView feed_placeholder_view = 97;
+  // The final url expansion asset view referenced in the query.
+  google.ads.googleads.v26.resources.FinalUrlExpansionAssetView
+      final_url_expansion_asset_view = 240;
 
   // The gender view referenced in the query.
-  google.ads.googleads.v11.resources.GenderView gender_view = 40;
+  google.ads.googleads.v26.resources.GenderView gender_view = 40;
 
   // The geo target constant referenced in the query.
-  google.ads.googleads.v11.resources.GeoTargetConstant geo_target_constant = 23;
+  google.ads.googleads.v26.resources.GeoTargetConstant geo_target_constant = 23;
 
   // The geographic view referenced in the query.
-  google.ads.googleads.v11.resources.GeographicView geographic_view = 125;
+  google.ads.googleads.v26.resources.GeographicView geographic_view = 125;
+
+  // The goal in the query.
+  google.ads.googleads.v26.resources.Goal goal = 237;
+
+  // The group content suitability placement view referenced in the query.
+  google.ads.googleads.v26.resources.GroupContentSuitabilityPlacementView
+      group_content_suitability_placement_view = 239;
 
   // The group placement view referenced in the query.
-  google.ads.googleads.v11.resources.GroupPlacementView group_placement_view = 119;
+  google.ads.googleads.v26.resources.GroupPlacementView group_placement_view =
+      119;
 
   // The hotel group view referenced in the query.
-  google.ads.googleads.v11.resources.HotelGroupView hotel_group_view = 51;
+  google.ads.googleads.v26.resources.HotelGroupView hotel_group_view = 51;
 
   // The hotel performance view referenced in the query.
-  google.ads.googleads.v11.resources.HotelPerformanceView hotel_performance_view = 71;
+  google.ads.googleads.v26.resources.HotelPerformanceView
+      hotel_performance_view = 71;
 
   // The hotel reconciliation referenced in the query.
-  google.ads.googleads.v11.resources.HotelReconciliation hotel_reconciliation = 188;
+  google.ads.googleads.v26.resources.HotelReconciliation hotel_reconciliation =
+      188;
 
   // The income range view referenced in the query.
-  google.ads.googleads.v11.resources.IncomeRangeView income_range_view = 138;
+  google.ads.googleads.v26.resources.IncomeRangeView income_range_view = 138;
 
   // The keyword view referenced in the query.
-  google.ads.googleads.v11.resources.KeywordView keyword_view = 21;
+  google.ads.googleads.v26.resources.KeywordView keyword_view = 21;
 
   // The keyword plan referenced in the query.
-  google.ads.googleads.v11.resources.KeywordPlan keyword_plan = 32;
+  google.ads.googleads.v26.resources.KeywordPlan keyword_plan = 32;
 
   // The keyword plan campaign referenced in the query.
-  google.ads.googleads.v11.resources.KeywordPlanCampaign keyword_plan_campaign = 33;
+  google.ads.googleads.v26.resources.KeywordPlanCampaign keyword_plan_campaign =
+      33;
 
   // The keyword plan campaign keyword referenced in the query.
-  google.ads.googleads.v11.resources.KeywordPlanCampaignKeyword keyword_plan_campaign_keyword = 140;
+  google.ads.googleads.v26.resources.KeywordPlanCampaignKeyword
+      keyword_plan_campaign_keyword = 140;
 
   // The keyword plan ad group referenced in the query.
-  google.ads.googleads.v11.resources.KeywordPlanAdGroup keyword_plan_ad_group = 35;
+  google.ads.googleads.v26.resources.KeywordPlanAdGroup keyword_plan_ad_group =
+      35;
 
   // The keyword plan ad group referenced in the query.
-  google.ads.googleads.v11.resources.KeywordPlanAdGroupKeyword keyword_plan_ad_group_keyword = 141;
+  google.ads.googleads.v26.resources.KeywordPlanAdGroupKeyword
+      keyword_plan_ad_group_keyword = 141;
 
   // The keyword theme constant referenced in the query.
-  google.ads.googleads.v11.resources.KeywordThemeConstant keyword_theme_constant = 163;
+  google.ads.googleads.v26.resources.KeywordThemeConstant
+      keyword_theme_constant = 163;
 
   // The label referenced in the query.
-  google.ads.googleads.v11.resources.Label label = 52;
+  google.ads.googleads.v26.resources.Label label = 52;
 
   // The landing page view referenced in the query.
-  google.ads.googleads.v11.resources.LandingPageView landing_page_view = 126;
+  google.ads.googleads.v26.resources.LandingPageView landing_page_view = 126;
 
   // The language constant referenced in the query.
-  google.ads.googleads.v11.resources.LanguageConstant language_constant = 55;
+  google.ads.googleads.v26.resources.LanguageConstant language_constant = 55;
 
   // The location view referenced in the query.
-  google.ads.googleads.v11.resources.LocationView location_view = 123;
+  google.ads.googleads.v26.resources.LocationView location_view = 123;
+
+  // The location interest view referenced in the query.
+  google.ads.googleads.v26.resources.LocationInterestView
+      location_interest_view = 241;
 
   // The managed placement view referenced in the query.
-  google.ads.googleads.v11.resources.ManagedPlacementView managed_placement_view = 53;
+  google.ads.googleads.v26.resources.ManagedPlacementView
+      managed_placement_view = 53;
+
+  // The matched location interest view referenced in the query.
+  google.ads.googleads.v26.resources.MatchedLocationInterestView
+      matched_location_interest_view = 248;
+
+  // The content criterion view referenced in the query.
+  google.ads.googleads.v26.resources.ContentCriterionView
+      content_criterion_view = 232;
 
   // The media file referenced in the query.
-  google.ads.googleads.v11.resources.MediaFile media_file = 90;
+  google.ads.googleads.v26.resources.MediaFile media_file = 90;
+
+  // The local services employee referenced in the query.
+  google.ads.googleads.v26.resources.LocalServicesEmployee
+      local_services_employee = 223;
+
+  // The local services verification artifact referenced in the query.
+  google.ads.googleads.v26.resources.LocalServicesVerificationArtifact
+      local_services_verification_artifact = 211;
 
   // The mobile app category constant referenced in the query.
-  google.ads.googleads.v11.resources.MobileAppCategoryConstant mobile_app_category_constant = 87;
+  google.ads.googleads.v26.resources.MobileAppCategoryConstant
+      mobile_app_category_constant = 87;
 
   // The mobile device constant referenced in the query.
-  google.ads.googleads.v11.resources.MobileDeviceConstant mobile_device_constant = 98;
+  google.ads.googleads.v26.resources.MobileDeviceConstant
+      mobile_device_constant = 98;
+
+  // The multi party auth review referenced in the query.
+  google.ads.googleads.v26.resources.MultiPartyAuthReview
+      multi_party_auth_review = 265;
+
+  // Offline conversion upload summary at customer level.
+  google.ads.googleads.v26.resources.OfflineConversionUploadClientSummary
+      offline_conversion_upload_client_summary = 216;
+
+  // Offline conversion upload summary at conversion type level.
+  google.ads.googleads.v26.resources
+      .OfflineConversionUploadConversionActionSummary
+          offline_conversion_upload_conversion_action_summary = 228;
 
   // The offline user data job referenced in the query.
-  google.ads.googleads.v11.resources.OfflineUserDataJob offline_user_data_job = 137;
+  google.ads.googleads.v26.resources.OfflineUserDataJob offline_user_data_job =
+      137;
 
   // The operating system version constant referenced in the query.
-  google.ads.googleads.v11.resources.OperatingSystemVersionConstant operating_system_version_constant = 86;
+  google.ads.googleads.v26.resources.OperatingSystemVersionConstant
+      operating_system_version_constant = 86;
 
   // The paid organic search term view referenced in the query.
-  google.ads.googleads.v11.resources.PaidOrganicSearchTermView paid_organic_search_term_view = 129;
+  google.ads.googleads.v26.resources.PaidOrganicSearchTermView
+      paid_organic_search_term_view = 129;
+
+  // The qualifying question referenced in the query.
+  google.ads.googleads.v26.resources.QualifyingQuestion qualifying_question =
+      202;
 
   // The parental status view referenced in the query.
-  google.ads.googleads.v11.resources.ParentalStatusView parental_status_view = 45;
+  google.ads.googleads.v26.resources.ParentalStatusView parental_status_view =
+      45;
 
-  // The Product Bidding Category referenced in the query.
-  google.ads.googleads.v11.resources.ProductBiddingCategoryConstant product_bidding_category_constant = 109;
+  // The Partner Match user list view referenced in the query.
+  google.ads.googleads.v26.resources.PartnerMatchUserListView
+      partner_match_user_list_view = 270;
+
+  // The per store view referenced in the query.
+  google.ads.googleads.v26.resources.PerStoreView per_store_view = 198;
+
+  // The performance max placement view referenced in the query.
+  google.ads.googleads.v26.resources.PerformanceMaxPlacementView
+      performance_max_placement_view = 233;
+
+  // The product category referenced in the query.
+  google.ads.googleads.v26.resources.ProductCategoryConstant
+      product_category_constant = 208;
 
   // The product group view referenced in the query.
-  google.ads.googleads.v11.resources.ProductGroupView product_group_view = 54;
+  google.ads.googleads.v26.resources.ProductGroupView product_group_view = 54;
+
+  // The product link referenced in the query.
+  google.ads.googleads.v26.resources.ProductLink product_link = 194;
+
+  // The product link invitation in the query.
+  google.ads.googleads.v26.resources.ProductLinkInvitation
+      product_link_invitation = 209;
 
   // The recommendation referenced in the query.
-  google.ads.googleads.v11.resources.Recommendation recommendation = 22;
+  google.ads.googleads.v26.resources.Recommendation recommendation = 22;
+
+  // The recommendation subscription referenced in the query.
+  google.ads.googleads.v26.resources.RecommendationSubscription
+      recommendation_subscription = 220;
 
   // The search term view referenced in the query.
-  google.ads.googleads.v11.resources.SearchTermView search_term_view = 68;
+  google.ads.googleads.v26.resources.SearchTermView search_term_view = 68;
 
   // The shared set referenced in the query.
-  google.ads.googleads.v11.resources.SharedCriterion shared_criterion = 29;
+  google.ads.googleads.v26.resources.SharedCriterion shared_criterion = 29;
 
   // The shared set referenced in the query.
-  google.ads.googleads.v11.resources.SharedSet shared_set = 27;
+  google.ads.googleads.v26.resources.SharedSet shared_set = 27;
 
   // The Smart campaign setting referenced in the query.
-  google.ads.googleads.v11.resources.SmartCampaignSetting smart_campaign_setting = 167;
+  google.ads.googleads.v26.resources.SmartCampaignSetting
+      smart_campaign_setting = 167;
 
   // The shopping performance view referenced in the query.
-  google.ads.googleads.v11.resources.ShoppingPerformanceView shopping_performance_view = 117;
+  google.ads.googleads.v26.resources.ShoppingPerformanceView
+      shopping_performance_view = 117;
+
+  // The shopping product referenced in the query.
+  google.ads.googleads.v26.resources.ShoppingProduct shopping_product = 226;
 
   // The Smart campaign search term view referenced in the query.
-  google.ads.googleads.v11.resources.SmartCampaignSearchTermView smart_campaign_search_term_view = 170;
+  google.ads.googleads.v26.resources.SmartCampaignSearchTermView
+      smart_campaign_search_term_view = 170;
+
+  // The Targeting expansion view referenced in the query.
+  google.ads.googleads.v26.resources.TargetingExpansionView
+      targeting_expansion_view = 244;
 
   // The AccountLink referenced in the query.
-  google.ads.googleads.v11.resources.ThirdPartyAppAnalyticsLink third_party_app_analytics_link = 144;
+  google.ads.googleads.v26.resources.ThirdPartyAppAnalyticsLink
+      third_party_app_analytics_link = 144;
 
   // The topic view referenced in the query.
-  google.ads.googleads.v11.resources.TopicView topic_view = 44;
+  google.ads.googleads.v26.resources.TopicView topic_view = 44;
+
+  // The travel activity group view referenced in the query.
+  google.ads.googleads.v26.resources.TravelActivityGroupView
+      travel_activity_group_view = 201;
+
+  // The travel activity performance view referenced in the query.
+  google.ads.googleads.v26.resources.TravelActivityPerformanceView
+      travel_activity_performance_view = 200;
 
   // The experiment referenced in the query.
-  google.ads.googleads.v11.resources.Experiment experiment = 133;
+  google.ads.googleads.v26.resources.Experiment experiment = 133;
 
   // The experiment arm referenced in the query.
-  google.ads.googleads.v11.resources.ExperimentArm experiment_arm = 183;
+  google.ads.googleads.v26.resources.ExperimentArm experiment_arm = 183;
 
   // The user interest referenced in the query.
-  google.ads.googleads.v11.resources.UserInterest user_interest = 59;
+  google.ads.googleads.v26.resources.UserInterest user_interest = 59;
 
   // The life event referenced in the query.
-  google.ads.googleads.v11.resources.LifeEvent life_event = 161;
+  google.ads.googleads.v26.resources.LifeEvent life_event = 161;
 
   // The user list referenced in the query.
-  google.ads.googleads.v11.resources.UserList user_list = 38;
+  google.ads.googleads.v26.resources.UserList user_list = 38;
+
+  // The user list customer type in the query.
+  google.ads.googleads.v26.resources.UserListCustomerType
+      user_list_customer_type = 225;
 
   // The user location view referenced in the query.
-  google.ads.googleads.v11.resources.UserLocationView user_location_view = 135;
+  google.ads.googleads.v26.resources.UserLocationView user_location_view = 135;
 
   // The remarketing action referenced in the query.
-  google.ads.googleads.v11.resources.RemarketingAction remarketing_action = 60;
+  google.ads.googleads.v26.resources.RemarketingAction remarketing_action = 60;
 
   // The topic constant referenced in the query.
-  google.ads.googleads.v11.resources.TopicConstant topic_constant = 31;
+  google.ads.googleads.v26.resources.TopicConstant topic_constant = 31;
 
   // The video referenced in the query.
-  google.ads.googleads.v11.resources.Video video = 39;
+  google.ads.googleads.v26.resources.Video video = 39;
+
+  // The video enhancement referenced in the query.
+  google.ads.googleads.v26.resources.VideoEnhancement video_enhancement = 250;
 
   // The webpage view referenced in the query.
-  google.ads.googleads.v11.resources.WebpageView webpage_view = 162;
+  google.ads.googleads.v26.resources.WebpageView webpage_view = 162;
 
   // The lead form user submission referenced in the query.
-  google.ads.googleads.v11.resources.LeadFormSubmissionData lead_form_submission_data = 192;
+  google.ads.googleads.v26.resources.LeadFormSubmissionData
+      lead_form_submission_data = 192;
+
+  // The local services lead referenced in the query.
+  google.ads.googleads.v26.resources.LocalServicesLead local_services_lead =
+      210;
+
+  // The local services lead conversationreferenced in the query.
+  google.ads.googleads.v26.resources.LocalServicesLeadConversation
+      local_services_lead_conversation = 214;
+
+  // The lift measurement config referenced in the query.
+  google.ads.googleads.v26.resources.LiftMeasurementConfig
+      lift_measurement_config = 251;
+
+  // The brand lift measurement by age range referenced in the query.
+  google.ads.googleads.v26.resources.LiftMeasurementAgeRange
+      lift_measurement_age_range = 260;
+
+  // The brand lift measurement by gender referenced in the query.
+  google.ads.googleads.v26.resources.LiftMeasurementGender
+      lift_measurement_gender = 261;
+
+  // The brand lift measurement by device referenced in the query.
+  google.ads.googleads.v26.resources.LiftMeasurementDevice
+      lift_measurement_device = 262;
+
+  // The brand lift measurement by campaign referenced in the query.
+  google.ads.googleads.v26.resources.LiftMeasurementCampaign
+      lift_measurement_campaign = 263;
+
+  // The brand lift measurement by video referenced in the query.
+  google.ads.googleads.v26.resources.LiftMeasurementVideo
+      lift_measurement_video = 264;
+
+  // The lift measurement flight referenced in the query.
+  google.ads.googleads.v26.resources.LiftMeasurementFlight
+      lift_measurement_flight = 266;
+
+  // The search lift keyword bundle referenced in the query.
+  google.ads.googleads.v26.resources.SearchLiftKeywordBundle
+      search_lift_keyword_bundle = 267;
+
+  // The android privacy shared key google ad group referenced in the query.
+  google.ads.googleads.v26.resources.AndroidPrivacySharedKeyGoogleAdGroup
+      android_privacy_shared_key_google_ad_group = 217;
+
+  // The android privacy shared key google campaign referenced in the query.
+  google.ads.googleads.v26.resources.AndroidPrivacySharedKeyGoogleCampaign
+      android_privacy_shared_key_google_campaign = 218;
+
+  // The android privacy shared key google network type referenced in the query.
+  google.ads.googleads.v26.resources.AndroidPrivacySharedKeyGoogleNetworkType
+      android_privacy_shared_key_google_network_type = 219;
+
+  // The YouTube video upload referenced in the query.
+  google.ads.googleads.v26.resources.YouTubeVideoUpload you_tube_video_upload =
+      245;
+
+  // The applied incentive referenced in the query.
+  google.ads.googleads.v26.resources.AppliedIncentive applied_incentive = 246;
 
   // The metrics.
-  google.ads.googleads.v11.common.Metrics metrics = 4;
+  google.ads.googleads.v26.common.Metrics metrics = 4;
 
   // The segments.
-  google.ads.googleads.v11.common.Segments segments = 102;
+  google.ads.googleads.v26.common.Segments segments = 102;
 }
 
-// Request message for [GoogleAdsService.Mutate][google.ads.googleads.v11.services.GoogleAdsService.Mutate].
+// Request message for
+// [GoogleAdsService.Mutate][google.ads.googleads.v26.services.GoogleAdsService.Mutate].
 message MutateGoogleAdsRequest {
   // Required. The ID of the customer whose resources are being modified.
   string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
 
   // Required. The list of operations to perform on individual resources.
-  repeated MutateOperation mutate_operations = 2 [(google.api.field_behavior) = REQUIRED];
+  repeated MutateOperation mutate_operations = 2
+      [(google.api.field_behavior) = REQUIRED];
 
   // If true, successful operations will be carried out and invalid
   // operations will return errors. If false, all operations will be carried
@@ -996,18 +1300,20 @@ message MutateGoogleAdsRequest {
   // Default is false.
   bool partial_failure = 3;
 
-  // If true, the request is validated but not executed. Only errors are
-  // returned, not results.
+  // If true, the request is validated but not executed. Mutates only return
+  // errors, not results. Actions return results and errors.
   bool validate_only = 4;
 
   // The response content type setting. Determines whether the mutable resource
   // or just the resource name should be returned post mutation. The mutable
   // resource will only be returned if the resource has the appropriate response
   // field. For example, MutateCampaignResult.campaign.
-  google.ads.googleads.v11.enums.ResponseContentTypeEnum.ResponseContentType response_content_type = 5;
+  google.ads.googleads.v26.enums.ResponseContentTypeEnum.ResponseContentType
+      response_content_type = 5;
 }
 
-// Response message for [GoogleAdsService.Mutate][google.ads.googleads.v11.services.GoogleAdsService.Mutate].
+// Response message for
+// [GoogleAdsService.Mutate][google.ads.googleads.v26.services.GoogleAdsService.Mutate].
 message MutateGoogleAdsResponse {
   // Errors that pertain to operation failures in the partial failure mode.
   // Returned only when partial_failure = true and all errors occur inside the
@@ -1019,9 +1325,10 @@ message MutateGoogleAdsResponse {
   repeated MutateOperationResponse mutate_operation_responses = 1;
 }
 
-// A single operation (create, update, remove) on a resource.
+// A single operation (create, update, remove) on a resource, or execute an
+// action.
 message MutateOperation {
-  // The mutate operation.
+  // The mutate or action operation.
   oneof operation {
     // An ad group ad label mutate operation.
     AdGroupAdLabelOperation ad_group_ad_label_operation = 17;
@@ -1036,7 +1343,8 @@ message MutateOperation {
     AdGroupBidModifierOperation ad_group_bid_modifier_operation = 2;
 
     // An ad group criterion customizer mutate operation.
-    AdGroupCriterionCustomizerOperation ad_group_criterion_customizer_operation = 77;
+    AdGroupCriterionCustomizerOperation
+        ad_group_criterion_customizer_operation = 77;
 
     // An ad group criterion label mutate operation.
     AdGroupCriterionLabelOperation ad_group_criterion_label_operation = 18;
@@ -1046,12 +1354,6 @@ message MutateOperation {
 
     // An ad group customizer mutate operation.
     AdGroupCustomizerOperation ad_group_customizer_operation = 75;
-
-    // An ad group extension setting mutate operation.
-    AdGroupExtensionSettingOperation ad_group_extension_setting_operation = 19;
-
-    // An ad group feed mutate operation.
-    AdGroupFeedOperation ad_group_feed_operation = 20;
 
     // An ad group label mutate operation.
     AdGroupLabelOperation ad_group_label_operation = 21;
@@ -1072,7 +1374,8 @@ message MutateOperation {
     AssetGroupAssetOperation asset_group_asset_operation = 65;
 
     // An asset group listing group filter mutate operation.
-    AssetGroupListingGroupFilterOperation asset_group_listing_group_filter_operation = 78;
+    AssetGroupListingGroupFilterOperation
+        asset_group_listing_group_filter_operation = 78;
 
     // An asset group signal mutate operation.
     AssetGroupSignalOperation asset_group_signal_operation = 80;
@@ -1093,10 +1396,15 @@ message MutateOperation {
     BiddingDataExclusionOperation bidding_data_exclusion_operation = 58;
 
     // A bidding seasonality adjustment mutate operation.
-    BiddingSeasonalityAdjustmentOperation bidding_seasonality_adjustment_operation = 59;
+    BiddingSeasonalityAdjustmentOperation
+        bidding_seasonality_adjustment_operation = 59;
 
     // A bidding strategy mutate operation.
     BiddingStrategyOperation bidding_strategy_operation = 6;
+
+    // Request message for the BookCampaigns action.
+    google.ads.googleads.v26.actions.BookCampaignsOperation
+        book_campaigns_operation = 89;
 
     // A campaign asset mutate operation.
     CampaignAssetOperation campaign_asset_operation = 52;
@@ -1116,20 +1424,11 @@ message MutateOperation {
     // A campaign criterion mutate operation.
     CampaignCriterionOperation campaign_criterion_operation = 13;
 
-    // An campaign customizer mutate operation.
+    // A campaign customizer mutate operation.
     CampaignCustomizerOperation campaign_customizer_operation = 76;
 
     // A campaign draft mutate operation.
     CampaignDraftOperation campaign_draft_operation = 24;
-
-    // A campaign experiment mutate operation.
-    CampaignExperimentOperation campaign_experiment_operation = 25;
-
-    // A campaign extension setting mutate operation.
-    CampaignExtensionSettingOperation campaign_extension_setting_operation = 26;
-
-    // A campaign feed mutate operation.
-    CampaignFeedOperation campaign_feed_operation = 27;
 
     // A campaign group mutate operation.
     CampaignGroupOperation campaign_group_operation = 9;
@@ -1150,7 +1449,8 @@ message MutateOperation {
     ConversionCustomVariableOperation conversion_custom_variable_operation = 55;
 
     // A conversion goal campaign config mutate operation.
-    ConversionGoalCampaignConfigOperation conversion_goal_campaign_config_operation = 69;
+    ConversionGoalCampaignConfigOperation
+        conversion_goal_campaign_config_operation = 69;
 
     // A conversion value rule mutate operation.
     ConversionValueRuleOperation conversion_value_rule_operation = 63;
@@ -1164,28 +1464,27 @@ message MutateOperation {
     // A customer asset mutate operation.
     CustomerAssetOperation customer_asset_operation = 57;
 
+    // A customer budget network setting mutate operation.
+    CustomerBudgetNetworkSettingOperation
+        customer_budget_network_setting_operation = 92;
+
     // A customer conversion goal mutate operation.
     CustomerConversionGoalOperation customer_conversion_goal_operation = 66;
 
-    // An customer customizer mutate operation.
+    // A customer customizer mutate operation.
     CustomerCustomizerOperation customer_customizer_operation = 79;
-
-    // A customer extension setting mutate operation.
-    CustomerExtensionSettingOperation customer_extension_setting_operation = 30;
-
-    // A customer feed mutate operation.
-    CustomerFeedOperation customer_feed_operation = 31;
 
     // A customer label mutate operation.
     CustomerLabelOperation customer_label_operation = 32;
 
     // A customer negative criterion mutate operation.
-    CustomerNegativeCriterionOperation customer_negative_criterion_operation = 34;
+    CustomerNegativeCriterionOperation customer_negative_criterion_operation =
+        34;
 
     // A customer mutate operation.
     CustomerOperation customer_operation = 35;
 
-    // An customizer attribute mutate operation.
+    // A customizer attribute mutate operation.
     CustomizerAttributeOperation customizer_attribute_operation = 70;
 
     // An experiment mutate operation.
@@ -1194,35 +1493,16 @@ message MutateOperation {
     // An experiment arm mutate operation.
     ExperimentArmOperation experiment_arm_operation = 83;
 
-    // An extension feed item mutate operation.
-    ExtensionFeedItemOperation extension_feed_item_operation = 36;
-
-    // A feed item mutate operation.
-    FeedItemOperation feed_item_operation = 37;
-
-    // A feed item set mutate operation.
-    FeedItemSetOperation feed_item_set_operation = 53;
-
-    // A feed item set link mutate operation.
-    FeedItemSetLinkOperation feed_item_set_link_operation = 54;
-
-    // A feed item target mutate operation.
-    FeedItemTargetOperation feed_item_target_operation = 38;
-
-    // A feed mapping mutate operation.
-    FeedMappingOperation feed_mapping_operation = 39;
-
-    // A feed mutate operation.
-    FeedOperation feed_operation = 40;
-
     // A keyword plan ad group operation.
     KeywordPlanAdGroupOperation keyword_plan_ad_group_operation = 44;
 
     // A keyword plan ad group keyword operation.
-    KeywordPlanAdGroupKeywordOperation keyword_plan_ad_group_keyword_operation = 50;
+    KeywordPlanAdGroupKeywordOperation keyword_plan_ad_group_keyword_operation =
+        50;
 
     // A keyword plan campaign keyword operation.
-    KeywordPlanCampaignKeywordOperation keyword_plan_campaign_keyword_operation = 51;
+    KeywordPlanCampaignKeywordOperation
+        keyword_plan_campaign_keyword_operation = 51;
 
     // A keyword plan campaign operation.
     KeywordPlanCampaignOperation keyword_plan_campaign_operation = 45;
@@ -1233,8 +1513,14 @@ message MutateOperation {
     // A label mutate operation.
     LabelOperation label_operation = 41;
 
-    // A media file mutate operation.
-    MediaFileOperation media_file_operation = 42;
+    // Request message for the QuoteCampaigns action. Requests using this
+    // operation must set validate_only to true.
+    google.ads.googleads.v26.actions.QuoteCampaignsOperation
+        quote_campaigns_operation = 88;
+
+    // A recommendation subscription mutate operation.
+    RecommendationSubscriptionOperation recommendation_subscription_operation =
+        86;
 
     // A remarketing action mutate operation.
     RemarketingActionOperation remarketing_action_operation = 43;
@@ -1253,9 +1539,9 @@ message MutateOperation {
   }
 }
 
-// Response message for the resource mutate.
+// Response message for the resource mutate or action.
 message MutateOperationResponse {
-  // The mutate response.
+  // The mutate or action response.
   oneof response {
     // The result for the ad group ad label mutate.
     MutateAdGroupAdLabelResult ad_group_ad_label_result = 17;
@@ -1270,7 +1556,8 @@ message MutateOperationResponse {
     MutateAdGroupBidModifierResult ad_group_bid_modifier_result = 2;
 
     // The result for the ad group criterion customizer mutate.
-    MutateAdGroupCriterionCustomizerResult ad_group_criterion_customizer_result = 77;
+    MutateAdGroupCriterionCustomizerResult
+        ad_group_criterion_customizer_result = 77;
 
     // The result for the ad group criterion label mutate.
     MutateAdGroupCriterionLabelResult ad_group_criterion_label_result = 18;
@@ -1280,12 +1567,6 @@ message MutateOperationResponse {
 
     // The result for the ad group customizer mutate.
     MutateAdGroupCustomizerResult ad_group_customizer_result = 75;
-
-    // The result for the ad group extension setting mutate.
-    MutateAdGroupExtensionSettingResult ad_group_extension_setting_result = 19;
-
-    // The result for the ad group feed mutate.
-    MutateAdGroupFeedResult ad_group_feed_result = 20;
 
     // The result for the ad group label mutate.
     MutateAdGroupLabelResult ad_group_label_result = 21;
@@ -1306,7 +1587,8 @@ message MutateOperationResponse {
     MutateAssetGroupAssetResult asset_group_asset_result = 65;
 
     // The result for the asset group listing group filter mutate.
-    MutateAssetGroupListingGroupFilterResult asset_group_listing_group_filter_result = 78;
+    MutateAssetGroupListingGroupFilterResult
+        asset_group_listing_group_filter_result = 78;
 
     // The result for the asset group signal mutate.
     MutateAssetGroupSignalResult asset_group_signal_result = 79;
@@ -1327,10 +1609,15 @@ message MutateOperationResponse {
     MutateBiddingDataExclusionsResult bidding_data_exclusion_result = 58;
 
     // The result for the bidding seasonality adjustment mutate.
-    MutateBiddingSeasonalityAdjustmentsResult bidding_seasonality_adjustment_result = 59;
+    MutateBiddingSeasonalityAdjustmentsResult
+        bidding_seasonality_adjustment_result = 59;
 
     // The result for the bidding strategy mutate.
     MutateBiddingStrategyResult bidding_strategy_result = 6;
+
+    // The result for the BookCampaigns action.
+    google.ads.googleads.v26.actions.BookCampaignsResult book_campaigns_result =
+        89;
 
     // The result for the campaign asset mutate.
     MutateCampaignAssetResult campaign_asset_result = 52;
@@ -1356,15 +1643,6 @@ message MutateOperationResponse {
     // The result for the campaign draft mutate.
     MutateCampaignDraftResult campaign_draft_result = 24;
 
-    // The result for the campaign experiment mutate.
-    MutateCampaignExperimentResult campaign_experiment_result = 25;
-
-    // The result for the campaign extension setting mutate.
-    MutateCampaignExtensionSettingResult campaign_extension_setting_result = 26;
-
-    // The result for the campaign feed mutate.
-    MutateCampaignFeedResult campaign_feed_result = 27;
-
     // The result for the campaign group mutate.
     MutateCampaignGroupResult campaign_group_result = 9;
 
@@ -1384,7 +1662,8 @@ message MutateOperationResponse {
     MutateConversionCustomVariableResult conversion_custom_variable_result = 55;
 
     // The result for the conversion goal campaign config mutate.
-    MutateConversionGoalCampaignConfigResult conversion_goal_campaign_config_result = 69;
+    MutateConversionGoalCampaignConfigResult
+        conversion_goal_campaign_config_result = 69;
 
     // The result for the conversion value rule mutate.
     MutateConversionValueRuleResult conversion_value_rule_result = 63;
@@ -1398,23 +1677,22 @@ message MutateOperationResponse {
     // The result for the customer asset mutate.
     MutateCustomerAssetResult customer_asset_result = 57;
 
+    // The result for the customer budget network setting mutate.
+    MutateCustomerBudgetNetworkSettingResult
+        customer_budget_network_setting_result = 92;
+
     // The result for the customer conversion goal mutate.
     MutateCustomerConversionGoalResult customer_conversion_goal_result = 66;
 
     // The result for the customer customizer mutate.
     MutateCustomerCustomizerResult customer_customizer_result = 74;
 
-    // The result for the customer extension setting mutate.
-    MutateCustomerExtensionSettingResult customer_extension_setting_result = 30;
-
-    // The result for the customer feed mutate.
-    MutateCustomerFeedResult customer_feed_result = 31;
-
     // The result for the customer label mutate.
     MutateCustomerLabelResult customer_label_result = 32;
 
     // The result for the customer negative criterion mutate.
-    MutateCustomerNegativeCriteriaResult customer_negative_criterion_result = 34;
+    MutateCustomerNegativeCriteriaResult customer_negative_criterion_result =
+        34;
 
     // The result for the customer mutate.
     MutateCustomerResult customer_result = 35;
@@ -1428,27 +1706,6 @@ message MutateOperationResponse {
     // The result for the experiment arm mutate.
     MutateExperimentArmResult experiment_arm_result = 82;
 
-    // The result for the extension feed item mutate.
-    MutateExtensionFeedItemResult extension_feed_item_result = 36;
-
-    // The result for the feed item mutate.
-    MutateFeedItemResult feed_item_result = 37;
-
-    // The result for the feed item set mutate.
-    MutateFeedItemSetResult feed_item_set_result = 53;
-
-    // The result for the feed item set link mutate.
-    MutateFeedItemSetLinkResult feed_item_set_link_result = 54;
-
-    // The result for the feed item target mutate.
-    MutateFeedItemTargetResult feed_item_target_result = 38;
-
-    // The result for the feed mapping mutate.
-    MutateFeedMappingResult feed_mapping_result = 39;
-
-    // The result for the feed mutate.
-    MutateFeedResult feed_result = 40;
-
     // The result for the keyword plan ad group mutate.
     MutateKeywordPlanAdGroupResult keyword_plan_ad_group_result = 44;
 
@@ -1456,10 +1713,12 @@ message MutateOperationResponse {
     MutateKeywordPlanCampaignResult keyword_plan_campaign_result = 45;
 
     // The result for the keyword plan ad group keyword mutate.
-    MutateKeywordPlanAdGroupKeywordResult keyword_plan_ad_group_keyword_result = 50;
+    MutateKeywordPlanAdGroupKeywordResult keyword_plan_ad_group_keyword_result =
+        50;
 
     // The result for the keyword plan campaign keyword mutate.
-    MutateKeywordPlanCampaignKeywordResult keyword_plan_campaign_keyword_result = 51;
+    MutateKeywordPlanCampaignKeywordResult
+        keyword_plan_campaign_keyword_result = 51;
 
     // The result for the keyword plan mutate.
     MutateKeywordPlansResult keyword_plan_result = 48;
@@ -1467,8 +1726,13 @@ message MutateOperationResponse {
     // The result for the label mutate.
     MutateLabelResult label_result = 41;
 
-    // The result for the media file mutate.
-    MutateMediaFileResult media_file_result = 42;
+    // The result for the QuoteCampaigns action.
+    google.ads.googleads.v26.actions.QuoteCampaignsResult
+        quote_campaigns_result = 88;
+
+    // The result for the recommendation subscription mutate.
+    MutateRecommendationSubscriptionResult recommendation_subscription_result =
+        85;
 
     // The result for the remarketing action mutate.
     MutateRemarketingActionResult remarketing_action_result = 43;
@@ -1485,4 +1749,40 @@ message MutateOperationResponse {
     // The result for the user list mutate.
     MutateUserListResult user_list_result = 16;
   }
+}
+
+// Indicates search settings in request parameter.
+message SearchSettings {
+  // If true, results will be excluded from the response. Otherwise, results
+  // will be returned.
+  // Default is false.
+  bool omit_results = 1;
+
+  // If true, summary row will be included in the response and sent in a
+  // response by itself after all other query results are returned.
+  // Default is false.
+  bool return_summary_row = 2;
+
+  // If true, the total number of results that match the query ignoring the
+  // LIMIT clause will be included in the response.
+  // Default is false.
+  bool return_total_results_count = 3;
+}
+
+// Indicates the attributes of metrics.
+message MetricAttributes {
+  // The attribute of the metric in key value pair format.
+  message Attribute {
+    // The key of the attribute.
+    string key = 1;
+
+    // The value of the attribute.
+    string value = 2;
+  }
+
+  // The name of the metric.
+  string name = 1;
+
+  // The attributes of the metric.
+  repeated Attribute attributes = 2;
 }

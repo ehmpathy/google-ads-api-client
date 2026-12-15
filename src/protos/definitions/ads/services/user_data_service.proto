@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,21 +14,21 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.services;
+package google.ads.googleads.v26.services;
 
 import "ads/common/offline_user_data.proto";
 import "google/api/annotations.proto";
 import "google/api/client.proto";
 import "google/api/field_behavior.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Services";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/services;services";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Services";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/services;services";
 option java_multiple_files = true;
 option java_outer_classname = "UserDataServiceProto";
-option java_package = "com.google.ads.googleads.v11.services";
+option java_package = "com.google.ads.googleads.v26.services";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Services";
-option ruby_package = "Google::Ads::GoogleAds::V11::Services";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Services";
+option ruby_package = "Google::Ads::GoogleAds::V26::Services";
 
 // Proto file describing the UserDataService.
 
@@ -38,6 +38,12 @@ option ruby_package = "Google::Ads::GoogleAds::V11::Services";
 // https://support.google.com/google-ads/answer/7474263. However, the uploads
 // made through this service will not be visible under the 'Segment members'
 // section for the Customer Match List in the Google Ads UI.
+// For help diagnosing and resolving conversion or user data upload issues, see
+// the [conversion upload troubleshooting
+// guide](https://developers.google.com/google-ads/api/docs/conversions/troubleshooting)
+// (or use the `troubleshoot-conversions` workflow in the
+// [Google Ads API Developer
+// Assistant](https://developers.google.com/google-ads/api/docs/developer-toolkit/ai-assistant)).
 service UserDataService {
   option (google.api.default_host) = "googleads.googleapis.com";
   option (google.api.oauth_scopes) = "https://www.googleapis.com/auth/adwords";
@@ -58,24 +64,27 @@ service UserDataService {
   //   [UserDataError]()
   rpc UploadUserData(UploadUserDataRequest) returns (UploadUserDataResponse) {
     option (google.api.http) = {
-      post: "/v11/customers/{customer_id=*}:uploadUserData"
+      post: "/v26/customers/{customer_id=*}:uploadUserData"
       body: "*"
     };
   }
 }
 
-// Request message for [UserDataService.UploadUserData][google.ads.googleads.v11.services.UserDataService.UploadUserData]
+// Request message for
+// [UserDataService.UploadUserData][google.ads.googleads.v26.services.UserDataService.UploadUserData]
 message UploadUserDataRequest {
   // Required. The ID of the customer for which to update the user data.
   string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
 
   // Required. The list of operations to be done.
-  repeated UserDataOperation operations = 3 [(google.api.field_behavior) = REQUIRED];
+  repeated UserDataOperation operations = 3
+      [(google.api.field_behavior) = REQUIRED];
 
   // Metadata of the request.
   oneof metadata {
     // Metadata for data updates to a Customer Match user list.
-    google.ads.googleads.v11.common.CustomerMatchUserListMetadata customer_match_user_list_metadata = 2;
+    google.ads.googleads.v26.common.CustomerMatchUserListMetadata
+        customer_match_user_list_metadata = 2;
   }
 }
 
@@ -84,14 +93,15 @@ message UserDataOperation {
   // Operation to be made for the UploadUserDataRequest.
   oneof operation {
     // The list of user data to be appended to the user list.
-    google.ads.googleads.v11.common.UserData create = 1;
+    google.ads.googleads.v26.common.UserData create = 1;
 
     // The list of user data to be removed from the user list.
-    google.ads.googleads.v11.common.UserData remove = 2;
+    google.ads.googleads.v26.common.UserData remove = 2;
   }
 }
 
-// Response message for [UserDataService.UploadUserData][google.ads.googleads.v11.services.UserDataService.UploadUserData]
+// Response message for
+// [UserDataService.UploadUserData][google.ads.googleads.v26.services.UserDataService.UploadUserData]
 // Uploads made through this service will not be visible under the 'Segment
 // members' section for the Customer Match List in the Google Ads UI.
 message UploadUserDataResponse {

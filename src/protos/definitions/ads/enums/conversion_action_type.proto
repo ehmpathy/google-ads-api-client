@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.enums;
+package google.ads.googleads.v26.enums;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Enums";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/enums;enums";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Enums";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/enums;enums";
 option java_multiple_files = true;
 option java_outer_classname = "ConversionActionTypeProto";
-option java_package = "com.google.ads.googleads.v11.enums";
+option java_package = "com.google.ads.googleads.v26.enums";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Enums";
-option ruby_package = "Google::Ads::GoogleAds::V11::Enums";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Enums";
+option ruby_package = "Google::Ads::GoogleAds::V26::Enums";
 
 // Proto file describing conversion action type.
 
@@ -142,8 +142,10 @@ message ConversionActionTypeEnum {
     // Conversions reported when a user submits a lead form. Read only.
     LEAD_FORM_SUBMIT = 29;
 
-    // Conversions that come from Salesforce. Read only.
-    SALESFORCE = 30;
+    // Deprecated: The Salesforce integration ended on May 31, 2025.
+    // See [Legacy Salesforce integration for conversions upgrade
+    // FAQ](https://support.google.com/google-ads/answer/14728349).
+    SALESFORCE = 30 [deprecated = true];
 
     // Conversions imported from Search Ads 360 Floodlight data. Read only.
     SEARCH_ADS_360 = 31;
@@ -167,7 +169,74 @@ message ConversionActionTypeEnum {
     // Conversions that occur when a user visits an advertiser's retail store.
     // Read only.
     STORE_VISITS = 36;
+
+    // Conversions created from website events (such as form submissions or page
+    // loads), that don't use individually coded event snippets. Read only.
+    WEBPAGE_CODELESS = 37;
+
+    // Conversions that come from linked Universal Analytics goals. Universal
+    // Analytics is sunset, and has been replaced by Google Analytics.
+    UNIVERSAL_ANALYTICS_GOAL = 38;
+
+    // Conversions that come from linked Universal Analytics transactions.
+    // Universal Analytics is sunset, and has been replaced by Google Analytics.
+    UNIVERSAL_ANALYTICS_TRANSACTION = 39;
+
+    // Conversions that come from linked Google Analytics custom event
+    // conversions.
+    GOOGLE_ANALYTICS_4_CUSTOM = 40;
+
+    // Conversions that come from linked Google Analytics purchase
+    // conversions.
+    GOOGLE_ANALYTICS_4_PURCHASE = 41;
+
+    // Conversions that come from linked Google Analytics generate lead
+    // conversions.
+    GOOGLE_ANALYTICS_4_GENERATE_LEAD = 42;
+
+    // Conversions that come from linked Google Analytics qualify lead
+    // conversions.
+    GOOGLE_ANALYTICS_4_QUALIFY_LEAD = 43;
+
+    // Conversions that come from linked Google Analytics close convert lead
+    // conversions.
+    GOOGLE_ANALYTICS_4_CLOSE_CONVERT_LEAD = 44;
+
+    // Conversions that come from linked Firebase Android generate lead
+    // conversions.
+    FIREBASE_ANDROID_GENERATE_LEAD = 45;
+
+    // Conversions that come from linked Firebase Android qualify lead
+    // conversions.
+    FIREBASE_ANDROID_QUALIFY_LEAD = 46;
+
+    // Conversions that come from linked Firebase Android close convert lead
+    // conversions.
+    FIREBASE_ANDROID_CLOSE_CONVERT_LEAD = 47;
+
+    // Conversions that come from linked Firebase iOS generate lead
+    // conversions.
+    FIREBASE_IOS_GENERATE_LEAD = 48;
+
+    // Conversions that come from linked Firebase iOS qualify lead
+    // conversions.
+    FIREBASE_IOS_QUALIFY_LEAD = 49;
+
+    // Conversions that come from linked Firebase iOS close convert lead
+    // conversions.
+    FIREBASE_IOS_CLOSE_CONVERT_LEAD = 50;
+
+    // Conversions that occur when a user clicks on local services ads unit and
+    // reaches out to advertiser through phone call, message, or booking options
+    // on the ad.
+    LOCAL_SERVICES_ADS = 51;
+
+    // Conversions that come from linked Firebase Android app ad impression
+    // conversions.
+    FIREBASE_ANDROID_APP_AD_IMPRESSION = 52;
+
+    // Conversions that come from linked Firebase iOS app ad impression
+    // conversions.
+    FIREBASE_IOS_APP_AD_IMPRESSION = 53;
   }
-
-
 }

@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.services;
+package google.ads.googleads.v26.services;
 
 import "ads/resources/account_link.proto";
 import "google/api/annotations.proto";
@@ -24,14 +24,14 @@ import "google/api/resource.proto";
 import "google/protobuf/field_mask.proto";
 import "google/rpc/status.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Services";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/services;services";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Services";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/services;services";
 option java_multiple_files = true;
 option java_outer_classname = "AccountLinkServiceProto";
-option java_package = "com.google.ads.googleads.v11.services";
+option java_package = "com.google.ads.googleads.v26.services";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Services";
-option ruby_package = "Google::Ads::GoogleAds::V11::Services";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Services";
+option ruby_package = "Google::Ads::GoogleAds::V26::Services";
 
 // This service allows management of links between Google Ads accounts and other
 // accounts.
@@ -52,9 +52,10 @@ service AccountLinkService {
   //   [QuotaError]()
   //   [RequestError]()
   //   [ThirdPartyAppAnalyticsLinkError]()
-  rpc CreateAccountLink(CreateAccountLinkRequest) returns (CreateAccountLinkResponse) {
+  rpc CreateAccountLink(CreateAccountLinkRequest)
+      returns (CreateAccountLinkResponse) {
     option (google.api.http) = {
-      post: "/v11/customers/{customer_id=*}/accountLinks:create"
+      post: "/v26/customers/{customer_id=*}/accountLinks:create"
       body: "*"
     };
     option (google.api.method_signature) = "customer_id,account_link";
@@ -75,9 +76,10 @@ service AccountLinkService {
   //   [MutateError]()
   //   [QuotaError]()
   //   [RequestError]()
-  rpc MutateAccountLink(MutateAccountLinkRequest) returns (MutateAccountLinkResponse) {
+  rpc MutateAccountLink(MutateAccountLinkRequest)
+      returns (MutateAccountLinkResponse) {
     option (google.api.http) = {
-      post: "/v11/customers/{customer_id=*}/accountLinks:mutate"
+      post: "/v26/customers/{customer_id=*}/accountLinks:mutate"
       body: "*"
     };
     option (google.api.method_signature) = "customer_id,operation";
@@ -85,25 +87,27 @@ service AccountLinkService {
 }
 
 // Request message for
-// [AccountLinkService.CreateAccountLink][google.ads.googleads.v11.services.AccountLinkService.CreateAccountLink].
+// [AccountLinkService.CreateAccountLink][google.ads.googleads.v26.services.AccountLinkService.CreateAccountLink].
 message CreateAccountLinkRequest {
   // Required. The ID of the customer for which the account link is created.
   string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
 
   // Required. The account link to be created.
-  google.ads.googleads.v11.resources.AccountLink account_link = 2 [(google.api.field_behavior) = REQUIRED];
+  google.ads.googleads.v26.resources.AccountLink account_link = 2
+      [(google.api.field_behavior) = REQUIRED];
 }
 
 // Response message for
-// [AccountLinkService.CreateAccountLink][google.ads.googleads.v11.services.AccountLinkService.CreateAccountLink].
+// [AccountLinkService.CreateAccountLink][google.ads.googleads.v26.services.AccountLinkService.CreateAccountLink].
 message CreateAccountLinkResponse {
   // Returned for successful operations. Resource name of the account link.
   string resource_name = 1 [(google.api.resource_reference) = {
-                              type: "googleads.googleapis.com/AccountLink"
-                            }];
+    type: "googleads.googleapis.com/AccountLink"
+  }];
 }
 
-// Request message for [AccountLinkService.MutateAccountLink][google.ads.googleads.v11.services.AccountLinkService.MutateAccountLink].
+// Request message for
+// [AccountLinkService.MutateAccountLink][google.ads.googleads.v26.services.AccountLinkService.MutateAccountLink].
 message MutateAccountLinkRequest {
   // Required. The ID of the customer being modified.
   string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
@@ -131,15 +135,15 @@ message AccountLinkOperation {
   oneof operation {
     // Update operation: The account link is expected to have
     // a valid resource name.
-    google.ads.googleads.v11.resources.AccountLink update = 2;
+    google.ads.googleads.v26.resources.AccountLink update = 2;
 
     // Remove operation: A resource name for the account link to remove is
     // expected, in this format:
     //
     // `customers/{customer_id}/accountLinks/{account_link_id}`
     string remove = 3 [(google.api.resource_reference) = {
-                         type: "googleads.googleapis.com/AccountLink"
-                       }];
+      type: "googleads.googleapis.com/AccountLink"
+    }];
   }
 }
 
@@ -159,6 +163,6 @@ message MutateAccountLinkResponse {
 message MutateAccountLinkResult {
   // Returned for successful operations.
   string resource_name = 1 [(google.api.resource_reference) = {
-                              type: "googleads.googleapis.com/AccountLink"
-                            }];
+    type: "googleads.googleapis.com/AccountLink"
+  }];
 }

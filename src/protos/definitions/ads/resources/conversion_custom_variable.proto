@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,20 +14,20 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/enums/conversion_custom_variable_status.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "ConversionCustomVariableProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the Conversion Custom Variable resource.
 
@@ -59,12 +59,11 @@ message ConversionCustomVariable {
   // There should not be any extra spaces before and after.
   string name = 3 [(google.api.field_behavior) = REQUIRED];
 
-  // Required. Immutable. The tag of the conversion custom variable. It is used in the event snippet
-  // and sent to Google Ads along with conversion pings. For conversion uploads
-  // in Google Ads API, the resource name of the conversion custom variable is
-  // used.
-  // Tag should be unique. The maximum size of tag is 100 bytes.
-  // There should not be any extra spaces before and after.
+  // Required. Immutable. The tag of the conversion custom variable. It is used
+  // in the event snippet and sent to Google Ads along with conversion pings.
+  // For conversion uploads in Google Ads API, the resource name of the
+  // conversion custom variable is used. Tag should be unique. The maximum size
+  // of tag is 100 bytes. There should not be any extra spaces before and after.
   // Currently only lowercase letters, numbers and underscores are allowed in
   // the tag.
   string tag = 4 [
@@ -73,9 +72,11 @@ message ConversionCustomVariable {
   ];
 
   // The status of the conversion custom variable for conversion event accrual.
-  google.ads.googleads.v11.enums.ConversionCustomVariableStatusEnum.ConversionCustomVariableStatus status = 5;
+  google.ads.googleads.v26.enums.ConversionCustomVariableStatusEnum
+      .ConversionCustomVariableStatus status = 5;
 
-  // Output only. The resource name of the customer that owns the conversion custom variable.
+  // Output only. The resource name of the customer that owns the conversion
+  // custom variable.
   string owner_customer = 6 [
     (google.api.field_behavior) = OUTPUT_ONLY,
     (google.api.resource_reference) = {

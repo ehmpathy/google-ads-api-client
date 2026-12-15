@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,10 +14,10 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.common;
+package google.ads.googleads.v26.common;
 
 import "ads/enums/customer_match_upload_key_type.proto";
-import "ads/enums/user_list_combined_rule_operator.proto";
+import "ads/enums/lookalike_expansion_level.proto";
 import "ads/enums/user_list_crm_data_source_type.proto";
 import "ads/enums/user_list_date_rule_item_operator.proto";
 import "ads/enums/user_list_flexible_rule_operator.proto";
@@ -27,16 +27,31 @@ import "ads/enums/user_list_prepopulation_status.proto";
 import "ads/enums/user_list_rule_type.proto";
 import "ads/enums/user_list_string_rule_item_operator.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Common";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/common;common";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Common";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/common;common";
 option java_multiple_files = true;
 option java_outer_classname = "UserListsProto";
-option java_package = "com.google.ads.googleads.v11.common";
+option java_package = "com.google.ads.googleads.v26.common";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Common";
-option ruby_package = "Google::Ads::GoogleAds::V11::Common";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Common";
+option ruby_package = "Google::Ads::GoogleAds::V26::Common";
 
 // Proto file describing user list types.
+
+// LookalikeUserlist, composed of users similar to those
+//   of a configurable seed (set of UserLists)
+message LookalikeUserListInfo {
+  // Seed UserList ID from which this list is derived, provided by user.
+  repeated int64 seed_user_list_ids = 1;
+
+  // Expansion level, reflecting the size of the lookalike audience
+  google.ads.googleads.v26.enums.LookalikeExpansionLevelEnum
+      .LookalikeExpansionLevel expansion_level = 2;
+
+  // Countries targeted by the Lookalike. Two-letter country code as defined by
+  // ISO-3166
+  repeated string country_codes = 3;
+}
 
 // SimilarUserList is a list of users which are similar to users from another
 // UserList. These lists are read-only and automatically created by Google.
@@ -62,11 +77,13 @@ message CrmBasedUserListInfo {
   // Matching key type of the list.
   // Mixed data types are not allowed on the same list.
   // This field is required for an ADD operation.
-  google.ads.googleads.v11.enums.CustomerMatchUploadKeyTypeEnum.CustomerMatchUploadKeyType upload_key_type = 2;
+  google.ads.googleads.v26.enums.CustomerMatchUploadKeyTypeEnum
+      .CustomerMatchUploadKeyType upload_key_type = 2;
 
   // Data source of the list. Default value is FIRST_PARTY.
   // Only customers on the allow-list can create third-party sourced CRM lists.
-  google.ads.googleads.v11.enums.UserListCrmDataSourceTypeEnum.UserListCrmDataSourceType data_source_type = 3;
+  google.ads.googleads.v26.enums.UserListCrmDataSourceTypeEnum
+      .UserListCrmDataSourceType data_source_type = 3;
 }
 
 // A client defined rule based on custom parameters sent by web sites or
@@ -78,9 +95,9 @@ message UserListRuleInfo {
   // That is, rule items will be ANDed together within rule item groups and the
   // groups themselves will be ORed together.
   //
-  // Currently AND of ORs (conjunctive normal form) is only supported for
-  // ExpressionRuleUserList.
-  google.ads.googleads.v11.enums.UserListRuleTypeEnum.UserListRuleType rule_type = 1;
+  // OR of ANDs is the only supported type for FlexibleRuleUserList.
+  google.ads.googleads.v26.enums.UserListRuleTypeEnum.UserListRuleType
+      rule_type = 1;
 
   // List of rule item groups that defines this rule.
   // Rule item groups are grouped together based on rule_type.
@@ -123,7 +140,9 @@ message UserListDateRuleItemInfo {
   // Date comparison operator.
   // This field is required and must be populated when creating new date
   // rule item.
-  google.ads.googleads.v11.enums.UserListDateRuleItemOperatorEnum.UserListDateRuleItemOperator operator = 1;
+  google.ads.googleads.v26.enums.UserListDateRuleItemOperatorEnum
+      .UserListDateRuleItemOperator
+      operator = 1;
 
   // String representing date value to be compared with the rule variable.
   // Supported date format is YYYY-MM-DD.
@@ -141,7 +160,9 @@ message UserListNumberRuleItemInfo {
   // Number comparison operator.
   // This field is required and must be populated when creating a new number
   // rule item.
-  google.ads.googleads.v11.enums.UserListNumberRuleItemOperatorEnum.UserListNumberRuleItemOperator operator = 1;
+  google.ads.googleads.v26.enums.UserListNumberRuleItemOperatorEnum
+      .UserListNumberRuleItemOperator
+      operator = 1;
 
   // Number value to be compared with the variable.
   // This field is required and must be populated when creating a new number
@@ -154,44 +175,15 @@ message UserListStringRuleItemInfo {
   // String comparison operator.
   // This field is required and must be populated when creating a new string
   // rule item.
-  google.ads.googleads.v11.enums.UserListStringRuleItemOperatorEnum.UserListStringRuleItemOperator operator = 1;
+  google.ads.googleads.v26.enums.UserListStringRuleItemOperatorEnum
+      .UserListStringRuleItemOperator
+      operator = 1;
 
   // The right hand side of the string rule item. For URLs or referrer URLs,
   // the value can not contain illegal URL chars such as newlines, quotes,
   // tabs, or parentheses. This field is required and must be populated when
   // creating a new string rule item.
   optional string value = 3;
-}
-
-// User lists defined by combining two rules, left operand and right operand.
-// There are two operators: AND where left operand and right operand have to be
-// true; AND_NOT where left operand is true but right operand is false.
-message CombinedRuleUserListInfo {
-  // Left operand of the combined rule.
-  // This field is required and must be populated when creating new combined
-  // rule based user list.
-  UserListRuleInfo left_operand = 1;
-
-  // Right operand of the combined rule.
-  // This field is required and must be populated when creating new combined
-  // rule based user list.
-  UserListRuleInfo right_operand = 2;
-
-  // Operator to connect the two operands.
-  //
-  // Required for creating a combined rule user list.
-  google.ads.googleads.v11.enums.UserListCombinedRuleOperatorEnum.UserListCombinedRuleOperator rule_operator = 3;
-}
-
-// Visitors of a page. The page visit is defined by one boolean rule expression.
-message ExpressionRuleUserListInfo {
-  // Boolean rule that defines this user list. The rule consists of a list of
-  // rule item groups and each rule item group consists of a list of rule items.
-  // All the rule item groups are ORed or ANDed together for evaluation based on
-  // rule.rule_type.
-  //
-  // Required for creating an expression rule user list.
-  UserListRuleInfo rule = 1;
 }
 
 // Flexible rule that wraps the common rule and a lookback window.
@@ -204,18 +196,26 @@ message FlexibleRuleOperandInfo {
   optional int64 lookback_window_days = 2;
 }
 
-// Flexible rule representation of visitors with one or multiple actions.
+// Flexible rule representation of visitors with one or multiple actions. The
+// flexible user list is defined by two lists of operands – inclusive_operands
+// and exclusive_operands; each operand represents a set of users based on
+// actions they took in a given timeframe. These lists of operands are combined
+// with the AND_NOT operator, so that users represented by the inclusive
+// operands are included in the user list, minus the users represented by the
+// exclusive operands.
 message FlexibleRuleUserListInfo {
   // Operator that defines how the inclusive operands are combined.
-  google.ads.googleads.v11.enums.UserListFlexibleRuleOperatorEnum.UserListFlexibleRuleOperator inclusive_rule_operator = 1;
+  google.ads.googleads.v26.enums.UserListFlexibleRuleOperatorEnum
+      .UserListFlexibleRuleOperator inclusive_rule_operator = 1;
 
-  // Actions that are located on the inclusive side.
-  // These are joined together by either AND/OR as specified by the
-  // inclusive_rule_operator.
+  // Rules representing users that should be included in the user list. These
+  // are located on the left side of the AND_NOT operator, and joined together
+  // by either AND/OR as specified by the inclusive_rule_operator.
   repeated FlexibleRuleOperandInfo inclusive_operands = 2;
 
-  // Actions that are located on the exclusive side.
-  // These are joined together with OR.
+  // Rules representing users that should be excluded from the user list. These
+  // are located on the right side of the AND_NOT operator, and joined together
+  // by OR.
   repeated FlexibleRuleOperandInfo exclusive_operands = 3;
 }
 
@@ -229,22 +229,17 @@ message RuleBasedUserListInfo {
   // list's membership duration and the date when the remarketing tag is added.
   // The status will be updated to FINISHED once request is processed, or FAILED
   // if the request fails.
-  google.ads.googleads.v11.enums.UserListPrepopulationStatusEnum.UserListPrepopulationStatus prepopulation_status = 1;
+  google.ads.googleads.v26.enums.UserListPrepopulationStatusEnum
+      .UserListPrepopulationStatus prepopulation_status = 1;
 
-  // Flexible rule representation of visitors with one or multiple actions.
+  // Flexible rule representation of visitors with one or multiple actions. The
+  // flexible user list is defined by two lists of operands – inclusive_operands
+  // and exclusive_operands; each operand represents a set of users based on
+  // actions they took in a given timeframe. These lists of operands are
+  // combined with the AND_NOT operator, so that users represented by the
+  // inclusive operands are included in the user list, minus the users
+  // represented by the exclusive operands.
   FlexibleRuleUserListInfo flexible_rule_user_list = 5;
-
-  // Subtypes of rule based user lists.
-  oneof rule_based_user_list {
-    // User lists defined by combining two rules.
-    // There are two operators: AND, where the left and right operands have to
-    // be true; AND_NOT where left operand is true but right operand is false.
-    CombinedRuleUserListInfo combined_rule_user_list = 2;
-
-    // Visitors of a page. The page visit is defined by one boolean rule
-    // expression.
-    ExpressionRuleUserListInfo expression_rule_user_list = 4;
-  }
 }
 
 // Represents a user list that is a custom combination of user lists.
@@ -261,7 +256,9 @@ message LogicalUserListInfo {
 // list of user lists as operands.
 message UserListLogicalRuleInfo {
   // The logical operator of the rule.
-  google.ads.googleads.v11.enums.UserListLogicalRuleOperatorEnum.UserListLogicalRuleOperator operator = 1;
+  google.ads.googleads.v26.enums.UserListLogicalRuleOperatorEnum
+      .UserListLogicalRuleOperator
+      operator = 1;
 
   // The list of operands of the rule.
   repeated LogicalUserListOperandInfo rule_operands = 2;

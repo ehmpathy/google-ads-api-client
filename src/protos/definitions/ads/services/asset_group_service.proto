@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.services;
+package google.ads.googleads.v26.services;
 
 import "ads/resources/asset_group.proto";
 import "google/api/annotations.proto";
@@ -24,14 +24,14 @@ import "google/api/resource.proto";
 import "google/protobuf/field_mask.proto";
 import "google/rpc/status.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Services";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/services;services";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Services";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/services;services";
 option java_multiple_files = true;
 option java_outer_classname = "AssetGroupServiceProto";
-option java_package = "com.google.ads.googleads.v11.services";
+option java_package = "com.google.ads.googleads.v26.services";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Services";
-option ruby_package = "Google::Ads::GoogleAds::V11::Services";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Services";
+option ruby_package = "Google::Ads::GoogleAds::V26::Services";
 
 // Proto file describing the AssetGroup service.
 
@@ -42,22 +42,25 @@ service AssetGroupService {
 
   // Creates, updates or removes asset groups. Operation statuses are
   // returned.
-  rpc MutateAssetGroups(MutateAssetGroupsRequest) returns (MutateAssetGroupsResponse) {
+  rpc MutateAssetGroups(MutateAssetGroupsRequest)
+      returns (MutateAssetGroupsResponse) {
     option (google.api.http) = {
-      post: "/v11/customers/{customer_id=*}/assetGroups:mutate"
+      post: "/v26/customers/{customer_id=*}/assetGroups:mutate"
       body: "*"
     };
     option (google.api.method_signature) = "customer_id,operations";
   }
 }
 
-// Request message for [AssetGroupService.MutateAssetGroups][google.ads.googleads.v11.services.AssetGroupService.MutateAssetGroups].
+// Request message for
+// [AssetGroupService.MutateAssetGroups][google.ads.googleads.v26.services.AssetGroupService.MutateAssetGroups].
 message MutateAssetGroupsRequest {
   // Required. The ID of the customer whose asset groups are being modified.
   string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
 
   // Required. The list of operations to perform on individual asset groups.
-  repeated AssetGroupOperation operations = 2 [(google.api.field_behavior) = REQUIRED];
+  repeated AssetGroupOperation operations = 2
+      [(google.api.field_behavior) = REQUIRED];
 
   // If true, the request is validated but not executed. Only errors are
   // returned, not results.
@@ -72,18 +75,18 @@ message AssetGroupOperation {
   // The mutate operation.
   oneof operation {
     // Create operation: No resource name is expected for the new asset group
-    google.ads.googleads.v11.resources.AssetGroup create = 1;
+    google.ads.googleads.v26.resources.AssetGroup create = 1;
 
     // Update operation: The asset group is expected to have a valid resource
     // name.
-    google.ads.googleads.v11.resources.AssetGroup update = 2;
+    google.ads.googleads.v26.resources.AssetGroup update = 2;
 
     // Remove operation: A resource name for the removed asset group is
     // expected, in this format:
     // `customers/{customer_id}/assetGroups/{asset_group_id}`
     string remove = 3 [(google.api.resource_reference) = {
-                         type: "googleads.googleapis.com/AssetGroup"
-                       }];
+      type: "googleads.googleapis.com/AssetGroup"
+    }];
   }
 }
 
@@ -103,6 +106,6 @@ message MutateAssetGroupsResponse {
 message MutateAssetGroupResult {
   // Returned for successful operations.
   string resource_name = 1 [(google.api.resource_reference) = {
-                              type: "googleads.googleapis.com/AssetGroup"
-                            }];
+    type: "googleads.googleapis.com/AssetGroup"
+  }];
 }

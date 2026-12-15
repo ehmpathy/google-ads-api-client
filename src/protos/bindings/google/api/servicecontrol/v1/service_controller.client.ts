@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/servicecontrol/v1/service_controller.proto" (package "google.api.servicecontrol.v1", syntax proto3)
 // tslint:disable
 //
-// Copyright 2021 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -27,7 +27,8 @@ import type { CheckRequest } from "./service_controller";
 import type { UnaryCall } from "@protobuf-ts/runtime-rpc";
 import type { RpcOptions } from "@protobuf-ts/runtime-rpc";
 /**
- * [Google Service Control API](/service-control/overview)
+ * [Google Service Control
+ * API](https://cloud.google.com/service-control/overview)
  *
  * Lets clients check and report operations against a [managed
  * service](https://cloud.google.com/service-management/reference/rpc/google.api/servicemanagement.v1#google.api.servicemanagement.v1.ManagedService).
@@ -47,8 +48,8 @@ export interface IServiceControllerClient {
      * propagation, therefore callers MUST NOT depend on the `Check` method having
      * the latest policy information.
      *
-     * NOTE: the [CheckRequest][google.api.servicecontrol.v1.CheckRequest] has
-     * the size limit (wire-format byte size) of 1MB.
+     * NOTE: the [CheckRequest][google.api.servicecontrol.v1.CheckRequest] has the
+     * size limit (wire-format byte size) of 1MB.
      *
      * This method requires the `servicemanagement.services.check` permission
      * on the specified service. For more information, see
@@ -79,7 +80,8 @@ export interface IServiceControllerClient {
     report(input: ReportRequest, options?: RpcOptions): UnaryCall<ReportRequest, ReportResponse>;
 }
 /**
- * [Google Service Control API](/service-control/overview)
+ * [Google Service Control
+ * API](https://cloud.google.com/service-control/overview)
  *
  * Lets clients check and report operations against a [managed
  * service](https://cloud.google.com/service-management/reference/rpc/google.api/servicemanagement.v1#google.api.servicemanagement.v1.ManagedService).
@@ -104,8 +106,8 @@ export class ServiceControllerClient implements IServiceControllerClient, Servic
      * propagation, therefore callers MUST NOT depend on the `Check` method having
      * the latest policy information.
      *
-     * NOTE: the [CheckRequest][google.api.servicecontrol.v1.CheckRequest] has
-     * the size limit (wire-format byte size) of 1MB.
+     * NOTE: the [CheckRequest][google.api.servicecontrol.v1.CheckRequest] has the
+     * size limit (wire-format byte size) of 1MB.
      *
      * This method requires the `servicemanagement.services.check` permission
      * on the specified service. For more information, see

@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,19 +14,19 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "KeywordThemeConstantProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the Smart Campaign keyword theme constant resource.
 
@@ -53,9 +53,9 @@ message KeywordThemeConstant {
   // localized.
   optional string country_code = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. The ISO-639-1 language code with 2 letters of the constant, eg. "en".
-  // To display and query matching purpose, the keyword theme needs to be
-  // localized.
+  // Output only. The ISO-639-1 language code with 2 letters of the constant,
+  // eg. "en". To display and query matching purpose, the keyword theme needs to
+  // be localized.
   optional string language_code = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. The display name of the keyword theme or sub keyword theme.

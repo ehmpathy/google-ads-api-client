@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/serviceusage/v1beta1/serviceusage.proto" (package "google.api.serviceusage.v1beta1", syntax proto3)
 // tslint:disable
 //
-// Copyright 2021 Google LLC
+// Copyright 2025 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -857,11 +857,13 @@ export interface GenerateServiceIdentityRequest {
     /**
      * Name of the consumer and service to generate an identity for.
      *
-     * The `GenerateServiceIdentity` methods currently only support projects.
+     * The `GenerateServiceIdentity` methods currently support projects, folders,
+     * organizations.
      *
-     * An example name would be:
-     * `projects/123/services/example.googleapis.com` where `123` is the
-     * project number.
+     * Example parents would be:
+     * `projects/123/services/example.googleapis.com`
+     * `folders/123/services/example.googleapis.com`
+     * `organizations/123/services/example.googleapis.com`
      *
      * @generated from protobuf field: string parent = 1;
      */

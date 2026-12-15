@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.enums;
+package google.ads.googleads.v26.enums;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Enums";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/enums;enums";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Enums";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/enums;enums";
 option java_multiple_files = true;
 option java_outer_classname = "AdvertisingChannelSubTypeProto";
-option java_package = "com.google.ads.googleads.v11.enums";
+option java_package = "com.google.ads.googleads.v26.enums";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Enums";
-option ruby_package = "Google::Ads::GoogleAds::V11::Enums";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Enums";
+option ruby_package = "Google::Ads::GoogleAds::V26::Enums";
 
 // Proto file describing advertising channel subtypes.
 
@@ -49,17 +49,16 @@ message AdvertisingChannelSubTypeEnum {
     // AdWords Express campaigns for display.
     DISPLAY_EXPRESS = 5;
 
-    // Smart Shopping campaigns.
+    // Smart Shopping campaigns. New Smart Shopping campaigns cannot be
+    // created.
     SHOPPING_SMART_ADS = 6;
 
     // Gmail Ad campaigns.
     DISPLAY_GMAIL_AD = 7;
 
-    // Smart display campaigns.
+    // Smart display campaigns. New campaigns of this sub type cannot be
+    // created.
     DISPLAY_SMART_CAMPAIGN = 8;
-
-    // Video Outstream campaigns.
-    VIDEO_OUTSTREAM = 9;
 
     // Video TrueView for Action campaigns.
     VIDEO_ACTION = 10;
@@ -94,7 +93,14 @@ message AdvertisingChannelSubTypeEnum {
     // Google Play, YouTube and Display Network. See
     // https://support.google.com/google-ads/answer/9441344 to learn more.
     APP_CAMPAIGN_FOR_PRE_REGISTRATION = 18;
+
+    // Video reach campaign with Target Frequency bidding strategy.
+    VIDEO_REACH_TARGET_FREQUENCY = 19;
+
+    // Travel Activities campaigns.
+    TRAVEL_ACTIVITIES = 20;
+
+    // YouTube Audio campaigns.
+    YOUTUBE_AUDIO = 22;
   }
-
-
 }
