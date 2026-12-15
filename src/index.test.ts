@@ -42,7 +42,7 @@ describe('index', () => {
     when('[t0] each is read from the package export', () => {
       const absentByLeaf = Object.fromEntries(
         Object.entries(NAMES_BY_CONSUMER_LEAF)
-          .map(([leaf, names]) => [
+          .map(([leaf, names]): [string, string[]] => [
             leaf,
             names.filter((name) => !(name in client)),
           ])

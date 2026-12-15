@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`sync.sh given: [case1] a constant that is not in the shape sync.sh reads when: [t0] it runs then: it refuses as a constraint, with exit 2, on stderr 1`] = `
 "✋ ConstraintError: could not read GOOGLE_ADS_API_VERSION from src/constants.ts

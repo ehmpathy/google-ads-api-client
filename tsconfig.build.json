@@ -1,30 +1,22 @@
 {
+  "extends": "./tsconfig.json",
   "compilerOptions": {
-    "strict": true,
-    // load only the type packages this repo uses; the rhachet devDependencies pull in others (@types/offscreencanvas) that do not compile on typescript 4.4.3
-    "types": ["node"],
-    "module": "commonjs",
-    "esModuleInterop": true,
-    "declaration": true,
-    "target": "es2020",
-    "noImplicitAny": true,
-    "moduleResolution": "node",
-    "sourceMap": true,
-    "outDir": "dist",
     "rootDir": "src",
-    "lib": [
-      "es2020",
-    ]
+    "incremental": false,
+    "paths": {
+      "@/src/*": ["./src/*"] // the `@/` alias, narrowed to a target inside rootDir, so tsc-alias rewrites it in dist
+    }
   },
   "include": [
-    "src/**/*.ts"
+    "src/**/*.ts",
+    "nontyped_modules/**/*.d.ts"
   ],
   "exclude": [
-    "src/**/*.test.ts",
-    "src/**/*.test.integration.ts",
-    "**/__test_utils__/**/*.ts"
-  ],
-  "atom": {
-    "rewriteTsconfig": false
-  }
+    "**/*.test.ts", // all explicitly .test files are dev only assets too
+    "**/*.test.js",
+    "**/.test/**/*",
+    "**/*.prep.ts", // prep-time files are dev only assets too
+    "**/.scratch/**/*",
+    "**/__test*__/**/*" // legacy dunder test dirs; new test assets live under .test
+  ]
 }

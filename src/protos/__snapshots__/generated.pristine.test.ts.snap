@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`generated.pristine given: [case2] a generated tree that a practice rewrote when: [t0] it is checked then: it throws a ConstraintError that counts the files and names the fix 1`] = `
 "✋ ConstraintError: a practice or a hand rewrote generated code under src/protos/.generated
@@ -8,6 +8,6 @@ exports[`generated.pristine given: [case2] a generated tree that a practice rewr
    │  └─ src/protos/.generated/bindings/ads/domain.operations/campaign_service.ts
    ├─ why: generated code is owned by sync.sh; the next regen reverts any hand or practice edit
    └─ fix
-      ├─ restore it: git checkout -- src/protos/.generated src/protos/index.ts
+      ├─ restore it: git checkout -- src/protos/.generated
       └─ then teach the practice to skip **/.generated/** in declapract-typescript-ehmpathy"
 `;

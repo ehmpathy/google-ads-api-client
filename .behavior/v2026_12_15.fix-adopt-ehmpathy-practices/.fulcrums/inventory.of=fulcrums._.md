@@ -10,3 +10,4 @@
 | [F6](./inventory.of=fulcrums.case=F6-integration-in-ci-with-real-keys.md) | run integration in ci with real google ads keys, not hermetic-only | clean | ruled: (b), ci opts out (director, S1) | — |
 | [F7](./inventory.of=fulcrums.case=F7-generated-code-under-strictest.md) | generated code under `@tsconfig/strictest`: `ts_nocheck` vs a relaxed tsconfig | clean | best-guessed, open for review | 85% |
 | [F8](./inventory.of=fulcrums.case=F8-where-the-ci-opt-out-lives.md) | where the ci opt-out of credential-bound suites lives | clean | best-guessed, open for review | 75% |
+| [F9](./inventory.of=fulcrums.case=F9-prod-dep-cycles-vs-dpdm-policy.md) | 35 require cycles in prod deps vs the org dpdm policy | clean | **awaits the director** (a policy call, not the driver's) | — |

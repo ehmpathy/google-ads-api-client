@@ -1,5 +1,6 @@
-import { GOOGLE_ADS_API_VERSION } from '../constants';
-import { GoogleAdsFailure } from '../protos';
+import { GOOGLE_ADS_API_VERSION } from '@/src/constants';
+import { GoogleAdsFailure } from '@/src/protos';
+
 import { isGrpcError } from './GrpcError';
 
 /**
