@@ -9,3 +9,4 @@
 | [F5](./inventory.of=fulcrums.case=F5-deep-dist-paths-are-not-contract.md) | deep `dist/protos/bindings/**` paths are not public api | clean | best-guessed, open for review | 80% |
 | [F6](./inventory.of=fulcrums.case=F6-integration-in-ci-with-real-keys.md) | run integration in ci with real google ads keys, not hermetic-only | clean | ruled: (b), ci opts out (director, S1) | — |
 | [F7](./inventory.of=fulcrums.case=F7-generated-code-under-strictest.md) | generated code under `@tsconfig/strictest`: `ts_nocheck` vs a relaxed tsconfig | clean | best-guessed, open for review | 85% |
+| [F8](./inventory.of=fulcrums.case=F8-where-the-ci-opt-out-lives.md) | where the ci opt-out of credential-bound suites lives | clean | best-guessed, open for review | 75% |

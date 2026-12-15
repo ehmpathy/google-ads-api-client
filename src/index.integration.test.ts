@@ -7,6 +7,7 @@ import {
   isGrpcError,
   extractGoogleAdsApiError,
 } from './index';
+import { isInCi, OPT_OUT_OF_CI } from './.test/optOutOfCi';
 import {
   CustomerServiceClient,
   GenerateKeywordIdeasRequest,
@@ -29,7 +30,13 @@ const config = {
   },
 };
 
-describe('index', () => {
+/**
+ * .what = this suite opts out in ci; the reason is declared in src/.test/optOutOfCi.ts
+ * .why = it needs live google ads api credentials, which ci does not hold
+ */
+const describeUnlessOptedOutOfCi = isInCi() ? describe.skip : describe;
+
+describeUnlessOptedOutOfCi(`index (opts out in ci: ${OPT_OUT_OF_CI.liveGoogleAdsApi.reason.slice(0, 60)}...)`, () => {
   it('should be possible to list customers', async () => {
     /**
      * the transport enables making authenticated api calls

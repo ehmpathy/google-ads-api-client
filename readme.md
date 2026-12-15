@@ -1,7 +1,7 @@
 # google-ads-api-client
 
-![ci_on_commit](https://github.com/ehmpathy/google-ads-api-client/workflows/ci_on_commit/badge.svg)
-![deploy_on_tag](https://github.com/ehmpathy/google-ads-api-client/workflows/deploy_on_tag/badge.svg)
+![test](https://github.com/ehmpathy/google-ads-api-client/actions/workflows/test.yml/badge.svg)
+![publish](https://github.com/ehmpathy/google-ads-api-client/actions/workflows/publish.yml/badge.svg)
 
 A friendly and exhaustive client to the [google-ads-api](https://developers.google.com/google-ads/api/docs/start), code generated directly from google's published `protobuf` schema.
 
@@ -178,6 +178,8 @@ SKIP_DOWNLOAD=true ./src/protos/sync.sh
 ```
 
 `SKIP_EXTRACT=true` and `SKIP_GENERATE=true` skip those two steps the same way; all three default to `false`.
+
+the protos and the bindings land under `src/protos/.generated/`, the house name for derived code: biome and the declapract practices leave it alone, and `src/protos/generated.pristine.test.ts` reds if anything but `sync.sh` edits it. protoc runs with `--ts_opt ts_nocheck`, so each binding carries `// @ts-nocheck`, since the repo's strict tsconfig would reject protobuf-ts's output.
 
 its refusals tell a constraint you fix from a malfunction: exit 2 = fix the constant or the version, exit 1 = a malfunction: the download failed or the codegen failed on a proto, and a retry may help.
 

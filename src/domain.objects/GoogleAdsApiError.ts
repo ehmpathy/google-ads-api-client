@@ -14,10 +14,9 @@ const asGoogleAdsFailureTrailerKey = ({ version }: { version: string }) =>
  * .why = derived from the builder, so a scan for any version's key follows the builder
  */
 const asTrailerKeyParts = () => {
-  const [prefix, suffix] = asGoogleAdsFailureTrailerKey({
-    version: '@',
-  }).split('@');
-  return { prefix, suffix };
+  const key = asGoogleAdsFailureTrailerKey({ version: '@' });
+  const at = key.indexOf('@');
+  return { prefix: key.slice(0, at), suffix: key.slice(at + 1) };
 };
 
 /**

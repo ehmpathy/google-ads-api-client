@@ -1,0 +1,19 @@
+{
+  "key": "7a1ccce286ed78fe",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "declapract-typescript-ehmpathy"
+  },
+  "exid": null,
+  "title": "fix(practices): skip **/.generated/** in code-shape practices, fold it in .gitattributes",
+  "description": "## what\n\nthe code-shape practices should skip `**/.generated/**`, the house name for derived code, and the shared `.gitattributes` should fold it.\n\n## why (measured on google-ads-api-client, declapract-typescript-ehmpathy@0.51.4, `useCase: npm-package`)\n\na `declapract apply` on a repo with protobuf-ts codegen rewrote 572 generated files, and every regen reverts the rewrite, so the repo can never sit in conformance:\n\n| practice | files hit | what it does to generated code |\n|---|---|---|\n| `directory-structure-src/bad-practices/services-dir` | 336 | renames google's `ads/services/` → `ads/domain.operations/` (bindings and `.proto` defs) |\n| `typescript-any/bad-practices/relative-imports` | 235 | rewrites protobuf-ts's `../` imports → `@/src/` |\n| `directory-structure-src/bad-practices/old-import-paths` | 1 | rewrites the export index |\n\nmoving the generated tree under `src/protos/.generated/` does not help today: the plan still flags all 572, because none of the three checks skips a `.generated/` path. yet `lint/best-practice/biome.jsonc` already excludes `!**/.generated`, and the persist practices already fold `.generated/**` in pr diffs. the convention exists; only these checks ignore it.\n\nand a repo cannot fold it locally: the `rhachet` practice checks `.gitattributes` by deep equality, so a `src/protos/.generated/** linguist-generated` line is flagged.\n\n## the shape of the fix\n\n1. a shared util, e.g. `isWithinGeneratedDir(relativeFilePath)` (true when a path segment is `.generated`), called first in each of the three checks\n2. a test asset with a `.generated/` tree that holds `../` imports and a `services/` dir, asserted NO_CHANGE\n3. add `**/.generated/** linguist-generated` to the shared `.gitattributes` section\n\ngoogle-ads-api-client (ehmpathy/google-ads-api-client, branch beav/fix-adopt-ehmpathy-practices) will bump to the release that carries this, as the last step before its merge.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": null,
+  "idem": null,
+  "heldSeq": 1,
+  "recordStatus": "QUEUED",
+  "reason": "upstream:auth",
+  "deliveredExid": null
+}
