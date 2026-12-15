@@ -56,8 +56,8 @@ const genSyncSandbox = ({
   writeFileSync(join(root, 'src', 'constants.ts'), constantSource);
 
   // a definitions dir with a marker, to prove a refusal clears nothing
-  mkdirSync(join(protosDir, 'definitions', 'ads'), { recursive: true });
-  writeFileSync(join(protosDir, 'definitions', 'ads', 'keep.proto'), '');
+  mkdirSync(join(protosDir, '.generated', 'definitions', 'ads'), { recursive: true });
+  writeFileSync(join(protosDir, '.generated', 'definitions', 'ads', 'keep.proto'), '');
 
   // the googleapis checkout: where a download would have left it, or, when curl serves it as a zip, the upstream tree curl zips
   const checkoutDir = upstreamAsZip
@@ -95,11 +95,12 @@ const genSyncSandbox = ({
   writeFileSync(
     join(binDir, 'npx'),
     `#!/bin/sh
-OUT=; ROOT=; FILE=
+OUT=; ROOT=; FILE=; OPT=
 while [ $# -gt 0 ]; do
   case "$1" in
     protoc) shift ;;
     --ts_out) OUT=$2; shift 2 ;;
+    --ts_opt) OPT=$2; shift 2 ;;
     --proto_path) ROOT=$2; shift 2 ;;
     *) FILE=$1; shift ;;
   esac
@@ -107,7 +108,8 @@ done
 [ ${protocExitCode ?? 0} -ne 0 ] && exit ${protocExitCode ?? 0}
 REL=\${FILE#$ROOT}; REL=\${REL#/}
 mkdir -p "$(dirname "$OUT/\${REL%.proto}.ts")"
-: > "$OUT/\${REL%.proto}.ts"
+# like protoc-gen-ts, write the @ts-nocheck header only when asked via --ts_opt ts_nocheck
+if [ "$OPT" = "ts_nocheck" ]; then echo '// @ts-nocheck' > "$OUT/\${REL%.proto}.ts"; else : > "$OUT/\${REL%.proto}.ts"; fi
 `,
   );
   // a corrupt fetch: curl exits 0 and leaves a file that unzip cannot open
@@ -192,7 +194,7 @@ describe('sync.sh', () => {
 
       then('the extant definitions are untouched', () => {
         expect(
-          existsSync(join(sandbox.protosDir, 'definitions/ads/keep.proto')),
+          existsSync(join(sandbox.protosDir, '.generated/definitions/ads/keep.proto')),
         ).toEqual(true);
       });
     });
@@ -214,7 +216,7 @@ describe('sync.sh', () => {
 
       then('the extant definitions are untouched', () => {
         expect(
-          existsSync(join(sandbox.protosDir, 'definitions/ads/keep.proto')),
+          existsSync(join(sandbox.protosDir, '.generated/definitions/ads/keep.proto')),
         ).toEqual(true);
       });
     });
@@ -253,7 +255,7 @@ describe('sync.sh', () => {
 
       then('the extant definitions are untouched', () => {
         expect(
-          existsSync(join(sandbox.protosDir, 'definitions/ads/keep.proto')),
+          existsSync(join(sandbox.protosDir, '.generated/definitions/ads/keep.proto')),
         ).toEqual(true);
       });
     });
@@ -282,7 +284,7 @@ describe('sync.sh', () => {
 
       then('the extant definitions are untouched', () => {
         expect(
-          existsSync(join(sandbox.protosDir, 'definitions/ads/keep.proto')),
+          existsSync(join(sandbox.protosDir, '.generated/definitions/ads/keep.proto')),
         ).toEqual(true);
       });
     });
@@ -341,19 +343,19 @@ describe('sync.sh', () => {
       then('google/type is extracted beside the other core protos (F7)', () => {
         expect(
           existsSync(
-            join(sandbox.protosDir, 'definitions/google/type/money.proto'),
+            join(sandbox.protosDir, '.generated/definitions/google/type/money.proto'),
           ),
         ).toEqual(true);
         expect(
           existsSync(
-            join(sandbox.protosDir, 'definitions/google/api/annotations.proto'),
+            join(sandbox.protosDir, '.generated/definitions/google/api/annotations.proto'),
           ),
         ).toEqual(true);
       });
 
       then('an ads proto lands under ads/, with its import path rewritten off the version', () => {
         const proto = readFileSync(
-          join(sandbox.protosDir, 'definitions/ads/services/a_service.proto'),
+          join(sandbox.protosDir, '.generated/definitions/ads/services/a_service.proto'),
           'utf8',
         );
         expect(proto).toContain('import "ads/common/metrics.proto";');
@@ -365,10 +367,19 @@ describe('sync.sh', () => {
       then('the export index lists each generated ads binding, sorted, and ends with the Metrics re-export (F8)', () => {
         const index = readFileSync(join(sandbox.protosDir, 'index.ts'), 'utf8');
         expect(index.trim().split('\n')).toEqual([
-          "export * from './bindings/ads/common/metrics';",
-          "export * from './bindings/ads/services/a_service';",
-          "export { Metrics } from './bindings/ads/common/metrics';",
+          "export * from './.generated/bindings/ads/common/metrics';",
+          "export * from './.generated/bindings/ads/services/a_service';",
+          "export { Metrics } from './.generated/bindings/ads/common/metrics';",
         ]);
+      });
+
+      then('each binding lands under .generated/bindings, with the @ts-nocheck header protoc writes for --ts_opt ts_nocheck', () => {
+        // .why = the practice tsconfig (@tsconfig/strictest) rejects protobuf-ts output, so the generated tree opts out of the typecheck
+        const binding = readFileSync(
+          join(sandbox.protosDir, '.generated/bindings/ads/services/a_service.ts'),
+          'utf8',
+        );
+        expect(binding).toContain('// @ts-nocheck');
       });
     });
   });
@@ -447,7 +458,7 @@ describe('sync.sh', () => {
 
       then('the import path is rewritten off v27, and the package line keeps it', () => {
         const proto = readFileSync(
-          join(sandbox.protosDir, 'definitions/ads/services/a_service.proto'),
+          join(sandbox.protosDir, '.generated/definitions/ads/services/a_service.proto'),
           'utf8',
         );
         expect(proto).toContain('package google.ads.googleads.v27.services;');
