@@ -6,3 +6,5 @@
 - **confidence**: 90%. the wish names one file, but its own done gate cannot pass without the second
 - **where**: `.github/workflows/{ci_on_commit,pr-release-on-main,publish_on_tag}.yml`
 - **verdict**: yes (gads shepherd FIT, 2026-12-14): all three workflows, else the pr cannot go green
+
+- **found at the pr, 2026-12-15**: the repo's policy requires every action pinned to a full-length commit SHA, so `@v4` was refused on the first run. all four actions are pinned now (checkout, setup-node and cache at their latest v4, release-please-action at its latest v2, each with the tag in a comment). the pin is a floor for a later bump, not a rule of this pr
