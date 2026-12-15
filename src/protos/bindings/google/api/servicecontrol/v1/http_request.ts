@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/servicecontrol/v1/http_request.proto" (package "google.api.servicecontrol.v1", syntax proto3)
 // tslint:disable
 //
-// Copyright 2021 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -95,7 +95,7 @@ export interface HttpRequest {
     /**
      * The referer URL of the request, as defined in
      * [HTTP/1.1 Header Field
-     * Definitions](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html).
+     * Definitions](https://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html).
      *
      * @generated from protobuf field: string referer = 8;
      */

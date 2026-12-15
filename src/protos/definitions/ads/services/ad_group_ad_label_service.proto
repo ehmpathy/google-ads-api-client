@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.services;
+package google.ads.googleads.v26.services;
 
 import "ads/resources/ad_group_ad_label.proto";
 import "google/api/annotations.proto";
@@ -23,14 +23,14 @@ import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 import "google/rpc/status.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Services";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/services;services";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Services";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/services;services";
 option java_multiple_files = true;
 option java_outer_classname = "AdGroupAdLabelServiceProto";
-option java_package = "com.google.ads.googleads.v11.services";
+option java_package = "com.google.ads.googleads.v26.services";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Services";
-option ruby_package = "Google::Ads::GoogleAds::V11::Services";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Services";
+option ruby_package = "Google::Ads::GoogleAds::V26::Services";
 
 // Proto file describing the Ad Group Ad Label service.
 
@@ -53,22 +53,25 @@ service AdGroupAdLabelService {
   //   [NewResourceCreationError]()
   //   [QuotaError]()
   //   [RequestError]()
-  rpc MutateAdGroupAdLabels(MutateAdGroupAdLabelsRequest) returns (MutateAdGroupAdLabelsResponse) {
+  rpc MutateAdGroupAdLabels(MutateAdGroupAdLabelsRequest)
+      returns (MutateAdGroupAdLabelsResponse) {
     option (google.api.http) = {
-      post: "/v11/customers/{customer_id=*}/adGroupAdLabels:mutate"
+      post: "/v26/customers/{customer_id=*}/adGroupAdLabels:mutate"
       body: "*"
     };
     option (google.api.method_signature) = "customer_id,operations";
   }
 }
 
-// Request message for [AdGroupAdLabelService.MutateAdGroupAdLabels][google.ads.googleads.v11.services.AdGroupAdLabelService.MutateAdGroupAdLabels].
+// Request message for
+// [AdGroupAdLabelService.MutateAdGroupAdLabels][google.ads.googleads.v26.services.AdGroupAdLabelService.MutateAdGroupAdLabels].
 message MutateAdGroupAdLabelsRequest {
   // Required. ID of the customer whose ad group ad labels are being modified.
   string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
 
   // Required. The list of operations to perform on ad group ad labels.
-  repeated AdGroupAdLabelOperation operations = 2 [(google.api.field_behavior) = REQUIRED];
+  repeated AdGroupAdLabelOperation operations = 2
+      [(google.api.field_behavior) = REQUIRED];
 
   // If true, successful operations will be carried out and invalid
   // operations will return errors. If false, all operations will be carried
@@ -87,15 +90,15 @@ message AdGroupAdLabelOperation {
   oneof operation {
     // Create operation: No resource name is expected for the new ad group ad
     // label.
-    google.ads.googleads.v11.resources.AdGroupAdLabel create = 1;
+    google.ads.googleads.v26.resources.AdGroupAdLabel create = 1;
 
     // Remove operation: A resource name for the ad group ad label
     // being removed, in this format:
     //
-    // `customers/{customer_id}/adGroupAdLabels/{ad_group_id}~{ad_id}_{label_id}`
+    // `customers/{customer_id}/adGroupAdLabels/{ad_group_id}~{ad_id}~{label_id}`
     string remove = 2 [(google.api.resource_reference) = {
-                         type: "googleads.googleapis.com/AdGroupAdLabel"
-                       }];
+      type: "googleads.googleapis.com/AdGroupAdLabel"
+    }];
   }
 }
 
@@ -115,6 +118,6 @@ message MutateAdGroupAdLabelsResponse {
 message MutateAdGroupAdLabelResult {
   // Returned for successful operations.
   string resource_name = 1 [(google.api.resource_reference) = {
-                              type: "googleads.googleapis.com/AdGroupAdLabel"
-                            }];
+    type: "googleads.googleapis.com/AdGroupAdLabel"
+  }];
 }

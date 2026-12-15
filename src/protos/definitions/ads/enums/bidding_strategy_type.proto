@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.enums;
+package google.ads.googleads.v26.enums;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Enums";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/enums;enums";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Enums";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/enums;enums";
 option java_multiple_files = true;
 option java_outer_classname = "BiddingStrategyTypeProto";
-option java_package = "com.google.ads.googleads.v11.enums";
+option java_package = "com.google.ads.googleads.v26.enums";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Enums";
-option ruby_package = "Google::Ads::GoogleAds::V11::Enums";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Enums";
+option ruby_package = "Google::Ads::GoogleAds::V26::Enums";
 
 // Proto file describing bidding schemes.
 
@@ -45,6 +45,13 @@ message BiddingStrategyTypeEnum {
     // that seem more likely to lead to a conversion and lowers
     // them for clicks where they seem less likely.
     ENHANCED_CPC = 2;
+
+    // Fixed CPM is a manual bidding strategy with a fixed CPM.
+    FIXED_CPM = 19;
+
+    // Fixed share of voice is a manual bidding strategy for YouTube
+    // Sponsorships that bills either on CPM or a fixed cost per day.
+    FIXED_SHARE_OF_VOICE = 22;
 
     // Used for return value only. Indicates that a campaign does not have a
     // bidding strategy. This prevents the campaign from serving. For example,
@@ -91,10 +98,18 @@ message BiddingStrategyTypeEnum {
     // at the target cost-per-acquisition (CPA) you set.
     TARGET_CPA = 6;
 
+    // Target CPC is an automated bid strategy that sets bids to help get
+    // as many clicks as possible at the target cost-per-click (CPC) you set.
+    TARGET_CPC = 21;
+
     // Target CPM is an automated bid strategy that sets bids to help get
     // as many impressions as possible at the target cost per one thousand
     // impressions (CPM) you set.
     TARGET_CPM = 14;
+
+    // Target CPV is an automated bidding strategy that sets bids to optimize
+    // performance given the average target cost per view.
+    TARGET_CPV = 20;
 
     // An automated bidding strategy that sets bids so that a certain percentage
     // of search ads are shown at the top of the first page (or other targeted
@@ -116,6 +131,4 @@ message BiddingStrategyTypeEnum {
     // to help get as many clicks as possible within your budget.
     TARGET_SPEND = 9;
   }
-
-
 }

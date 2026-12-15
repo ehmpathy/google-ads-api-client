@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,20 +14,20 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.common;
+package google.ads.googleads.v26.common;
 
 import "ads/enums/frequency_cap_event_type.proto";
 import "ads/enums/frequency_cap_level.proto";
 import "ads/enums/frequency_cap_time_unit.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Common";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/common;common";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Common";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/common;common";
 option java_multiple_files = true;
 option java_outer_classname = "FrequencyCapProto";
-option java_package = "com.google.ads.googleads.v11.common";
+option java_package = "com.google.ads.googleads.v26.common";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Common";
-option ruby_package = "Google::Ads::GoogleAds::V11::Common";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Common";
+option ruby_package = "Google::Ads::GoogleAds::V26::Common";
 
 // Proto file describing frequency caps.
 
@@ -47,13 +47,16 @@ message FrequencyCapEntry {
 message FrequencyCapKey {
   // The level on which the cap is to be applied (for example, ad group ad, ad
   // group). The cap is applied to all the entities of this level.
-  google.ads.googleads.v11.enums.FrequencyCapLevelEnum.FrequencyCapLevel level = 1;
+  google.ads.googleads.v26.enums.FrequencyCapLevelEnum.FrequencyCapLevel level =
+      1;
 
   // The type of event that the cap applies to (for example, impression).
-  google.ads.googleads.v11.enums.FrequencyCapEventTypeEnum.FrequencyCapEventType event_type = 3;
+  google.ads.googleads.v26.enums.FrequencyCapEventTypeEnum.FrequencyCapEventType
+      event_type = 3;
 
   // Unit of time the cap is defined at (for example, day, week).
-  google.ads.googleads.v11.enums.FrequencyCapTimeUnitEnum.FrequencyCapTimeUnit time_unit = 2;
+  google.ads.googleads.v26.enums.FrequencyCapTimeUnitEnum.FrequencyCapTimeUnit
+      time_unit = 2;
 
   // Number of time units the cap lasts.
   optional int32 time_length = 5;

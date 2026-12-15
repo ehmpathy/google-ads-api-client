@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,20 +14,20 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/enums/lead_form_field_user_input_type.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "LeadFormSubmissionDataProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the lead form submission data resource.
 
@@ -55,9 +55,7 @@ message LeadFormSubmissionData {
   // Output only. Asset associated with the submitted lead form.
   string asset = 3 [
     (google.api.field_behavior) = OUTPUT_ONLY,
-    (google.api.resource_reference) = {
-      type: "googleads.googleapis.com/Asset"
-    }
+    (google.api.resource_reference) = { type: "googleads.googleapis.com/Asset" }
   ];
 
   // Output only. Campaign associated with the submitted lead form.
@@ -69,7 +67,12 @@ message LeadFormSubmissionData {
   ];
 
   // Output only. Submission data associated with a lead form.
-  repeated LeadFormSubmissionField lead_form_submission_fields = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
+  repeated LeadFormSubmissionField lead_form_submission_fields = 5
+      [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Output only. Submission data associated with a custom lead form.
+  repeated CustomLeadFormSubmissionField custom_lead_form_submission_fields = 10
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. AdGroup associated with the submitted lead form.
   string ad_group = 6 [
@@ -90,16 +93,30 @@ message LeadFormSubmissionData {
   // Output only. Google Click Id associated with the submissed lead form.
   string gclid = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. The date and time at which the lead form was submitted. The format is
-  // "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 12:32:45-08:00".
+  // Output only. The date and time at which the lead form was submitted. The
+  // format is "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01
+  // 12:32:45-08:00".
   string submission_date_time = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
 }
 
 // Fields in the submitted lead form.
 message LeadFormSubmissionField {
   // Output only. Field type for lead form fields.
-  google.ads.googleads.v11.enums.LeadFormFieldUserInputTypeEnum.LeadFormFieldUserInputType field_type = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.LeadFormFieldUserInputTypeEnum
+      .LeadFormFieldUserInputType field_type = 1
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. Field value for lead form fields.
+  string field_value = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+// Fields in the submitted custom question
+message CustomLeadFormSubmissionField {
+  // Output only. Question text for custom question, maximum number of
+  // characters is 300.
+  string question_text = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Output only. Field value for custom question response, maximum number of
+  // characters is 70.
   string field_value = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
 }

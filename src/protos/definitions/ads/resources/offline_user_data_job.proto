@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/common/offline_user_data.proto";
 import "ads/enums/offline_user_data_job_failure_reason.proto";
@@ -24,14 +24,14 @@ import "ads/enums/offline_user_data_job_type.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "OfflineUserDataJobProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the offline user data job resource.
 
@@ -63,32 +63,44 @@ message OfflineUserDataJob {
   optional int64 external_id = 10 [(google.api.field_behavior) = IMMUTABLE];
 
   // Immutable. Type of the job.
-  google.ads.googleads.v11.enums.OfflineUserDataJobTypeEnum.OfflineUserDataJobType type = 4 [(google.api.field_behavior) = IMMUTABLE];
+  google.ads.googleads.v26.enums.OfflineUserDataJobTypeEnum
+      .OfflineUserDataJobType type = 4
+      [(google.api.field_behavior) = IMMUTABLE];
 
   // Output only. Status of the job.
-  google.ads.googleads.v11.enums.OfflineUserDataJobStatusEnum.OfflineUserDataJobStatus status = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.OfflineUserDataJobStatusEnum
+      .OfflineUserDataJobStatus status = 5
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. Reason for the processing failure, if status is FAILED.
-  google.ads.googleads.v11.enums.OfflineUserDataJobFailureReasonEnum.OfflineUserDataJobFailureReason failure_reason = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.OfflineUserDataJobFailureReasonEnum
+      .OfflineUserDataJobFailureReason failure_reason = 6
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. Metadata of offline user data job depicting match rate range.
-  OfflineUserDataJobMetadata operation_metadata = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
+  OfflineUserDataJobMetadata operation_metadata = 11
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Metadata of the job.
   oneof metadata {
     // Immutable. Metadata for data updates to a CRM-based user list.
-    google.ads.googleads.v11.common.CustomerMatchUserListMetadata customer_match_user_list_metadata = 7 [(google.api.field_behavior) = IMMUTABLE];
+    google.ads.googleads.v26.common.CustomerMatchUserListMetadata
+        customer_match_user_list_metadata = 7
+        [(google.api.field_behavior) = IMMUTABLE];
 
     // Immutable. Metadata for store sales data update.
-    google.ads.googleads.v11.common.StoreSalesMetadata store_sales_metadata = 8 [(google.api.field_behavior) = IMMUTABLE];
+    google.ads.googleads.v26.common.StoreSalesMetadata store_sales_metadata = 8
+        [(google.api.field_behavior) = IMMUTABLE];
   }
 }
 
 // Metadata of offline user data job.
 message OfflineUserDataJobMetadata {
-  // Output only. Match rate of the Customer Match user list upload. Describes the estimated
-  // match rate when the status of the job is "RUNNING" and final match rate
-  // when the final match rate is available after the status of the job is
-  // "SUCCESS/FAILED".
-  google.ads.googleads.v11.enums.OfflineUserDataJobMatchRateRangeEnum.OfflineUserDataJobMatchRateRange match_rate_range = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Output only. Match rate of the Customer Match user list upload. Describes
+  // the estimated match rate when the status of the job is "RUNNING" and final
+  // match rate when the final match rate is available after the status of the
+  // job is "SUCCESS/FAILED".
+  google.ads.googleads.v26.enums.OfflineUserDataJobMatchRateRangeEnum
+      .OfflineUserDataJobMatchRateRange match_rate_range = 1
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 }

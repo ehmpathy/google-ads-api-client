@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,8 +14,9 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
+import "ads/common/experiment_types.proto";
 import "ads/common/metric_goal.proto";
 import "ads/enums/async_action_status.proto";
 import "ads/enums/experiment_status.proto";
@@ -23,14 +24,14 @@ import "ads/enums/experiment_type.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "ExperimentProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the Experiment resource.
 
@@ -56,8 +57,8 @@ message Experiment {
   // Output only. The ID of the experiment. Read only.
   optional int64 experiment_id = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Required. The name of the experiment. It must have a minimum length of 1 and
-  // maximum length of 1024. It must be unique under a customer.
+  // Required. The name of the experiment. It must have a minimum length of 1
+  // and maximum length of 1024. It must be unique under a customer.
   string name = 10 [(google.api.field_behavior) = REQUIRED];
 
   // The description of the experiment. It must have a minimum length of 1 and
@@ -70,11 +71,13 @@ message Experiment {
   // name is base campaign name + suffix.
   string suffix = 12;
 
-  // The product/feature that uses this experiment.
-  google.ads.googleads.v11.enums.ExperimentTypeEnum.ExperimentType type = 13;
+  // Required. The product/feature that uses this experiment.
+  google.ads.googleads.v26.enums.ExperimentTypeEnum.ExperimentType type = 13
+      [(google.api.field_behavior) = REQUIRED];
 
   // The Advertiser-chosen status of this experiment.
-  google.ads.googleads.v11.enums.ExperimentStatusEnum.ExperimentStatus status = 14;
+  google.ads.googleads.v26.enums.ExperimentStatusEnum.ExperimentStatus status =
+      14;
 
   // Date when the experiment starts. By default, the experiment starts
   // now or on the campaign's start date, whichever is later. If this field is
@@ -94,13 +97,42 @@ message Experiment {
   optional string end_date = 16;
 
   // The goals of this experiment.
-  repeated google.ads.googleads.v11.common.MetricGoal goals = 17;
+  repeated google.ads.googleads.v26.common.MetricGoal goals = 17;
 
-  // Output only. The resource name of the long-running operation that can be used to poll
-  // for completion of experiment schedule or promote. The most recent long
-  // running operation is returned.
-  optional string long_running_operation = 18 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Output only. The resource name of the long-running operation that can be
+  // used to poll for completion of experiment schedule or promote. The most
+  // recent long running operation is returned.
+  optional string long_running_operation = 18
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. The status of the experiment promotion process.
-  google.ads.googleads.v11.enums.AsyncActionStatusEnum.AsyncActionStatus promote_status = 19 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.AsyncActionStatusEnum.AsyncActionStatus
+      promote_status = 19 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Immutable. Set to true if changes to base campaigns should be synced to the
+  // trial campaigns. Any changes made directly to trial campaigns will be
+  // preserved. This field can only be set when the experiment is being created.
+  optional bool sync_enabled = 20 [(google.api.field_behavior) = IMMUTABLE];
+
+  // Output only. The lift measurement configuration.
+  optional string lift_measurement_config = 23 [
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    (google.api.resource_reference) = {
+      type: "googleads.googleapis.com/LiftMeasurementConfig"
+    }
+  ];
+
+  // The configuration of the experiment.
+  oneof experiment_info {
+    // Immutable. Details of the video experiment. Applies for experiment types:
+    // YOUTUBE_CUSTOM.
+    google.ads.googleads.v26.common.VideoExperimentInfo video_experiment = 21
+        [(google.api.field_behavior) = IMMUTABLE];
+
+    // Immutable. Details of the optimize assets experiment. Applies for
+    // experiment types: OPTIMIZE_ASSETS.
+    google.ads.googleads.v26.common.OptimizeAssetsExperimentInfo
+        optimize_assets_experiment = 22
+        [(google.api.field_behavior) = IMMUTABLE];
+  }
 }

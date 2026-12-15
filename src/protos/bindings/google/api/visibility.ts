@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/visibility.proto" (package "google.api", syntax proto3)
 // tslint:disable
 //
-// Copyright 2021 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -27,16 +27,17 @@ import { reflectionMergePartial } from "@protobuf-ts/runtime";
 import { MESSAGE_TYPE } from "@protobuf-ts/runtime";
 import { MessageType } from "@protobuf-ts/runtime";
 /**
- * `Visibility` defines restrictions for the visibility of service
- * elements.  Restrictions are specified using visibility labels
- * (e.g., PREVIEW) that are elsewhere linked to users and projects.
+ * `Visibility` restricts service consumer's access to service elements,
+ * such as whether an application can call a visibility-restricted method.
+ * The restriction is expressed by applying visibility labels on service
+ * elements. The visibility labels are elsewhere linked to service consumers.
  *
- * Users and projects can have access to more than one visibility label. The
- * effective visibility for multiple labels is the union of each label's
- * elements, plus any unrestricted elements.
+ * A service can define multiple visibility labels, but a service consumer
+ * should be granted at most one visibility label. Multiple visibility
+ * labels for a single service consumer are not supported.
  *
- * If an element and its parents have no restrictions, visibility is
- * unconditionally granted.
+ * If an element and all its parents have no visibility label, its visibility
+ * is unconditionally granted.
  *
  * Example:
  *
@@ -72,7 +73,8 @@ export interface VisibilityRule {
     /**
      * Selects methods, messages, fields, enums, etc. to which this rule applies.
      *
-     * Refer to [selector][google.api.DocumentationRule.selector] for syntax details.
+     * Refer to [selector][google.api.DocumentationRule.selector] for syntax
+     * details.
      *
      * @generated from protobuf field: string selector = 1;
      */

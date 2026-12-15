@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,20 +14,20 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/common/criterion_category_availability.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "DetailedDemographicProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the Detailed Demographic resource.
 
@@ -53,8 +53,8 @@ message DetailedDemographic {
   // Output only. The ID of the detailed demographic.
   int64 id = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. The name of the detailed demographic. For example,"Highest Level of
-  // Educational Attainment"
+  // Output only. The name of the detailed demographic. For example,"Highest
+  // Level of Educational Attainment"
   string name = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. The parent of the detailed_demographic.
@@ -65,9 +65,11 @@ message DetailedDemographic {
     }
   ];
 
-  // Output only. True if the detailed demographic is launched to all channels and locales.
+  // Output only. True if the detailed demographic is launched to all channels
+  // and locales.
   bool launched_to_all = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. Availability information of the detailed demographic.
-  repeated google.ads.googleads.v11.common.CriterionCategoryAvailability availabilities = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
+  repeated google.ads.googleads.v26.common.CriterionCategoryAvailability
+      availabilities = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
 }

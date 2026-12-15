@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.services;
+package google.ads.googleads.v26.services;
 
 import "ads/enums/month_of_year.proto";
 import "ads/resources/invoice.proto";
@@ -22,14 +22,14 @@ import "google/api/annotations.proto";
 import "google/api/client.proto";
 import "google/api/field_behavior.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Services";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/services;services";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Services";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/services;services";
 option java_multiple_files = true;
 option java_outer_classname = "InvoiceServiceProto";
-option java_package = "com.google.ads.googleads.v11.services";
+option java_package = "com.google.ads.googleads.v26.services";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Services";
-option ruby_package = "Google::Ads::GoogleAds::V11::Services";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Services";
+option ruby_package = "Google::Ads::GoogleAds::V26::Services";
 
 // Proto file describing the Invoice service.
 
@@ -51,9 +51,10 @@ service InvoiceService {
   //   [RequestError]()
   rpc ListInvoices(ListInvoicesRequest) returns (ListInvoicesResponse) {
     option (google.api.http) = {
-      get: "/v11/customers/{customer_id=*}/invoices"
+      get: "/v26/customers/{customer_id=*}/invoices"
     };
-    option (google.api.method_signature) = "customer_id,billing_setup,issue_year,issue_month";
+    option (google.api.method_signature) =
+        "customer_id,billing_setup,issue_year,issue_month";
   }
 }
 
@@ -73,11 +74,19 @@ message ListInvoicesRequest {
   string issue_year = 3 [(google.api.field_behavior) = REQUIRED];
 
   // Required. The issue month to retrieve invoices.
-  google.ads.googleads.v11.enums.MonthOfYearEnum.MonthOfYear issue_month = 4 [(google.api.field_behavior) = REQUIRED];
+  google.ads.googleads.v26.enums.MonthOfYearEnum.MonthOfYear issue_month = 4
+      [(google.api.field_behavior) = REQUIRED];
+
+  // Optional. When true, the response will include more granular level invoice
+  // details such as campaign level cost breakdown, itemized regulatory costs
+  // and adjustments. The default value is false.
+  bool include_granular_level_invoice_details = 5
+      [(google.api.field_behavior) = OPTIONAL];
 }
 
-// Response message for [InvoiceService.ListInvoices][google.ads.googleads.v11.services.InvoiceService.ListInvoices].
+// Response message for
+// [InvoiceService.ListInvoices][google.ads.googleads.v26.services.InvoiceService.ListInvoices].
 message ListInvoicesResponse {
   // The list of invoices that match the billing setup and time period.
-  repeated google.ads.googleads.v11.resources.Invoice invoices = 1;
+  repeated google.ads.googleads.v26.resources.Invoice invoices = 1;
 }

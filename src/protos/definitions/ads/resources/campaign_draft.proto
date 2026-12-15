@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,20 +14,20 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/enums/campaign_draft_status.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "CampaignDraftProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the Campaign Draft resource.
 
@@ -71,8 +71,8 @@ message CampaignDraft {
   // (code point 0xA) or carriage return (code point 0xD) characters.
   optional string name = 11;
 
-  // Output only. Resource name of the Campaign that results from overlaying the draft
-  // changes onto the base campaign.
+  // Output only. Resource name of the Campaign that results from overlaying the
+  // draft changes onto the base campaign.
   //
   // This field is read-only.
   optional string draft_campaign = 12 [
@@ -85,13 +85,17 @@ message CampaignDraft {
   // Output only. The status of the campaign draft. This field is read-only.
   //
   // When a new campaign draft is added, the status defaults to PROPOSED.
-  google.ads.googleads.v11.enums.CampaignDraftStatusEnum.CampaignDraftStatus status = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.CampaignDraftStatusEnum.CampaignDraftStatus
+      status = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. Whether there is an experiment based on this draft currently serving.
-  optional bool has_experiment_running = 13 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Output only. Whether there is an experiment based on this draft currently
+  // serving.
+  optional bool has_experiment_running = 13
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. The resource name of the long-running operation that can be used to poll
-  // for completion of draft promotion. This is only set if the draft promotion
-  // is in progress or finished.
-  optional string long_running_operation = 14 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Output only. The resource name of the long-running operation that can be
+  // used to poll for completion of draft promotion. This is only set if the
+  // draft promotion is in progress or finished.
+  optional string long_running_operation = 14
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 }

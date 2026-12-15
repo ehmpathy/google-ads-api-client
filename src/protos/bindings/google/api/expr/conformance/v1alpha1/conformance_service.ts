@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/expr/conformance/v1alpha1/conformance_service.proto" (package "google.api.expr.conformance.v1alpha1", syntax proto3)
 // tslint:disable
 //
-// Copyright 2021 Google LLC
+// Copyright 2025 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -27,7 +27,6 @@ import type { PartialMessage } from "@protobuf-ts/runtime";
 import { reflectionMergePartial } from "@protobuf-ts/runtime";
 import { MESSAGE_TYPE } from "@protobuf-ts/runtime";
 import { MessageType } from "@protobuf-ts/runtime";
-import { SourcePosition } from "../../v1alpha1/syntax";
 import { ExprValue } from "../../v1alpha1/eval";
 import { CheckedExpr } from "../../v1alpha1/checked";
 import { Decl } from "../../v1alpha1/checked";
@@ -205,6 +204,39 @@ export interface EvalResponse {
     issues: Status[];
 }
 /**
+ * A specific position in source.
+ *
+ * @generated from protobuf message google.api.expr.conformance.v1alpha1.SourcePosition
+ */
+export interface SourcePosition {
+    /**
+     * The source location name (e.g. file name).
+     *
+     * @generated from protobuf field: string location = 1;
+     */
+    location: string;
+    /**
+     * The UTF-8 code unit offset.
+     *
+     * @generated from protobuf field: int32 offset = 2;
+     */
+    offset: number;
+    /**
+     * The 1-based index of the starting line in the source text
+     * where the issue occurs, or 0 if unknown.
+     *
+     * @generated from protobuf field: int32 line = 3;
+     */
+    line: number;
+    /**
+     * The 0-based index of the starting position within the line of source text
+     * where the issue occurs.  Only meaningful if line is nonzero.
+     *
+     * @generated from protobuf field: int32 column = 4;
+     */
+    column: number;
+}
+/**
  * Warnings or errors in service execution are represented by
  * [google.rpc.Status][google.rpc.Status] messages, with the following message
  * in the details field.
@@ -221,7 +253,7 @@ export interface IssueDetails {
     /**
      * Position in the source, if known.
      *
-     * @generated from protobuf field: google.api.expr.v1alpha1.SourcePosition position = 2;
+     * @generated from protobuf field: google.api.expr.conformance.v1alpha1.SourcePosition position = 2;
      */
     position?: SourcePosition;
     /**
@@ -656,6 +688,74 @@ class EvalResponse$Type extends MessageType<EvalResponse> {
  */
 export const EvalResponse = new EvalResponse$Type();
 // @generated message type with reflection information, may provide speed optimized methods
+class SourcePosition$Type extends MessageType<SourcePosition> {
+    constructor() {
+        super("google.api.expr.conformance.v1alpha1.SourcePosition", [
+            { no: 1, name: "location", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
+            { no: 2, name: "offset", kind: "scalar", T: 5 /*ScalarType.INT32*/ },
+            { no: 3, name: "line", kind: "scalar", T: 5 /*ScalarType.INT32*/ },
+            { no: 4, name: "column", kind: "scalar", T: 5 /*ScalarType.INT32*/ }
+        ]);
+    }
+    create(value?: PartialMessage<SourcePosition>): SourcePosition {
+        const message = { location: "", offset: 0, line: 0, column: 0 };
+        globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
+        if (value !== undefined)
+            reflectionMergePartial<SourcePosition>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: SourcePosition): SourcePosition {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* string location */ 1:
+                    message.location = reader.string();
+                    break;
+                case /* int32 offset */ 2:
+                    message.offset = reader.int32();
+                    break;
+                case /* int32 line */ 3:
+                    message.line = reader.int32();
+                    break;
+                case /* int32 column */ 4:
+                    message.column = reader.int32();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: SourcePosition, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* string location = 1; */
+        if (message.location !== "")
+            writer.tag(1, WireType.LengthDelimited).string(message.location);
+        /* int32 offset = 2; */
+        if (message.offset !== 0)
+            writer.tag(2, WireType.Varint).int32(message.offset);
+        /* int32 line = 3; */
+        if (message.line !== 0)
+            writer.tag(3, WireType.Varint).int32(message.line);
+        /* int32 column = 4; */
+        if (message.column !== 0)
+            writer.tag(4, WireType.Varint).int32(message.column);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message google.api.expr.conformance.v1alpha1.SourcePosition
+ */
+export const SourcePosition = new SourcePosition$Type();
+// @generated message type with reflection information, may provide speed optimized methods
 class IssueDetails$Type extends MessageType<IssueDetails> {
     constructor() {
         super("google.api.expr.conformance.v1alpha1.IssueDetails", [
@@ -679,7 +779,7 @@ class IssueDetails$Type extends MessageType<IssueDetails> {
                 case /* google.api.expr.conformance.v1alpha1.IssueDetails.Severity severity */ 1:
                     message.severity = reader.int32();
                     break;
-                case /* google.api.expr.v1alpha1.SourcePosition position */ 2:
+                case /* google.api.expr.conformance.v1alpha1.SourcePosition position */ 2:
                     message.position = SourcePosition.internalBinaryRead(reader, reader.uint32(), options, message.position);
                     break;
                 case /* int64 id */ 3:
@@ -700,7 +800,7 @@ class IssueDetails$Type extends MessageType<IssueDetails> {
         /* google.api.expr.conformance.v1alpha1.IssueDetails.Severity severity = 1; */
         if (message.severity !== 0)
             writer.tag(1, WireType.Varint).int32(message.severity);
-        /* google.api.expr.v1alpha1.SourcePosition position = 2; */
+        /* google.api.expr.conformance.v1alpha1.SourcePosition position = 2; */
         if (message.position)
             SourcePosition.internalBinaryWrite(message.position, writer.tag(2, WireType.LengthDelimited).fork(), options).join();
         /* int64 id = 3; */

@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,20 +14,20 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/enums/keyword_match_type.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "KeywordPlanAdGroupKeywordProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the keyword plan ad group keyword resource.
 
@@ -52,8 +52,8 @@ message KeywordPlanAdGroupKeyword {
 
   // The Keyword Plan ad group to which this keyword belongs.
   optional string keyword_plan_ad_group = 8 [(google.api.resource_reference) = {
-                                               type: "googleads.googleapis.com/KeywordPlanAdGroup"
-                                             }];
+    type: "googleads.googleapis.com/KeywordPlanAdGroup"
+  }];
 
   // Output only. The ID of the Keyword Plan keyword.
   optional int64 id = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
@@ -62,7 +62,8 @@ message KeywordPlanAdGroupKeyword {
   optional string text = 10;
 
   // The keyword match type.
-  google.ads.googleads.v11.enums.KeywordMatchTypeEnum.KeywordMatchType match_type = 5;
+  google.ads.googleads.v26.enums.KeywordMatchTypeEnum.KeywordMatchType
+      match_type = 5;
 
   // A keyword level max cpc bid in micros (for example, $1 = 1mm). The currency
   // is the same as the account currency code. This will override any CPC bid

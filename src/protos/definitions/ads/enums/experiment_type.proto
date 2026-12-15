@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.enums;
+package google.ads.googleads.v26.enums;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Enums";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/enums;enums";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Enums";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/enums;enums";
 option java_multiple_files = true;
 option java_outer_classname = "ExperimentTypeProto";
-option java_package = "com.google.ads.googleads.v11.enums";
+option java_package = "com.google.ads.googleads.v26.enums";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Enums";
-option ruby_package = "Google::Ads::GoogleAds::V11::Enums";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Enums";
+option ruby_package = "Google::Ads::GoogleAds::V26::Enums";
 
 // Proto file describing experiment type.
 
@@ -66,7 +66,29 @@ message ExperimentTypeEnum {
 
     // A custom experiment consisting of hotel campaigns.
     HOTEL_CUSTOM = 12;
+
+    // A custom experiment for optimizing assets.
+    OPTIMIZE_ASSETS = 13;
+
+    // An experiment that tests how AI Max can help you engage more customers
+    // with Google AI and broad match keywords.
+    ADOPT_AI_MAX = 14;
+
+    // An experiment that tests how broad match keywords can impact the number
+    // of searches your ads appear in.
+    ADOPT_BROAD_MATCH_KEYWORDS = 15;
+
+    // An experiment that tests how your Shopping campaigns perform compared to
+    // Performance Max.
+    PMAX_REPLACEMENT_SHOPPING = 16;
+
+    // An experiment that compares multiple variables across one or more
+    // campaigns, tests a mix of campaign types, and more.
+    COMPARE_CAMPAIGNS = 17;
+
+    // An experiment that tests text customization and lets Google AI
+    // send traffic to relevant landing pages and generate text assets to better
+    // match search queries.
+    PMAX_TEXT_CUSTOMIZATION_FINAL_URL_EXPANSION = 18;
   }
-
-
 }

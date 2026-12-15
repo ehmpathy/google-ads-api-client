@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,21 +14,21 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/common/criterion_category_availability.proto";
 import "ads/enums/user_interest_taxonomy_type.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "UserInterestProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the User Interest resource.
 
@@ -51,10 +51,13 @@ message UserInterest {
   ];
 
   // Output only. Taxonomy type of the user interest.
-  google.ads.googleads.v11.enums.UserInterestTaxonomyTypeEnum.UserInterestTaxonomyType taxonomy_type = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.UserInterestTaxonomyTypeEnum
+      .UserInterestTaxonomyType taxonomy_type = 2
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. The ID of the user interest.
-  optional int64 user_interest_id = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
+  optional int64 user_interest_id = 8
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. The name of the user interest.
   optional string name = 9 [(google.api.field_behavior) = OUTPUT_ONLY];
@@ -67,9 +70,20 @@ message UserInterest {
     }
   ];
 
-  // Output only. True if the user interest is launched to all channels and locales.
-  optional bool launched_to_all = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Output only. True if the user interest is launched to all channels and
+  // locales. When true, `availabilities` is empty. When false, `availabilities`
+  // is populated for user interests that are launched only to specific channels
+  // or locales, and is empty if the user interest is not generally available
+  // for targeting (for example, deprecated or restricted user interests).
+  optional bool launched_to_all = 11
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. Availability information of the user interest.
-  repeated google.ads.googleads.v11.common.CriterionCategoryAvailability availabilities = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Output only. Availability information of the user interest. This field is
+  // empty when `launched_to_all` is true, or when `launched_to_all` is false
+  // and the user interest is not generally available for targeting (for
+  // example, deprecated or restricted user interests). When `launched_to_all`
+  // is false and the user interest is launched only to specific channels or
+  // locales, this field lists those availabilities.
+  repeated google.ads.googleads.v26.common.CriterionCategoryAvailability
+      availabilities = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
 }

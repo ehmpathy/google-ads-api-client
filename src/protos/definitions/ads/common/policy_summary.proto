@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,20 +14,20 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.common;
+package google.ads.googleads.v26.common;
 
 import "ads/common/policy.proto";
 import "ads/enums/policy_approval_status.proto";
 import "ads/enums/policy_review_status.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Common";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/common;common";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Common";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/common;common";
 option java_multiple_files = true;
 option java_outer_classname = "PolicySummaryProto";
-option java_package = "com.google.ads.googleads.v11.common";
+option java_package = "com.google.ads.googleads.v26.common";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Common";
-option ruby_package = "Google::Ads::GoogleAds::V11::Common";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Common";
+option ruby_package = "Google::Ads::GoogleAds::V26::Common";
 
 // Proto file describing policy summary.
 
@@ -37,9 +37,11 @@ message PolicySummary {
   repeated PolicyTopicEntry policy_topic_entries = 1;
 
   // Where in the review process the resource is.
-  google.ads.googleads.v11.enums.PolicyReviewStatusEnum.PolicyReviewStatus review_status = 2;
+  google.ads.googleads.v26.enums.PolicyReviewStatusEnum.PolicyReviewStatus
+      review_status = 2;
 
   // The overall approval status, which is calculated based on
   // the status of its individual policy topic entries.
-  google.ads.googleads.v11.enums.PolicyApprovalStatusEnum.PolicyApprovalStatus approval_status = 3;
+  google.ads.googleads.v26.enums.PolicyApprovalStatusEnum.PolicyApprovalStatus
+      approval_status = 3;
 }

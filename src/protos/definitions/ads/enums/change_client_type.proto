@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.enums;
+package google.ads.googleads.v26.enums;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Enums";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/enums;enums";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Enums";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/enums;enums";
 option java_multiple_files = true;
 option java_outer_classname = "ChangeClientTypeProto";
-option java_package = "com.google.ads.googleads.v11.enums";
+option java_package = "com.google.ads.googleads.v26.enums";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Enums";
-option ruby_package = "Google::Ads::GoogleAds::V11::Enums";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Enums";
+option ruby_package = "Google::Ads::GoogleAds::V26::Enums";
 
 // Proto file describing the sources that the change event resource was
 // made through.
@@ -56,7 +56,8 @@ message ChangeClientTypeEnum {
     // Changes made by Google Ads API.
     GOOGLE_ADS_API = 6;
 
-    // Changes made by Google Ads Editor.
+    // Changes made by Google Ads Editor. This value is a placeholder.
+    // The API does not return these changes.
     GOOGLE_ADS_EDITOR = 7;
 
     // Changes made by Google Ads mobile app.
@@ -79,7 +80,8 @@ message ChangeClientTypeEnum {
     // Types of changes that are not categorized, for example,
     // changes made by coupon redemption through Google Ads.
     OTHER = 13;
+
+    // Changes made by subscribing to Google Ads recommendations.
+    GOOGLE_ADS_RECOMMENDATIONS_SUBSCRIPTION = 14;
   }
-
-
 }

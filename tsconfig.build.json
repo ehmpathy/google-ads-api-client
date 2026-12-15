@@ -1,6 +1,8 @@
 {
   "compilerOptions": {
     "strict": true,
+    // load only the type packages this repo uses; the rhachet devDependencies pull in others (@types/offscreencanvas) that do not compile on typescript 4.4.3
+    "types": ["node"],
     "module": "commonjs",
     "esModuleInterop": true,
     "declaration": true,

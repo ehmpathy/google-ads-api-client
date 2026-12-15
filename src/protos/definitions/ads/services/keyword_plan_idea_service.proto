@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,8 +14,10 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.services;
+package google.ads.googleads.v26.services;
 
+import "ads/common/criteria.proto";
+import "ads/common/dates.proto";
 import "ads/common/keyword_plan_common.proto";
 import "ads/enums/keyword_match_type.proto";
 import "ads/enums/keyword_plan_keyword_annotation.proto";
@@ -24,14 +26,14 @@ import "google/api/annotations.proto";
 import "google/api/client.proto";
 import "google/api/field_behavior.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Services";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/services;services";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Services";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/services;services";
 option java_multiple_files = true;
 option java_outer_classname = "KeywordPlanIdeaServiceProto";
-option java_package = "com.google.ads.googleads.v11.services";
+option java_package = "com.google.ads.googleads.v26.services";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Services";
-option ruby_package = "Google::Ads::GoogleAds::V11::Services";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Services";
+option ruby_package = "Google::Ads::GoogleAds::V26::Services";
 
 // Proto file describing the keyword plan idea service.
 
@@ -51,9 +53,10 @@ service KeywordPlanIdeaService {
   //   [KeywordPlanIdeaError]()
   //   [QuotaError]()
   //   [RequestError]()
-  rpc GenerateKeywordIdeas(GenerateKeywordIdeasRequest) returns (GenerateKeywordIdeaResponse) {
+  rpc GenerateKeywordIdeas(GenerateKeywordIdeasRequest)
+      returns (GenerateKeywordIdeaResponse) {
     option (google.api.http) = {
-      post: "/v11/customers/{customer_id=*}:generateKeywordIdeas"
+      post: "/v26/customers/{customer_id=*}:generateKeywordIdeas"
       body: "*"
     };
   }
@@ -68,9 +71,10 @@ service KeywordPlanIdeaService {
   //   [InternalError]()
   //   [QuotaError]()
   //   [RequestError]()
-  rpc GenerateKeywordHistoricalMetrics(GenerateKeywordHistoricalMetricsRequest) returns (GenerateKeywordHistoricalMetricsResponse) {
+  rpc GenerateKeywordHistoricalMetrics(GenerateKeywordHistoricalMetricsRequest)
+      returns (GenerateKeywordHistoricalMetricsResponse) {
     option (google.api.http) = {
-      post: "/v11/customers/{customer_id=*}:generateKeywordHistoricalMetrics"
+      post: "/v26/customers/{customer_id=*}:generateKeywordHistoricalMetrics"
       body: "*"
     };
   }
@@ -86,15 +90,38 @@ service KeywordPlanIdeaService {
   //   [InternalError]()
   //   [QuotaError]()
   //   [RequestError]()
-  rpc GenerateAdGroupThemes(GenerateAdGroupThemesRequest) returns (GenerateAdGroupThemesResponse) {
+  rpc GenerateAdGroupThemes(GenerateAdGroupThemesRequest)
+      returns (GenerateAdGroupThemesResponse) {
     option (google.api.http) = {
-      post: "/v11/customers/{customer_id=*}:generateAdGroupThemes"
+      post: "/v26/customers/{customer_id=*}:generateAdGroupThemes"
       body: "*"
     };
+    option (google.api.method_signature) = "customer_id,keywords,ad_groups";
+  }
+
+  // Returns metrics (such as impressions, clicks, total cost) of a keyword
+  // forecast for the given campaign.
+  //
+  // List of thrown errors:
+  //   [AuthenticationError]()
+  //   [AuthorizationError]()
+  //   [CollectionSizeError]()
+  //   [HeaderError]()
+  //   [InternalError]()
+  //   [QuotaError]()
+  //   [RequestError]()
+  rpc GenerateKeywordForecastMetrics(GenerateKeywordForecastMetricsRequest)
+      returns (GenerateKeywordForecastMetricsResponse) {
+    option (google.api.http) = {
+      post: "/v26/customers/{customer_id=*}:generateKeywordForecastMetrics"
+      body: "*"
+    };
+    option (google.api.method_signature) = "campaign";
   }
 }
 
-// Request message for [KeywordPlanIdeaService.GenerateKeywordIdeas][google.ads.googleads.v11.services.KeywordPlanIdeaService.GenerateKeywordIdeas].
+// Request message for
+// [KeywordPlanIdeaService.GenerateKeywordIdeas][google.ads.googleads.v26.services.KeywordPlanIdeaService.GenerateKeywordIdeas].
 message GenerateKeywordIdeasRequest {
   // The ID of the customer with the recommendation.
   string customer_id = 1;
@@ -130,16 +157,20 @@ message GenerateKeywordIdeasRequest {
 
   // Targeting network.
   // If not set, Google Search And Partners Network will be used.
-  google.ads.googleads.v11.enums.KeywordPlanNetworkEnum.KeywordPlanNetwork keyword_plan_network = 9;
+  google.ads.googleads.v26.enums.KeywordPlanNetworkEnum.KeywordPlanNetwork
+      keyword_plan_network = 9;
 
   // The keyword annotations to include in response.
-  repeated google.ads.googleads.v11.enums.KeywordPlanKeywordAnnotationEnum.KeywordPlanKeywordAnnotation keyword_annotation = 17;
+  repeated google.ads.googleads.v26.enums.KeywordPlanKeywordAnnotationEnum
+      .KeywordPlanKeywordAnnotation keyword_annotation = 17;
 
   // The aggregate fields to include in response.
-  google.ads.googleads.v11.common.KeywordPlanAggregateMetrics aggregate_metrics = 16;
+  google.ads.googleads.v26.common.KeywordPlanAggregateMetrics
+      aggregate_metrics = 16;
 
   // The options for historical metrics data.
-  google.ads.googleads.v11.common.HistoricalMetricsOptions historical_metrics_options = 18;
+  google.ads.googleads.v26.common.HistoricalMetricsOptions
+      historical_metrics_options = 18;
 
   // The type of seed to generate keyword ideas.
   oneof seed {
@@ -163,13 +194,13 @@ message KeywordAndUrlSeed {
   // The URL to crawl in order to generate keyword ideas.
   optional string url = 3;
 
-  // Requires at least one keyword.
+  // Requires at least one keyword and no more than 20 keywords.
   repeated string keywords = 4;
 }
 
 // Keyword Seed
 message KeywordSeed {
-  // Requires at least one keyword.
+  // Requires at least one keyword and no more than 20 keywords.
   repeated string keywords = 2;
 }
 
@@ -186,13 +217,15 @@ message UrlSeed {
   optional string url = 2;
 }
 
-// Response message for [KeywordPlanIdeaService.GenerateKeywordIdeas][google.ads.googleads.v11.services.KeywordPlanIdeaService.GenerateKeywordIdeas].
+// Response message for
+// [KeywordPlanIdeaService.GenerateKeywordIdeas][google.ads.googleads.v26.services.KeywordPlanIdeaService.GenerateKeywordIdeas].
 message GenerateKeywordIdeaResponse {
   // Results of generating keyword ideas.
   repeated GenerateKeywordIdeaResult results = 1;
 
   // The aggregate metrics for all keyword ideas.
-  google.ads.googleads.v11.common.KeywordPlanAggregateMetricResults aggregate_metric_results = 4;
+  google.ads.googleads.v26.common.KeywordPlanAggregateMetricResults
+      aggregate_metric_results = 4;
 
   // Pagination token used to retrieve the next page of results.
   // Pass the content of this string as the `page_token` attribute of
@@ -213,11 +246,12 @@ message GenerateKeywordIdeaResult {
   optional string text = 5;
 
   // The historical metrics for the keyword.
-  google.ads.googleads.v11.common.KeywordPlanHistoricalMetrics keyword_idea_metrics = 3;
+  google.ads.googleads.v26.common.KeywordPlanHistoricalMetrics
+      keyword_idea_metrics = 3;
 
   // The annotations for the keyword.
   // The annotation data is only provided if requested.
-  google.ads.googleads.v11.common.KeywordAnnotations keyword_annotations = 6;
+  google.ads.googleads.v26.common.KeywordAnnotations keyword_annotations = 6;
 
   // The list of close variants from the requested keywords that
   // are combined into this GenerateKeywordIdeaResult. See
@@ -227,7 +261,7 @@ message GenerateKeywordIdeaResult {
 }
 
 // Request message for
-// [KeywordPlanIdeaService.GenerateKeywordHistoricalMetrics][google.ads.googleads.v11.services.KeywordPlanIdeaService.GenerateKeywordHistoricalMetrics].
+// [KeywordPlanIdeaService.GenerateKeywordHistoricalMetrics][google.ads.googleads.v26.services.KeywordPlanIdeaService.GenerateKeywordHistoricalMetrics].
 message GenerateKeywordHistoricalMetricsRequest {
   // The ID of the customer with the recommendation.
   string customer_id = 1;
@@ -255,23 +289,27 @@ message GenerateKeywordHistoricalMetricsRequest {
 
   // Targeting network.
   // If not set, Google Search And Partners Network will be used.
-  google.ads.googleads.v11.enums.KeywordPlanNetworkEnum.KeywordPlanNetwork keyword_plan_network = 7;
+  google.ads.googleads.v26.enums.KeywordPlanNetworkEnum.KeywordPlanNetwork
+      keyword_plan_network = 7;
 
   // The aggregate fields to include in response.
-  google.ads.googleads.v11.common.KeywordPlanAggregateMetrics aggregate_metrics = 8;
+  google.ads.googleads.v26.common.KeywordPlanAggregateMetrics
+      aggregate_metrics = 8;
 
   // The options for historical metrics data.
-  google.ads.googleads.v11.common.HistoricalMetricsOptions historical_metrics_options = 3;
+  google.ads.googleads.v26.common.HistoricalMetricsOptions
+      historical_metrics_options = 3;
 }
 
 // Response message for
-// [KeywordPlanIdeaService.GenerateKeywordHistoricalMetrics][google.ads.googleads.v11.services.KeywordPlanIdeaService.GenerateKeywordHistoricalMetrics].
+// [KeywordPlanIdeaService.GenerateKeywordHistoricalMetrics][google.ads.googleads.v26.services.KeywordPlanIdeaService.GenerateKeywordHistoricalMetrics].
 message GenerateKeywordHistoricalMetricsResponse {
   // List of keywords and their historical metrics.
   repeated GenerateKeywordHistoricalMetricsResult results = 1;
 
   // The aggregate metrics for all keywords.
-  google.ads.googleads.v11.common.KeywordPlanAggregateMetricResults aggregate_metric_results = 2;
+  google.ads.googleads.v26.common.KeywordPlanAggregateMetricResults
+      aggregate_metric_results = 2;
 }
 
 // The result of generating keyword historical metrics.
@@ -289,11 +327,12 @@ message GenerateKeywordHistoricalMetricsResult {
   repeated string close_variants = 3;
 
   // The historical metrics for text and its close variants
-  google.ads.googleads.v11.common.KeywordPlanHistoricalMetrics keyword_metrics = 2;
+  google.ads.googleads.v26.common.KeywordPlanHistoricalMetrics keyword_metrics =
+      2;
 }
 
 // Request message for
-// [KeywordPlanIdeaService.GenerateAdGroupThemes][google.ads.googleads.v11.services.KeywordPlanIdeaService.GenerateAdGroupThemes].
+// [KeywordPlanIdeaService.GenerateAdGroupThemes][google.ads.googleads.v26.services.KeywordPlanIdeaService.GenerateAdGroupThemes].
 message GenerateAdGroupThemesRequest {
   // Required. The ID of the customer.
   string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
@@ -307,7 +346,7 @@ message GenerateAdGroupThemesRequest {
 }
 
 // Response message for
-// [KeywordPlanIdeaService.GenerateAdGroupThemes][google.ads.googleads.v11.services.KeywordPlanIdeaService.GenerateAdGroupThemes].
+// [KeywordPlanIdeaService.GenerateAdGroupThemes][google.ads.googleads.v26.services.KeywordPlanIdeaService.GenerateAdGroupThemes].
 message GenerateAdGroupThemesResponse {
   // A list of suggested AdGroup/keyword pairings.
   repeated AdGroupKeywordSuggestion ad_group_keyword_suggestions = 1;
@@ -325,7 +364,8 @@ message AdGroupKeywordSuggestion {
   string suggested_keyword_text = 2;
 
   // The suggested keyword match type.
-  google.ads.googleads.v11.enums.KeywordMatchTypeEnum.KeywordMatchType suggested_match_type = 3;
+  google.ads.googleads.v26.enums.KeywordMatchTypeEnum.KeywordMatchType
+      suggested_match_type = 3;
 
   // The suggested AdGroup for the keyword.
   // Resource name format: `customers/{customer_id}/adGroups/{ad_group_id}`
@@ -339,7 +379,8 @@ message AdGroupKeywordSuggestion {
 // An AdGroup/Campaign pair that could not be used as a suggestion for keywords.
 //
 // AdGroups may not be usable if the AdGroup
-// * belongs to Campaign that is not ENABLED or PAUSED
+//
+// * belongs to a Campaign that is not ENABLED or PAUSED
 // * is itself not ENABLED
 message UnusableAdGroup {
   // The AdGroup resource name.
@@ -349,4 +390,132 @@ message UnusableAdGroup {
   // The Campaign resource name.
   // Resource name format: `customers/{customer_id}/campaigns/{campaign_id}`
   string campaign = 2;
+}
+
+// Request message for
+// [KeywordPlanIdeaService.GenerateKeywordForecastMetrics][google.ads.googleads.v26.services.KeywordPlanIdeaService.GenerateKeywordForecastMetrics].
+message GenerateKeywordForecastMetricsRequest {
+  // The ID of the customer.
+  string customer_id = 1;
+
+  // The currency used for exchange rate conversion.
+  // By default, the account currency of the customer is used.
+  // Set this field only if the currency is different from the account currency.
+  // The list of valid currency codes can be found at
+  // https://developers.google.com/google-ads/api/data/codes-formats#currency-codes.
+  optional string currency_code = 2;
+
+  // The date range for the forecast. The start date must be in the future and
+  // end date must be within 1 year from today. The reference timezone used is
+  // the one of the Google Ads account belonging to the customer. If not set, a
+  // default date range from next Sunday to the following Saturday will be used.
+  google.ads.googleads.v26.common.DateRange forecast_period = 3;
+
+  // Required. The campaign used in the forecast.
+  CampaignToForecast campaign = 4 [(google.api.field_behavior) = REQUIRED];
+}
+
+// A campaign to do a keyword campaign forecast.
+message CampaignToForecast {
+  // Supported bidding strategies for new campaign forecasts.
+  message CampaignBiddingStrategy {
+    // Bidding strategies.
+    oneof bidding_strategy {
+      // Use manual CPC bidding strategy for forecasting.
+      ManualCpcBiddingStrategy manual_cpc_bidding_strategy = 1;
+
+      // Use maximize clicks bidding strategy for forecasting.
+      MaximizeClicksBiddingStrategy maximize_clicks_bidding_strategy = 2;
+
+      // Use maximize conversions bidding strategy for forecasting.
+      MaximizeConversionsBiddingStrategy maximize_conversions_bidding_strategy =
+          3;
+    }
+  }
+
+  // The list of resource names of languages to be targeted. The resource name
+  // is of the format "languageConstants/{criterion_id}". See
+  // https://developers.google.com/google-ads/api/data/codes-formats#languages
+  // for the list of language criterion codes.
+  repeated string language_constants = 1;
+
+  // Locations to be targeted. Locations must be unique.
+  // The resource name is of the format "geoTargetConstants/{criterion_id}".
+  repeated string geo_target_constants = 8;
+
+  // Required. The bidding strategy for the campaign.
+  CampaignBiddingStrategy bidding_strategy = 5
+      [(google.api.field_behavior) = REQUIRED];
+
+  // The ad groups in the new campaign to forecast.
+  repeated ForecastAdGroup ad_groups = 7;
+}
+
+// An ad group that is part of a campaign to be forecasted.
+message ForecastAdGroup {
+  // Required. The list of keywords to be used in the ad group when doing the
+  // forecast. Requires at least one keyword.
+  repeated google.ads.googleads.v26.common.KeywordInfo keywords = 4
+      [(google.api.field_behavior) = REQUIRED];
+}
+
+// Manual CPC Bidding Strategy.
+message ManualCpcBiddingStrategy {
+  // Campaign level budget in micros. If set, a minimum value
+  // is enforced for the local currency used in the campaign. An error
+  // will occur showing the minimum value if this field is set too low.
+  optional int64 daily_budget_micros = 1;
+
+  // Required. A bid in micros to be applied to ad groups within the campaign
+  // for a manual CPC bidding strategy.
+  int64 max_cpc_bid_micros = 2 [(google.api.field_behavior) = REQUIRED];
+}
+
+// Maximize Clicks Bidding Strategy.
+message MaximizeClicksBiddingStrategy {
+  // Required. The daily target spend in micros to be used for estimation. A
+  // minimum value is enforced for the local currency used in the campaign. An
+  // error will occur showing the minimum value if this field is set too low.
+  int64 daily_target_spend_micros = 1 [(google.api.field_behavior) = REQUIRED];
+
+  // Ceiling on max CPC bids in micros.
+  optional int64 max_cpc_bid_ceiling_micros = 2;
+}
+
+// Maximize Conversions Bidding Strategy.
+message MaximizeConversionsBiddingStrategy {
+  // Required. The daily target spend in micros to be used for estimation. This
+  // value must be greater than zero.
+  int64 daily_target_spend_micros = 1 [(google.api.field_behavior) = REQUIRED];
+}
+
+// Response message for
+// [KeywordPlanIdeaService.GenerateKeywordForecastMetrics][google.ads.googleads.v26.services.KeywordPlanIdeaService.GenerateKeywordForecastMetrics].
+message GenerateKeywordForecastMetricsResponse {
+  // Results of the campaign forecast.
+  optional KeywordForecastMetrics campaign_forecast_metrics = 1;
+}
+
+// The forecast metrics for the planless keyword campaign.
+message KeywordForecastMetrics {
+  // The average cpc. Available only if clicks > 0.
+  optional int64 average_cpc_micros = 3;
+
+  // The total number of clicks.
+  // This field is only available if the bidding strategy is
+  // [MaximizeClicksBiddingStrategy][google.ads.googleads.v26.services.MaximizeClicksBiddingStrategy]
+  // or
+  // [ManualCpcBiddingStrategy][google.ads.googleads.v26.services.ManualCpcBiddingStrategy].
+  optional double clicks = 4;
+
+  // The total cost.
+  optional int64 cost_micros = 5;
+
+  // Forecasted number of conversions. This field is only available if
+  // the bidding strategy is
+  // [MaximizeConversionsBiddingStrategy][google.ads.googleads.v26.services.MaximizeConversionsBiddingStrategy].
+  optional double conversions = 6;
+
+  // Average cost per acquisition calculated as cost_micros / conversions.
+  optional int64 average_cpa_micros = 8;
 }

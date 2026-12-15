@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/enums/advertising_channel_type.proto";
 import "ads/enums/device.proto";
@@ -23,16 +23,17 @@ import "ads/enums/seasonality_event_status.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "BiddingSeasonalityAdjustmentProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
-// Represents a bidding seasonality adjustment.
+// Represents a bidding seasonality adjustment. Cannot be used in manager
+// accounts.
 //
 // See "About seasonality adjustments" at
 // https://support.google.com/google-ads/answer/10369906.
@@ -54,23 +55,27 @@ message BiddingSeasonalityAdjustment {
   ];
 
   // Output only. The ID of the seasonality adjustment.
-  int64 seasonality_adjustment_id = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+  int64 seasonality_adjustment_id = 2
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // The scope of the seasonality adjustment.
-  google.ads.googleads.v11.enums.SeasonalityEventScopeEnum.SeasonalityEventScope scope = 3;
+  google.ads.googleads.v26.enums.SeasonalityEventScopeEnum.SeasonalityEventScope
+      scope = 3;
 
   // Output only. The status of the seasonality adjustment.
-  google.ads.googleads.v11.enums.SeasonalityEventStatusEnum.SeasonalityEventStatus status = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.SeasonalityEventStatusEnum
+      .SeasonalityEventStatus status = 4
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Required. The inclusive start time of the seasonality adjustment in yyyy-MM-dd
-  // HH:mm:ss format.
+  // Required. The inclusive start time of the seasonality adjustment in
+  // yyyy-MM-dd HH:mm:ss format.
   //
   // A seasonality adjustment is forward looking and should be used for events
   // that start and end in the future.
   string start_date_time = 5 [(google.api.field_behavior) = REQUIRED];
 
-  // Required. The exclusive end time of the seasonality adjustment in yyyy-MM-dd HH:mm:ss
-  // format.
+  // Required. The exclusive end time of the seasonality adjustment in
+  // yyyy-MM-dd HH:mm:ss format.
   //
   // The length of [start_date_time, end_date_time) interval must be
   // within (0, 14 days].
@@ -87,7 +92,7 @@ message BiddingSeasonalityAdjustment {
   // If not specified, all devices will be included in this adjustment.
   // Otherwise, only the specified targeted devices will be included in this
   // adjustment.
-  repeated google.ads.googleads.v11.enums.DeviceEnum.Device devices = 9;
+  repeated google.ads.googleads.v26.enums.DeviceEnum.Device devices = 9;
 
   // Conversion rate modifier estimated based on expected conversion rate
   // changes. When this field is unset or set to 1.0 no adjustment will be
@@ -100,8 +105,8 @@ message BiddingSeasonalityAdjustment {
   // Note: a seasonality adjustment with both advertising_channel_types and
   // campaign_ids is not supported.
   repeated string campaigns = 11 [(google.api.resource_reference) = {
-                                    type: "googleads.googleapis.com/Campaign"
-                                  }];
+    type: "googleads.googleapis.com/Campaign"
+  }];
 
   // The seasonality adjustment will apply to all the campaigns under the listed
   // channels retroactively as well as going forward when the scope of this
@@ -109,5 +114,6 @@ message BiddingSeasonalityAdjustment {
   // The supported advertising channel types are DISPLAY, SEARCH and SHOPPING.
   // Note: a seasonality adjustment with both advertising_channel_types and
   // campaign_ids is not supported.
-  repeated google.ads.googleads.v11.enums.AdvertisingChannelTypeEnum.AdvertisingChannelType advertising_channel_types = 12;
+  repeated google.ads.googleads.v26.enums.AdvertisingChannelTypeEnum
+      .AdvertisingChannelType advertising_channel_types = 12;
 }

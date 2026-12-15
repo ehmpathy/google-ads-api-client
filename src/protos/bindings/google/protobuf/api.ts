@@ -56,6 +56,11 @@ import { Option } from "./type";
  * this message itself. See https://cloud.google.com/apis/design/glossary for
  * detailed terminology.
  *
+ * New usages of this message as an alternative to ServiceDescriptorProto are
+ * strongly discouraged. This message does not reliability preserve all
+ * information necessary to model the schema and preserve semantics. Instead
+ * make use of FileDescriptorSet which preserves the necessary information.
+ *
  * @generated from protobuf message google.protobuf.Api
  */
 export interface Api {
@@ -100,7 +105,6 @@ export interface Api {
      * experimental, non-GA interfaces.
      *
      *
-     *
      * @generated from protobuf field: string version = 4;
      */
     version: string;
@@ -123,9 +127,20 @@ export interface Api {
      * @generated from protobuf field: google.protobuf.Syntax syntax = 7;
      */
     syntax: Syntax;
+    /**
+     * The source edition string, only valid when syntax is SYNTAX_EDITIONS.
+     *
+     * @generated from protobuf field: string edition = 8;
+     */
+    edition: string;
 }
 /**
  * Method represents a method of an API interface.
+ *
+ * New usages of this message as an alternative to MethodDescriptorProto are
+ * strongly discouraged. This message does not reliability preserve all
+ * information necessary to model the schema and preserve semantics. Instead
+ * make use of FileDescriptorSet which preserves the necessary information.
  *
  * @generated from protobuf message google.protobuf.Method
  */
@@ -169,9 +184,23 @@ export interface Method {
     /**
      * The source syntax of this method.
      *
-     * @generated from protobuf field: google.protobuf.Syntax syntax = 7;
+     * This field should be ignored, instead the syntax should be inherited from
+     * Api. This is similar to Field and EnumValue.
+     *
+     * @deprecated
+     * @generated from protobuf field: google.protobuf.Syntax syntax = 7 [deprecated = true];
      */
     syntax: Syntax;
+    /**
+     * The source edition string, only valid when syntax is SYNTAX_EDITIONS.
+     *
+     * This field should be ignored, instead the edition should be inherited from
+     * Api. This is similar to Field and EnumValue.
+     *
+     * @deprecated
+     * @generated from protobuf field: string edition = 8 [deprecated = true];
+     */
+    edition: string;
 }
 /**
  * Declares an API Interface to be included in this interface. The including
@@ -280,11 +309,12 @@ class Api$Type extends MessageType<Api> {
             { no: 4, name: "version", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
             { no: 5, name: "source_context", kind: "message", T: () => SourceContext },
             { no: 6, name: "mixins", kind: "message", repeat: 1 /*RepeatType.PACKED*/, T: () => Mixin },
-            { no: 7, name: "syntax", kind: "enum", T: () => ["google.protobuf.Syntax", Syntax, "SYNTAX_"] }
+            { no: 7, name: "syntax", kind: "enum", T: () => ["google.protobuf.Syntax", Syntax, "SYNTAX_"] },
+            { no: 8, name: "edition", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
         ]);
     }
     create(value?: PartialMessage<Api>): Api {
-        const message = { name: "", methods: [], options: [], version: "", mixins: [], syntax: 0 };
+        const message = { name: "", methods: [], options: [], version: "", mixins: [], syntax: 0, edition: "" };
         globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
         if (value !== undefined)
             reflectionMergePartial<Api>(this, message, value);
@@ -315,6 +345,9 @@ class Api$Type extends MessageType<Api> {
                     break;
                 case /* google.protobuf.Syntax syntax */ 7:
                     message.syntax = reader.int32();
+                    break;
+                case /* string edition */ 8:
+                    message.edition = reader.string();
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -349,6 +382,9 @@ class Api$Type extends MessageType<Api> {
         /* google.protobuf.Syntax syntax = 7; */
         if (message.syntax !== 0)
             writer.tag(7, WireType.Varint).int32(message.syntax);
+        /* string edition = 8; */
+        if (message.edition !== "")
+            writer.tag(8, WireType.LengthDelimited).string(message.edition);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
@@ -369,11 +405,12 @@ class Method$Type extends MessageType<Method> {
             { no: 4, name: "response_type_url", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
             { no: 5, name: "response_streaming", kind: "scalar", T: 8 /*ScalarType.BOOL*/ },
             { no: 6, name: "options", kind: "message", repeat: 1 /*RepeatType.PACKED*/, T: () => Option },
-            { no: 7, name: "syntax", kind: "enum", T: () => ["google.protobuf.Syntax", Syntax, "SYNTAX_"] }
+            { no: 7, name: "syntax", kind: "enum", T: () => ["google.protobuf.Syntax", Syntax, "SYNTAX_"] },
+            { no: 8, name: "edition", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
         ]);
     }
     create(value?: PartialMessage<Method>): Method {
-        const message = { name: "", requestTypeUrl: "", requestStreaming: false, responseTypeUrl: "", responseStreaming: false, options: [], syntax: 0 };
+        const message = { name: "", requestTypeUrl: "", requestStreaming: false, responseTypeUrl: "", responseStreaming: false, options: [], syntax: 0, edition: "" };
         globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
         if (value !== undefined)
             reflectionMergePartial<Method>(this, message, value);
@@ -402,8 +439,11 @@ class Method$Type extends MessageType<Method> {
                 case /* repeated google.protobuf.Option options */ 6:
                     message.options.push(Option.internalBinaryRead(reader, reader.uint32(), options));
                     break;
-                case /* google.protobuf.Syntax syntax */ 7:
+                case /* google.protobuf.Syntax syntax = 7 [deprecated = true];*/ 7:
                     message.syntax = reader.int32();
+                    break;
+                case /* string edition = 8 [deprecated = true];*/ 8:
+                    message.edition = reader.string();
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -435,9 +475,12 @@ class Method$Type extends MessageType<Method> {
         /* repeated google.protobuf.Option options = 6; */
         for (let i = 0; i < message.options.length; i++)
             Option.internalBinaryWrite(message.options[i], writer.tag(6, WireType.LengthDelimited).fork(), options).join();
-        /* google.protobuf.Syntax syntax = 7; */
+        /* google.protobuf.Syntax syntax = 7 [deprecated = true]; */
         if (message.syntax !== 0)
             writer.tag(7, WireType.Varint).int32(message.syntax);
+        /* string edition = 8 [deprecated = true]; */
+        if (message.edition !== "")
+            writer.tag(8, WireType.LengthDelimited).string(message.edition);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);

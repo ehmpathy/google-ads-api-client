@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/system_parameter.proto" (package "google.api", syntax proto3)
 // tslint:disable
 //
-// Copyright 2015 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -83,7 +83,8 @@ export interface SystemParameterRule {
      * Selects the methods to which this rule applies. Use '*' to indicate all
      * methods in all APIs.
      *
-     * Refer to [selector][google.api.DocumentationRule.selector] for syntax details.
+     * Refer to [selector][google.api.DocumentationRule.selector] for syntax
+     * details.
      *
      * @generated from protobuf field: string selector = 1;
      */

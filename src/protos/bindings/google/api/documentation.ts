@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/documentation.proto" (package "google.api", syntax proto3)
 // tslint:disable
 //
-// Copyright 2015 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -39,7 +39,7 @@ import { MessageType } from "@protobuf-ts/runtime";
  *     content: &#40;== include google/foo/overview.md ==&#41;
  *   - name: Tutorial
  *     content: &#40;== include google/foo/tutorial.md ==&#41;
- *     subpages;
+ *     subpages:
  *     - name: Java
  *       content: &#40;== include google/foo/tutorial_java.md ==&#41;
  *   rules:
@@ -87,8 +87,10 @@ import { MessageType } from "@protobuf-ts/runtime";
  */
 export interface Documentation {
     /**
-     * A short summary of what the service does. Can only be provided by
-     * plain text.
+     * A short description of what the service does. The summary must be plain
+     * text. It becomes the overview of the service displayed in Google Cloud
+     * Console.
+     * NOTE: This field is equivalent to the standard field `description`.
      *
      * @generated from protobuf field: string summary = 1;
      */
@@ -148,18 +150,21 @@ export interface Documentation {
  */
 export interface DocumentationRule {
     /**
-     * The selector is a comma-separated list of patterns. Each pattern is a
-     * qualified name of the element which may end in "*", indicating a wildcard.
-     * Wildcards are only allowed at the end and for a whole component of the
-     * qualified name, i.e. "foo.*" is ok, but not "foo.b*" or "foo.*.bar". A
-     * wildcard will match one or more components. To specify a default for all
-     * applicable elements, the whole pattern "*" is used.
+     * The selector is a comma-separated list of patterns for any element such as
+     * a method, a field, an enum value. Each pattern is a qualified name of the
+     * element which may end in "*", indicating a wildcard. Wildcards are only
+     * allowed at the end and for a whole component of the qualified name,
+     * i.e. "foo.*" is ok, but not "foo.b*" or "foo.*.bar". A wildcard will match
+     * one or more components. To specify a default for all applicable elements,
+     * the whole pattern "*" is used.
      *
      * @generated from protobuf field: string selector = 1;
      */
     selector: string;
     /**
-     * Description of the selected API(s).
+     * Description of the selected proto element (e.g. a message, a method, a
+     * 'service' definition, or a field). Defaults to leading & trailing comments
+     * taken from the proto source definition of the proto element.
      *
      * @generated from protobuf field: string description = 2;
      */
@@ -199,8 +204,9 @@ export interface Page {
      */
     name: string;
     /**
-     * The Markdown content of the page. You can use <code>&#40;== include {path}
-     * ==&#41;</code> to include content from a Markdown file.
+     * The Markdown content of the page. You can use ```(== include {path}
+     * ==)``` to include content from a Markdown file. The content can be used
+     * to produce the documentation page such as HTML format page.
      *
      * @generated from protobuf field: string content = 2;
      */

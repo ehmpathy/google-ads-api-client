@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/camelcase */
 import * as dotenv from 'dotenv';
+import { given, then, useThen, when } from 'test-fns';
 import {
   getAuthenticatedGoogleAdsApiGrpcTransport,
   KeywordPlanIdeaServiceClient,
@@ -49,7 +50,7 @@ describe('index', () => {
      * - this client uses the authenticated transport you created above
      *
      * ref:
-     * - https://developers.google.com/google-ads/api/reference/rpc/v11/overview#services
+     * - https://developers.google.com/google-ads/api/reference/rpc/v26/overview#services
      */
     const client = new CustomerServiceClient(transport);
 
@@ -83,7 +84,7 @@ describe('index', () => {
     try {
       const { response, status } = await client.generateKeywordIdeas(
         GenerateKeywordIdeasRequest.create({
-          // https://developers.google.com/google-ads/api/reference/rpc/v11/GenerateKeywordIdeasRequest
+          // https://developers.google.com/google-ads/api/reference/rpc/v26/GenerateKeywordIdeasRequest
           customerId: '__REDACTED__',
           geoTargetConstants: [],
           includeAdultKeywords: false,
@@ -107,4 +108,47 @@ describe('index', () => {
       throw error;
     }
   });
+});
+
+describe('index, with no usable credentials', () => {
+  given(
+    '[case1] a transport built from credentials google does not know',
+    () => {
+      // no real account is needed: google's oauth refuses the call, which is the lack-of-creds case, live
+      const transport = getAuthenticatedGoogleAdsApiGrpcTransport({
+        clientId: 'not-a-client-id',
+        clientSecret: 'not-a-client-secret',
+        refreshToken: 'not-a-refresh-token',
+        developerToken: 'not-a-developer-token',
+      });
+
+      when('[t0] a call is made through it', () => {
+        const error = useThen('it is refused', async () => {
+          try {
+            await new CustomerServiceClient(transport).listAccessibleCustomers(
+              {},
+            );
+            return null;
+          } catch (caught) {
+            return caught;
+          }
+        });
+
+        then('google refuses it, and the refusal is not swallowed', () => {
+          expect(() => extractGoogleAdsApiError(error as Error)).toThrow(
+            /UNAUTHENTICATED/,
+          );
+        });
+
+        then(
+          'the extract names it as one it could not extract, with the source',
+          () => {
+            expect(() => extractGoogleAdsApiError(error as Error)).toThrow(
+              'Could not extract a google ads api error from the following source error',
+            );
+          },
+        );
+      });
+    },
+  );
 });

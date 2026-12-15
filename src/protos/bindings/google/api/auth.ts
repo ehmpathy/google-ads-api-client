@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/auth.proto" (package "google.api", syntax proto3)
 // tslint:disable
 //
-// Copyright 2015 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -81,7 +81,8 @@ export interface AuthenticationRule {
     /**
      * Selects the methods to which this rule applies.
      *
-     * Refer to [selector][google.api.DocumentationRule.selector] for syntax details.
+     * Refer to [selector][google.api.DocumentationRule.selector] for syntax
+     * details.
      *
      * @generated from protobuf field: string selector = 1;
      */
@@ -131,6 +132,14 @@ export interface JwtLocation {
          * @generated from protobuf field: string query = 2;
          */
         query: string;
+    } | {
+        oneofKind: "cookie";
+        /**
+         * Specifies cookie name to extract JWT token.
+         *
+         * @generated from protobuf field: string cookie = 4;
+         */
+        cookie: string;
     } | {
         oneofKind: undefined;
     };
@@ -223,11 +232,12 @@ export interface AuthProvider {
      */
     authorizationUrl: string;
     /**
-     * Defines the locations to extract the JWT.
+     * Defines the locations to extract the JWT.  For now it is only used by the
+     * Cloud Endpoints to store the OpenAPI extension [x-google-jwt-locations]
+     * (https://cloud.google.com/endpoints/docs/openapi/openapi-extensions#x-google-jwt-locations)
      *
-     * JWT locations can be either from HTTP headers or URL query parameters.
-     * The rule is that the first match wins. The checking order is: checking
-     * all headers first, then URL query parameters.
+     * JWT locations can be one of HTTP headers, URL query parameters or
+     * cookies. The rule is that the first match wins.
      *
      * If not specified,  default to use following 3 locations:
      *    1) Authorization: Bearer
@@ -271,6 +281,7 @@ export interface OAuthRequirements {
     /**
      * The list of publicly documented OAuth scopes that are allowed access. An
      * OAuth token containing any of these scopes will be accepted.
+     *
      *
      * Example:
      *
@@ -449,6 +460,7 @@ class JwtLocation$Type extends MessageType<JwtLocation> {
         super("google.api.JwtLocation", [
             { no: 1, name: "header", kind: "scalar", oneof: "in", T: 9 /*ScalarType.STRING*/ },
             { no: 2, name: "query", kind: "scalar", oneof: "in", T: 9 /*ScalarType.STRING*/ },
+            { no: 4, name: "cookie", kind: "scalar", oneof: "in", T: 9 /*ScalarType.STRING*/ },
             { no: 3, name: "value_prefix", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
         ]);
     }
@@ -476,6 +488,12 @@ class JwtLocation$Type extends MessageType<JwtLocation> {
                         query: reader.string()
                     };
                     break;
+                case /* string cookie */ 4:
+                    message.in = {
+                        oneofKind: "cookie",
+                        cookie: reader.string()
+                    };
+                    break;
                 case /* string value_prefix */ 3:
                     message.valuePrefix = reader.string();
                     break;
@@ -497,6 +515,9 @@ class JwtLocation$Type extends MessageType<JwtLocation> {
         /* string query = 2; */
         if (message.in.oneofKind === "query")
             writer.tag(2, WireType.LengthDelimited).string(message.in.query);
+        /* string cookie = 4; */
+        if (message.in.oneofKind === "cookie")
+            writer.tag(4, WireType.LengthDelimited).string(message.in.cookie);
         /* string value_prefix = 3; */
         if (message.valuePrefix !== "")
             writer.tag(3, WireType.LengthDelimited).string(message.valuePrefix);

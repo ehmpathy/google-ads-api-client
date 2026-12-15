@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.services;
+package google.ads.googleads.v26.services;
 
 import "ads/resources/google_ads_field.proto";
 import "google/api/annotations.proto";
@@ -22,14 +22,14 @@ import "google/api/client.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Services";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/services;services";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Services";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/services;services";
 option java_multiple_files = true;
 option java_outer_classname = "GoogleAdsFieldServiceProto";
-option java_package = "com.google.ads.googleads.v11.services";
+option java_package = "com.google.ads.googleads.v26.services";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Services";
-option ruby_package = "Google::Ads::GoogleAds::V11::Services";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Services";
+option ruby_package = "Google::Ads::GoogleAds::V26::Services";
 
 // Proto file describing the GoogleAdsFieldService.
 
@@ -47,9 +47,10 @@ service GoogleAdsFieldService {
   //   [InternalError]()
   //   [QuotaError]()
   //   [RequestError]()
-  rpc GetGoogleAdsField(GetGoogleAdsFieldRequest) returns (google.ads.googleads.v11.resources.GoogleAdsField) {
+  rpc GetGoogleAdsField(GetGoogleAdsFieldRequest)
+      returns (google.ads.googleads.v26.resources.GoogleAdsField) {
     option (google.api.http) = {
-      get: "/v11/{resource_name=googleAdsFields/*}"
+      get: "/v26/{resource_name=googleAdsFields/*}"
     };
     option (google.api.method_signature) = "resource_name";
   }
@@ -64,16 +65,18 @@ service GoogleAdsFieldService {
   //   [QueryError]()
   //   [QuotaError]()
   //   [RequestError]()
-  rpc SearchGoogleAdsFields(SearchGoogleAdsFieldsRequest) returns (SearchGoogleAdsFieldsResponse) {
+  rpc SearchGoogleAdsFields(SearchGoogleAdsFieldsRequest)
+      returns (SearchGoogleAdsFieldsResponse) {
     option (google.api.http) = {
-      post: "/v11/googleAdsFields:search"
+      post: "/v26/googleAdsFields:search"
       body: "*"
     };
     option (google.api.method_signature) = "query";
   }
 }
 
-// Request message for [GoogleAdsFieldService.GetGoogleAdsField][google.ads.googleads.v11.services.GoogleAdsFieldService.GetGoogleAdsField].
+// Request message for
+// [GoogleAdsFieldService.GetGoogleAdsField][google.ads.googleads.v26.services.GoogleAdsFieldService.GetGoogleAdsField].
 message GetGoogleAdsFieldRequest {
   // Required. The resource name of the field to get.
   string resource_name = 1 [
@@ -84,7 +87,8 @@ message GetGoogleAdsFieldRequest {
   ];
 }
 
-// Request message for [GoogleAdsFieldService.SearchGoogleAdsFields][google.ads.googleads.v11.services.GoogleAdsFieldService.SearchGoogleAdsFields].
+// Request message for
+// [GoogleAdsFieldService.SearchGoogleAdsFields][google.ads.googleads.v26.services.GoogleAdsFieldService.SearchGoogleAdsFields].
 message SearchGoogleAdsFieldsRequest {
   // Required. The query string.
   string query = 1 [(google.api.field_behavior) = REQUIRED];
@@ -100,10 +104,11 @@ message SearchGoogleAdsFieldsRequest {
   int32 page_size = 3;
 }
 
-// Response message for [GoogleAdsFieldService.SearchGoogleAdsFields][google.ads.googleads.v11.services.GoogleAdsFieldService.SearchGoogleAdsFields].
+// Response message for
+// [GoogleAdsFieldService.SearchGoogleAdsFields][google.ads.googleads.v26.services.GoogleAdsFieldService.SearchGoogleAdsFields].
 message SearchGoogleAdsFieldsResponse {
   // The list of fields that matched the query.
-  repeated google.ads.googleads.v11.resources.GoogleAdsField results = 1;
+  repeated google.ads.googleads.v26.resources.GoogleAdsField results = 1;
 
   // Pagination token used to retrieve the next page of results. Pass the
   // content of this string as the `page_token` attribute of the next request.

@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.errors;
+package google.ads.googleads.v26.errors;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Errors";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/errors;errors";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Errors";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/errors;errors";
 option java_multiple_files = true;
 option java_outer_classname = "ExperimentErrorProto";
-option java_package = "com.google.ads.googleads.v11.errors";
+option java_package = "com.google.ads.googleads.v26.errors";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Errors";
-option ruby_package = "Google::Ads::GoogleAds::V11::Errors";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Errors";
+option ruby_package = "Google::Ads::GoogleAds::V26::Errors";
 
 // Proto file describing experiment errors.
 
@@ -114,7 +114,33 @@ message ExperimentErrorEnum {
 
     // Invalid status transition.
     STATUS_TRANSITION_INVALID = 25;
+
+    // The experiment campaign name conflicts with a pre-existing campaign.
+    DUPLICATE_EXPERIMENT_CAMPAIGN_NAME = 26;
+
+    // Cannot remove in creation experiments.
+    CANNOT_REMOVE_IN_CREATION_EXPERIMENT = 27;
+
+    // Cannot add campaign with deprecated ad types. Deprecated ad types:
+    // ENHANCED_DISPLAY, GALLERY, GMAIL, KEYWORDLESS, TEXT.
+    CANNOT_ADD_CAMPAIGN_WITH_DEPRECATED_AD_TYPES = 28;
+
+    // Sync can only be enabled for supported experiment types. Supported
+    // experiment types: SEARCH_CUSTOM, DISPLAY_CUSTOM,
+    // DISPLAY_AUTOMATED_BIDDING_STRATEGY, SEARCH_AUTOMATED_BIDDING_STRATEGY.
+    CANNOT_ENABLE_SYNC_FOR_UNSUPPORTED_EXPERIMENT_TYPE = 29;
+
+    // Experiment length cannot be longer than max length.
+    INVALID_DURATION_FOR_AN_EXPERIMENT = 30;
+
+    // The experiment's campaigns must self-declare whether they contain
+    // political advertising that targets the European Union.
+    MISSING_EU_POLITICAL_ADVERTISING_SELF_DECLARATION = 31;
+
+    // Cannot create an experiment with no arms.
+    MISSING_EXPERIMENT_ARMS = 32;
+
+    // The video experiment subtype is missing.
+    MISSING_VIDEO_EXPERIMENT_SUBTYPE = 34;
   }
-
-
 }

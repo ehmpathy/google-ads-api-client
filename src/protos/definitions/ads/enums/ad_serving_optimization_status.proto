@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.enums;
+package google.ads.googleads.v26.enums;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Enums";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/enums;enums";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Enums";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/enums;enums";
 option java_multiple_files = true;
 option java_outer_classname = "AdServingOptimizationStatusProto";
-option java_package = "com.google.ads.googleads.v11.enums";
+option java_package = "com.google.ads.googleads.v26.enums";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Enums";
-option ruby_package = "Google::Ads::GoogleAds::V11::Enums";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Enums";
+option ruby_package = "Google::Ads::GoogleAds::V26::Enums";
 
 // Proto file describing ad serving statuses.
 
@@ -39,12 +39,13 @@ message AdServingOptimizationStatusEnum {
     // This is a response-only value.
     UNKNOWN = 1;
 
-    // Ad serving is optimized based on CTR for the campaign.
+    // Ad serving is optimized based on clickthrough rate (CTR) for the
+    // campaign.
     OPTIMIZE = 2;
 
-    // Ad serving is optimized based on CTR * Conversion for the campaign. If
-    // the campaign is not in the conversion optimizer bidding strategy, it will
-    // default to OPTIMIZED.
+    // Ad serving is optimized based on clickthrough rate (CTR) * Conversion for
+    // the campaign. If the campaign is not in the conversion optimizer bidding
+    // strategy, it will default to OPTIMIZED.
     CONVERSION_OPTIMIZE = 3;
 
     // Ads are rotated evenly for 90 days, then optimized for clicks.
@@ -57,6 +58,4 @@ message AdServingOptimizationStatusEnum {
     // Ad serving optimization status is not available.
     UNAVAILABLE = 6;
   }
-
-
 }

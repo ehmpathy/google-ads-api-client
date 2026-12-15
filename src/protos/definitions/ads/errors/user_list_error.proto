@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.errors;
+package google.ads.googleads.v26.errors;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Errors";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/errors;errors";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Errors";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/errors;errors";
 option java_multiple_files = true;
 option java_outer_classname = "UserListErrorProto";
-option java_package = "com.google.ads.googleads.v11.errors";
+option java_package = "com.google.ads.googleads.v26.errors";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Errors";
-option ruby_package = "Google::Ads::GoogleAds::V11::Errors";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Errors";
+option ruby_package = "Google::Ads::GoogleAds::V26::Errors";
 
 // Proto file describing user list errors.
 
@@ -121,7 +121,59 @@ message UserListErrorEnum {
     // Logical user list should not have a mix of CRM based user list and other
     // types of lists in its rules.
     CAN_NOT_MIX_CRM_BASED_IN_LOGICAL_LIST_WITH_OTHER_LISTS = 36;
+
+    // crm_based_user_list.app_id field can only be set when upload_key_type is
+    // MOBILE_ADVERTISING_ID.
+    APP_ID_NOT_ALLOWED = 39;
+
+    // Google system generated user lists cannot be mutated.
+    CANNOT_MUTATE_SYSTEM_LIST = 40;
+
+    // The mobile app associated with the remarketing list is sensitive.
+    MOBILE_APP_IS_SENSITIVE = 41;
+
+    // One or more given seed lists do not exist.
+    SEED_LIST_DOES_NOT_EXIST = 42;
+
+    // One or more given seed lists are not accessible to the current user.
+    INVALID_SEED_LIST_ACCESS_REASON = 43;
+
+    // One or more given seed lists have an unsupported type.
+    INVALID_SEED_LIST_TYPE = 44;
+
+    // One or more invalid country codes are added to Lookalike UserList.
+    INVALID_COUNTRY_CODES = 45;
+
+    // Cannot create a Lookalike UserList which is a duplicate of an existing
+    // Lookalike.
+    DUPLICATE_LOOKALIKE = 46;
+
+    // The partner audience source is not supported for the user list type.
+    PARTNER_AUDIENCE_SOURCE_NOT_SUPPORTED_FOR_USER_LIST_TYPE = 47;
+
+    // The commerce partner is only supported for COMMERCE_AUDIENCE.
+    COMMERCE_PARTNER_NOT_ALLOWED = 48;
+
+    // The partner audience info is not supported for the user list type.
+    PARTNER_AUDIENCE_INFO_NOT_SUPPORTED_FOR_USER_LIST_TYPE = 49;
+
+    // Manager account is not allowed to create this UserList.
+    PARTNER_MANAGER_ACCOUNT_DISALLOWED = 50;
+
+    // This UserList can only be created by allowlisted partners.
+    PARTNER_NOT_ALLOWLISTED_FOR_THIRD_PARTY_PARTNER_DATA = 51;
+
+    // The advertiser must accept the Terms of Service to create this UserList.
+    ADVERTISER_TOS_NOT_ACCEPTED = 52;
+
+    // The advertiser must have an active link to the partner to create this
+    // UserList.
+    ADVERTISER_PARTNER_LINK_MISSING = 53;
+
+    // This UserList can only be created for allowlisted advertisers.
+    ADVERTISER_NOT_ALLOWLISTED_FOR_THIRD_PARTY_PARTNER_DATA = 54;
+
+    // This UserList is not allowed for this account type.
+    ACCOUNT_SETTING_TYPE_NOT_ALLOWED = 55;
   }
-
-
 }

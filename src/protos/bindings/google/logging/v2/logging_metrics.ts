@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/logging/v2/logging_metrics.proto" (package "google.logging.v2", syntax proto3)
 // tslint:disable
 //
-// Copyright 2022 Google LLC
+// Copyright 2025 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -81,6 +81,20 @@ export interface LogMetric {
      */
     filter: string;
     /**
+     * Optional. The resource name of the Log Bucket that owns the Log Metric.
+     * Only Log Buckets in projects are supported. The bucket has to be in the
+     * same project as the metric.
+     *
+     * For example:
+     *
+     *   `projects/my-project/locations/global/buckets/my-bucket`
+     *
+     * If empty, then the Log Metric is considered a non-Bucket Log Metric.
+     *
+     * @generated from protobuf field: string bucket_name = 13;
+     */
+    bucketName: string;
+    /**
      * Optional. If set to True, then this metric is disabled and it does not
      * generate any points.
      *
@@ -117,7 +131,8 @@ export interface LogMetric {
      * Optional. A `value_extractor` is required when using a distribution
      * logs-based metric to extract the values to record from a log entry.
      * Two functions are supported for value extraction: `EXTRACT(field)` or
-     * `REGEXP_EXTRACT(field, regex)`. The argument are:
+     * `REGEXP_EXTRACT(field, regex)`. The arguments are:
+     *
      *   1. field: The name of the log entry field from which the value is to be
      *      extracted.
      *   2. regex: A regular expression using the Google RE2 syntax
@@ -145,7 +160,7 @@ export interface LogMetric {
      * is the same as for the `value_extractor` field.
      *
      * The extracted value is converted to the type defined in the label
-     * descriptor. If the either the extraction or the type conversion fails,
+     * descriptor. If either the extraction or the type conversion fails,
      * the label will have a default value. The default value for a string
      * label is an empty string, for an integer label its 0, and for a boolean
      * label its `false`.
@@ -349,6 +364,7 @@ class LogMetric$Type extends MessageType<LogMetric> {
             { no: 1, name: "name", kind: "scalar", T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["REQUIRED"] } },
             { no: 2, name: "description", kind: "scalar", T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["OPTIONAL"] } },
             { no: 3, name: "filter", kind: "scalar", T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["REQUIRED"] } },
+            { no: 13, name: "bucket_name", kind: "scalar", T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["OPTIONAL"] } },
             { no: 12, name: "disabled", kind: "scalar", T: 8 /*ScalarType.BOOL*/, options: { "google.api.field_behavior": ["OPTIONAL"] } },
             { no: 5, name: "metric_descriptor", kind: "message", T: () => MetricDescriptor, options: { "google.api.field_behavior": ["OPTIONAL"] } },
             { no: 6, name: "value_extractor", kind: "scalar", T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["OPTIONAL"] } },
@@ -360,7 +376,7 @@ class LogMetric$Type extends MessageType<LogMetric> {
         ], { "google.api.resource": { type: "logging.googleapis.com/LogMetric", pattern: ["projects/{project}/metrics/{metric}"] } });
     }
     create(value?: PartialMessage<LogMetric>): LogMetric {
-        const message = { name: "", description: "", filter: "", disabled: false, valueExtractor: "", labelExtractors: {}, version: 0 };
+        const message = { name: "", description: "", filter: "", bucketName: "", disabled: false, valueExtractor: "", labelExtractors: {}, version: 0 };
         globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
         if (value !== undefined)
             reflectionMergePartial<LogMetric>(this, message, value);
@@ -379,6 +395,9 @@ class LogMetric$Type extends MessageType<LogMetric> {
                     break;
                 case /* string filter */ 3:
                     message.filter = reader.string();
+                    break;
+                case /* string bucket_name */ 13:
+                    message.bucketName = reader.string();
                     break;
                 case /* bool disabled */ 12:
                     message.disabled = reader.bool();
@@ -441,6 +460,9 @@ class LogMetric$Type extends MessageType<LogMetric> {
         /* string filter = 3; */
         if (message.filter !== "")
             writer.tag(3, WireType.LengthDelimited).string(message.filter);
+        /* string bucket_name = 13; */
+        if (message.bucketName !== "")
+            writer.tag(13, WireType.LengthDelimited).string(message.bucketName);
         /* bool disabled = 12; */
         if (message.disabled !== false)
             writer.tag(12, WireType.Varint).bool(message.disabled);

@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/backend.proto" (package "google.api", syntax proto3)
 // tslint:disable
 //
-// Copyright 2015 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -50,7 +50,8 @@ export interface BackendRule {
     /**
      * Selects the methods to which this rule applies.
      *
-     * Refer to [selector][google.api.DocumentationRule.selector] for syntax details.
+     * Refer to [selector][google.api.DocumentationRule.selector] for syntax
+     * details.
      *
      * @generated from protobuf field: string selector = 1;
      */
@@ -88,10 +89,10 @@ export interface BackendRule {
      */
     deadline: number;
     /**
-     * Minimum deadline in seconds needed for this method. Calls having deadline
-     * value lower than this will be rejected.
+     * Deprecated, do not use.
      *
-     * @generated from protobuf field: double min_deadline = 4;
+     * @deprecated
+     * @generated from protobuf field: double min_deadline = 4 [deprecated = true];
      */
     minDeadline: number;
     /**
@@ -102,6 +103,11 @@ export interface BackendRule {
      */
     operationDeadline: number;
     /**
+     * Path translation specifies how to combine the backend address with the
+     * request path in order to produce the appropriate forwarding URL for the
+     * request. See [PathTranslation][google.api.BackendRule.PathTranslation] for
+     * more details.
+     *
      * @generated from protobuf field: google.api.BackendRule.PathTranslation path_translation = 6;
      */
     pathTranslation: BackendRule_PathTranslation;
@@ -158,6 +164,24 @@ export interface BackendRule {
      * @generated from protobuf field: string protocol = 9;
      */
     protocol: string;
+    /**
+     * The map between request protocol and the backend address.
+     *
+     * @generated from protobuf field: map<string, google.api.BackendRule> overrides_by_request_protocol = 10;
+     */
+    overridesByRequestProtocol: {
+        [key: string]: BackendRule;
+    };
+    /**
+     * The load balancing policy used for connection to the application backend.
+     *
+     * Defined as an arbitrary string to accomondate custom load balancing
+     * policies supported by the underlying channel, but suggest most users use
+     * one of the standard policies, such as the default, "RoundRobin".
+     *
+     * @generated from protobuf field: string load_balancing_policy = 11;
+     */
+    loadBalancingPolicy: string;
 }
 /**
  * Path Translation specifies how to combine the backend address with the
@@ -287,11 +311,13 @@ class BackendRule$Type extends MessageType<BackendRule> {
             { no: 6, name: "path_translation", kind: "enum", T: () => ["google.api.BackendRule.PathTranslation", BackendRule_PathTranslation] },
             { no: 7, name: "jwt_audience", kind: "scalar", oneof: "authentication", T: 9 /*ScalarType.STRING*/ },
             { no: 8, name: "disable_auth", kind: "scalar", oneof: "authentication", T: 8 /*ScalarType.BOOL*/ },
-            { no: 9, name: "protocol", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
+            { no: 9, name: "protocol", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
+            { no: 10, name: "overrides_by_request_protocol", kind: "map", K: 9 /*ScalarType.STRING*/, V: { kind: "message", T: () => BackendRule } },
+            { no: 11, name: "load_balancing_policy", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
         ]);
     }
     create(value?: PartialMessage<BackendRule>): BackendRule {
-        const message = { selector: "", address: "", deadline: 0, minDeadline: 0, operationDeadline: 0, pathTranslation: 0, authentication: { oneofKind: undefined }, protocol: "" };
+        const message = { selector: "", address: "", deadline: 0, minDeadline: 0, operationDeadline: 0, pathTranslation: 0, authentication: { oneofKind: undefined }, protocol: "", overridesByRequestProtocol: {}, loadBalancingPolicy: "" };
         globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
         if (value !== undefined)
             reflectionMergePartial<BackendRule>(this, message, value);
@@ -311,7 +337,7 @@ class BackendRule$Type extends MessageType<BackendRule> {
                 case /* double deadline */ 3:
                     message.deadline = reader.double();
                     break;
-                case /* double min_deadline */ 4:
+                case /* double min_deadline = 4 [deprecated = true];*/ 4:
                     message.minDeadline = reader.double();
                     break;
                 case /* double operation_deadline */ 5:
@@ -335,6 +361,12 @@ class BackendRule$Type extends MessageType<BackendRule> {
                 case /* string protocol */ 9:
                     message.protocol = reader.string();
                     break;
+                case /* map<string, google.api.BackendRule> overrides_by_request_protocol */ 10:
+                    this.binaryReadMap10(message.overridesByRequestProtocol, reader, options);
+                    break;
+                case /* string load_balancing_policy */ 11:
+                    message.loadBalancingPolicy = reader.string();
+                    break;
                 default:
                     let u = options.readUnknownField;
                     if (u === "throw")
@@ -346,6 +378,22 @@ class BackendRule$Type extends MessageType<BackendRule> {
         }
         return message;
     }
+    private binaryReadMap10(map: BackendRule["overridesByRequestProtocol"], reader: IBinaryReader, options: BinaryReadOptions): void {
+        let len = reader.uint32(), end = reader.pos + len, key: keyof BackendRule["overridesByRequestProtocol"] | undefined, val: BackendRule["overridesByRequestProtocol"][any] | undefined;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case 1:
+                    key = reader.string();
+                    break;
+                case 2:
+                    val = BackendRule.internalBinaryRead(reader, reader.uint32(), options);
+                    break;
+                default: throw new globalThis.Error("unknown map entry field for field google.api.BackendRule.overrides_by_request_protocol");
+            }
+        }
+        map[key ?? ""] = val ?? BackendRule.create();
+    }
     internalBinaryWrite(message: BackendRule, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
         /* string selector = 1; */
         if (message.selector !== "")
@@ -356,7 +404,7 @@ class BackendRule$Type extends MessageType<BackendRule> {
         /* double deadline = 3; */
         if (message.deadline !== 0)
             writer.tag(3, WireType.Bit64).double(message.deadline);
-        /* double min_deadline = 4; */
+        /* double min_deadline = 4 [deprecated = true]; */
         if (message.minDeadline !== 0)
             writer.tag(4, WireType.Bit64).double(message.minDeadline);
         /* double operation_deadline = 5; */
@@ -374,6 +422,16 @@ class BackendRule$Type extends MessageType<BackendRule> {
         /* string protocol = 9; */
         if (message.protocol !== "")
             writer.tag(9, WireType.LengthDelimited).string(message.protocol);
+        /* map<string, google.api.BackendRule> overrides_by_request_protocol = 10; */
+        for (let k of Object.keys(message.overridesByRequestProtocol)) {
+            writer.tag(10, WireType.LengthDelimited).fork().tag(1, WireType.LengthDelimited).string(k);
+            writer.tag(2, WireType.LengthDelimited).fork();
+            BackendRule.internalBinaryWrite(message.overridesByRequestProtocol[k], writer, options);
+            writer.join().join();
+        }
+        /* string load_balancing_policy = 11; */
+        if (message.loadBalancingPolicy !== "")
+            writer.tag(11, WireType.LengthDelimited).string(message.loadBalancingPolicy);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);

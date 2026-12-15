@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/service.proto" (package "google.api", syntax proto3)
 // tslint:disable
 //
-// Copyright 2015 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -27,6 +27,7 @@ import { reflectionMergePartial } from "@protobuf-ts/runtime";
 import { MESSAGE_TYPE } from "@protobuf-ts/runtime";
 import { MessageType } from "@protobuf-ts/runtime";
 import { UInt32Value } from "../protobuf/wrappers";
+import { Publishing } from "./client";
 import { SourceInfo } from "./source_info";
 import { SystemParameters } from "./system_parameter";
 import { Monitoring } from "./monitoring";
@@ -48,11 +49,12 @@ import { Enum } from "../protobuf/type";
 import { Type } from "../protobuf/type";
 import { Api } from "../protobuf/api";
 /**
- * `Service` is the root object of Google service configuration schema. It
- * describes basic information about a service, such as the name and the
- * title, and delegates other aspects to sub-sections. Each sub-section is
- * either a proto message or a repeated proto message that configures a
- * specific aspect, such as auth. See each proto message definition for details.
+ * `Service` is the root object of Google API service configuration (service
+ * config). It describes the basic information about a logical service,
+ * such as the service name and the user-facing title, and delegates other
+ * aspects to sub-sections. Each sub-section is either a proto message or a
+ * repeated proto message that configures a specific aspect, such as auth.
+ * For more information, see each proto message definition.
  *
  * Example:
  *
@@ -61,6 +63,16 @@ import { Api } from "../protobuf/api";
  *     title: Google Calendar API
  *     apis:
  *     - name: google.calendar.v3.Calendar
+ *
+ *     visibility:
+ *       rules:
+ *       - selector: "google.calendar.v3.*"
+ *         restriction: PREVIEW
+ *     backend:
+ *       rules:
+ *       - selector: "google.calendar.v3.*"
+ *         address: calendar.example.com
+ *
  *     authentication:
  *       providers:
  *       - id: google_calendar_auth
@@ -84,7 +96,8 @@ export interface Service {
      */
     name: string;
     /**
-     * The product title for this service.
+     * The product title for this service, it is the name displayed in Google
+     * Cloud Console.
      *
      * @generated from protobuf field: string title = 2;
      */
@@ -106,20 +119,20 @@ export interface Service {
     id: string;
     /**
      * A list of API interfaces exported by this service. Only the `name` field
-     * of the [google.protobuf.Api][google.protobuf.Api] needs to be provided by the configuration
-     * author, as the remaining fields will be derived from the IDL during the
-     * normalization process. It is an error to specify an API interface here
-     * which cannot be resolved against the associated IDL files.
+     * of the [google.protobuf.Api][google.protobuf.Api] needs to be provided by
+     * the configuration author, as the remaining fields will be derived from the
+     * IDL during the normalization process. It is an error to specify an API
+     * interface here which cannot be resolved against the associated IDL files.
      *
      * @generated from protobuf field: repeated google.protobuf.Api apis = 3;
      */
     apis: Api[];
     /**
      * A list of all proto message types included in this API service.
-     * Types referenced directly or indirectly by the `apis` are
-     * automatically included.  Messages which are not referenced but
-     * shall be included, such as types used by the `google.protobuf.Any` type,
-     * should be listed here by name. Example:
+     * Types referenced directly or indirectly by the `apis` are automatically
+     * included.  Messages which are not referenced but shall be included, such as
+     * types used by the `google.protobuf.Any` type, should be listed here by
+     * name by the configuration author. Example:
      *
      *     types:
      *     - name: google.protobuf.Int32
@@ -128,10 +141,10 @@ export interface Service {
      */
     types: Type[];
     /**
-     * A list of all enum types included in this API service.  Enums
-     * referenced directly or indirectly by the `apis` are automatically
-     * included.  Enums which are not referenced but shall be included
-     * should be listed here by name. Example:
+     * A list of all enum types included in this API service.  Enums referenced
+     * directly or indirectly by the `apis` are automatically included.  Enums
+     * which are not referenced but shall be included should be listed here by
+     * name by the configuration author. Example:
      *
      *     enums:
      *     - name: google.someapi.v1.SomeEnum
@@ -209,7 +222,7 @@ export interface Service {
     metrics: MetricDescriptor[];
     /**
      * Defines the monitored resources used by this service. This is required
-     * by the [Service.monitoring][google.api.Service.monitoring] and [Service.logging][google.api.Service.logging] configurations.
+     * by the `Service.monitoring` and `Service.logging` configurations.
      *
      * @generated from protobuf field: repeated google.api.MonitoredResourceDescriptor monitored_resources = 25;
      */
@@ -245,13 +258,20 @@ export interface Service {
      */
     sourceInfo?: SourceInfo;
     /**
+     * Settings for [Google Cloud Client
+     * libraries](https://cloud.google.com/apis/docs/cloud-client-libraries)
+     * generated from APIs defined as protocol buffers.
+     *
+     * @generated from protobuf field: google.api.Publishing publishing = 45;
+     */
+    publishing?: Publishing;
+    /**
      * Obsolete. Do not use.
      *
      * This field has no semantic meaning. The service config compiler always
      * sets this field to `3`.
      *
-     * @deprecated
-     * @generated from protobuf field: google.protobuf.UInt32Value config_version = 20 [deprecated = true];
+     * @generated from protobuf field: google.protobuf.UInt32Value config_version = 20;
      */
     configVersion?: UInt32Value;
 }
@@ -283,6 +303,7 @@ class Service$Type extends MessageType<Service> {
             { no: 28, name: "monitoring", kind: "message", T: () => Monitoring },
             { no: 29, name: "system_parameters", kind: "message", T: () => SystemParameters },
             { no: 37, name: "source_info", kind: "message", T: () => SourceInfo },
+            { no: 45, name: "publishing", kind: "message", T: () => Publishing },
             { no: 20, name: "config_version", kind: "message", T: () => UInt32Value }
         ]);
     }
@@ -370,7 +391,10 @@ class Service$Type extends MessageType<Service> {
                 case /* google.api.SourceInfo source_info */ 37:
                     message.sourceInfo = SourceInfo.internalBinaryRead(reader, reader.uint32(), options, message.sourceInfo);
                     break;
-                case /* google.protobuf.UInt32Value config_version = 20 [deprecated = true];*/ 20:
+                case /* google.api.Publishing publishing */ 45:
+                    message.publishing = Publishing.internalBinaryRead(reader, reader.uint32(), options, message.publishing);
+                    break;
+                case /* google.protobuf.UInt32Value config_version */ 20:
                     message.configVersion = UInt32Value.internalBinaryRead(reader, reader.uint32(), options, message.configVersion);
                     break;
                 default:
@@ -457,7 +481,10 @@ class Service$Type extends MessageType<Service> {
         /* google.api.SourceInfo source_info = 37; */
         if (message.sourceInfo)
             SourceInfo.internalBinaryWrite(message.sourceInfo, writer.tag(37, WireType.LengthDelimited).fork(), options).join();
-        /* google.protobuf.UInt32Value config_version = 20 [deprecated = true]; */
+        /* google.api.Publishing publishing = 45; */
+        if (message.publishing)
+            Publishing.internalBinaryWrite(message.publishing, writer.tag(45, WireType.LengthDelimited).fork(), options).join();
+        /* google.protobuf.UInt32Value config_version = 20; */
         if (message.configVersion)
             UInt32Value.internalBinaryWrite(message.configVersion, writer.tag(20, WireType.LengthDelimited).fork(), options).join();
         let u = options.writeUnknownFields;

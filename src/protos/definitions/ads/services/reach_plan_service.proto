@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,26 +14,36 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.services;
+package google.ads.googleads.v26.services;
 
+import "ads/common/additional_application_info.proto";
 import "ads/common/criteria.proto";
 import "ads/common/dates.proto";
 import "ads/enums/frequency_cap_time_unit.proto";
-import "ads/enums/reach_plan_ad_length.proto";
 import "ads/enums/reach_plan_age_range.proto";
+import "ads/enums/reach_plan_buying_method.proto";
+import "ads/enums/reach_plan_conversion_rate_model.proto";
+import "ads/enums/reach_plan_cost_model.proto";
+import "ads/enums/reach_plan_marketing_objective.proto";
 import "ads/enums/reach_plan_network.proto";
+import "ads/enums/reach_plan_plannable_user_list_status.proto";
+import "ads/enums/reach_plan_surface.proto";
+import "ads/enums/target_frequency_time_unit.proto";
+import "ads/enums/user_interest_taxonomy_type.proto";
+import "ads/enums/user_list_crm_data_source_type.proto";
+import "ads/enums/user_list_type.proto";
 import "google/api/annotations.proto";
 import "google/api/client.proto";
 import "google/api/field_behavior.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Services";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/services;services";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Services";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/services;services";
 option java_multiple_files = true;
 option java_outer_classname = "ReachPlanServiceProto";
-option java_package = "com.google.ads.googleads.v11.services";
+option java_package = "com.google.ads.googleads.v26.services";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Services";
-option ruby_package = "Google::Ads::GoogleAds::V11::Services";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Services";
+option ruby_package = "Google::Ads::GoogleAds::V26::Services";
 
 // Proto file describing the reach plan service.
 
@@ -46,6 +56,25 @@ service ReachPlanService {
   option (google.api.default_host) = "googleads.googleapis.com";
   option (google.api.oauth_scopes) = "https://www.googleapis.com/auth/adwords";
 
+  // Returns a collection of conversion rate suggestions for supported plannable
+  // products.
+  //
+  // List of thrown errors:
+  //   [AuthenticationError]()
+  //   [AuthorizationError]()
+  //   [HeaderError]()
+  //   [InternalError]()
+  //   [QuotaError]()
+  //   [RequestError]()
+  rpc GenerateConversionRates(GenerateConversionRatesRequest)
+      returns (GenerateConversionRatesResponse) {
+    option (google.api.http) = {
+      post: "/v26:generateConversionRates"
+      body: "*"
+    };
+    option (google.api.method_signature) = "customer_id";
+  }
+
   // Returns the list of plannable locations (for example, countries).
   //
   // List of thrown errors:
@@ -55,9 +84,10 @@ service ReachPlanService {
   //   [InternalError]()
   //   [QuotaError]()
   //   [RequestError]()
-  rpc ListPlannableLocations(ListPlannableLocationsRequest) returns (ListPlannableLocationsResponse) {
+  rpc ListPlannableLocations(ListPlannableLocationsRequest)
+      returns (ListPlannableLocationsResponse) {
     option (google.api.http) = {
-      post: "/v11:listPlannableLocations"
+      post: "/v26:listPlannableLocations"
       body: "*"
     };
   }
@@ -72,32 +102,13 @@ service ReachPlanService {
   //   [InternalError]()
   //   [QuotaError]()
   //   [RequestError]()
-  rpc ListPlannableProducts(ListPlannableProductsRequest) returns (ListPlannableProductsResponse) {
+  rpc ListPlannableProducts(ListPlannableProductsRequest)
+      returns (ListPlannableProductsResponse) {
     option (google.api.http) = {
-      post: "/v11:listPlannableProducts"
+      post: "/v26:listPlannableProducts"
       body: "*"
     };
     option (google.api.method_signature) = "plannable_location_id";
-  }
-
-  // Generates a product mix ideas given a set of preferences. This method
-  // helps the advertiser to obtain a good mix of ad formats and budget
-  // allocations based on its preferences.
-  //
-  // List of thrown errors:
-  //   [AuthenticationError]()
-  //   [AuthorizationError]()
-  //   [HeaderError]()
-  //   [InternalError]()
-  //   [QuotaError]()
-  //   [ReachPlanError]()
-  //   [RequestError]()
-  rpc GenerateProductMixIdeas(GenerateProductMixIdeasRequest) returns (GenerateProductMixIdeasResponse) {
-    option (google.api.http) = {
-      post: "/v11/customers/{customer_id=*}:generateProductMixIdeas"
-      body: "*"
-    };
-    option (google.api.method_signature) = "customer_id,plannable_location_id,currency_code,budget_micros";
   }
 
   // Generates a reach forecast for a given targeting / product mix.
@@ -112,18 +123,118 @@ service ReachPlanService {
   //   [RangeError]()
   //   [ReachPlanError]()
   //   [RequestError]()
-  rpc GenerateReachForecast(GenerateReachForecastRequest) returns (GenerateReachForecastResponse) {
+  rpc GenerateReachForecast(GenerateReachForecastRequest)
+      returns (GenerateReachForecastResponse) {
     option (google.api.http) = {
-      post: "/v11/customers/{customer_id=*}:generateReachForecast"
+      post: "/v26/customers/{customer_id=*}:generateReachForecast"
       body: "*"
     };
-    option (google.api.method_signature) = "customer_id,campaign_duration,planned_products";
+    option (google.api.method_signature) =
+        "customer_id,campaign_duration,planned_products";
+  }
+
+  // Returns the list of plannable user lists with their plannable status.
+  // User lists may not be plannable for a number of reasons, including:
+  // - They are less than 10 days old.
+  // - They have a membership lifespan that is less than 30 days
+  // - They have less than 10,000 or more than 700,000 users.
+  //
+  // List of thrown errors:
+  //   [AuthenticationError]()
+  //   [AuthorizationError]()
+  //   [FieldError]()
+  //   [HeaderError]()
+  //   [InternalError]()
+  //   [QuotaError]()
+  //   [RangeError]()
+  //   [ReachPlanError]()
+  //   [RequestError]()
+  rpc ListPlannableUserLists(ListPlannableUserListsRequest)
+      returns (ListPlannableUserListsResponse) {
+    option (google.api.http) = {
+      post: "/v26:listPlannableUserLists"
+      body: "*"
+    };
+    option (google.api.method_signature) = "customer_id";
+  }
+
+  // Returns the list of plannable user interests.
+  // A plannable user interest is one that can be targeted in a reach forecast
+  // using
+  // [ReachPlanService.GenerateReachForecast][google.ads.googleads.v26.services.ReachPlanService.GenerateReachForecast].
+  //
+  // List of thrown errors:
+  //   [AuthenticationError]()
+  //   [AuthorizationError]()
+  //   [FieldError]()
+  //   [HeaderError]()
+  //   [InternalError]()
+  //   [ListOperationError]()
+  //   [QuotaError]()
+  //   [RequestError]()
+  //   [StringLengthError]()
+  rpc ListPlannableUserInterests(ListPlannableUserInterestsRequest)
+      returns (ListPlannableUserInterestsResponse) {
+    option (google.api.http) = {
+      post: "/v26:listPlannableUserInterests"
+      body: "*"
+    };
+    option (google.api.method_signature) = "customer_id";
   }
 }
 
-// Request message for [ReachPlanService.ListPlannableLocations][google.ads.googleads.v11.services.ReachPlanService.ListPlannableLocations].
-message ListPlannableLocationsRequest {
+// Request message for
+// [ReachPlanService.GenerateConversionRates][google.ads.googleads.v26.services.ReachPlanService.GenerateConversionRates].
+message GenerateConversionRatesRequest {
+  // Required. The ID of the customer. A conversion rate based on the historical
+  // data of this customer may be suggested.
+  string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
 
+  // The name of the customer being planned for. This is a user-defined value.
+  optional string customer_reach_group = 2;
+
+  // Optional. Additional information on the application issuing the request.
+  google.ads.googleads.v26.common.AdditionalApplicationInfo
+      reach_application_info = 3 [(google.api.field_behavior) = OPTIONAL];
+}
+
+// Response message for
+// [ReachPlanService.GenerateConversionRates][google.ads.googleads.v26.services.ReachPlanService.GenerateConversionRates],
+// containing conversion rate suggestions for supported plannable products.
+message GenerateConversionRatesResponse {
+  // A list containing conversion rate suggestions. Each repeated element will
+  // have an associated product code. Multiple suggestions may share the same
+  // product code.
+  repeated ConversionRateSuggestion conversion_rate_suggestions = 1;
+}
+
+// A conversion rate suggestion.
+message ConversionRateSuggestion {
+  // Model type used to calculate the suggested conversion rate.
+  google.ads.googleads.v26.enums.ReachPlanConversionRateModelEnum
+      .ReachPlanConversionRateModel conversion_rate_model = 1;
+
+  // The code associated with the plannable product (for example:
+  // DEMAND_GEN_MAX_CONVERSIONS).
+  // To list all plannable product codes, use
+  // [ReachPlanService.ListPlannableProducts][google.ads.googleads.v26.services.ReachPlanService.ListPlannableProducts].
+  string plannable_product_code = 2;
+
+  // The surfaces associated with the plannable product.
+  // If not present, the conversion rate is considered surface agnostic for this
+  // product.
+  optional SurfaceTargeting surface_targeting = 4;
+
+  // The suggested conversion rate. The value is between 0 and 1 (exclusive).
+  double conversion_rate = 3;
+}
+
+// Request message for
+// [ReachPlanService.ListPlannableLocations][google.ads.googleads.v26.services.ReachPlanService.ListPlannableLocations].
+message ListPlannableLocationsRequest {
+  // Optional. Additional information on the application issuing the request.
+  google.ads.googleads.v26.common.AdditionalApplicationInfo
+      reach_application_info = 1 [(google.api.field_behavior) = OPTIONAL];
 }
 
 // The list of plannable locations.
@@ -146,23 +257,28 @@ message PlannableLocation {
   // The parent country (not present if location is a country).
   // If present, will always be a GeoTargetConstant ID. Additional information
   // such as country name is provided by
-  // [ReachPlanService.ListPlannableLocations][google.ads.googleads.v11.services.ReachPlanService.ListPlannableLocations] or
-  // [GoogleAdsService.Search/SearchStream][].
+  // [ReachPlanService.ListPlannableLocations][google.ads.googleads.v26.services.ReachPlanService.ListPlannableLocations]
+  // or GoogleAdsService.Search/SearchStream.
   optional int64 parent_country_id = 6;
 
   // The ISO-3166-1 alpha-2 country code that is associated with the location.
   optional string country_code = 7;
 
   // The location's type. Location types correspond to target_type returned by
-  // searching location type in [GoogleAdsService.Search/SearchStream][].
+  // searching location type in GoogleAdsService.Search/SearchStream.
   optional string location_type = 8;
 }
 
 // Request to list available products in a given location.
 message ListPlannableProductsRequest {
-  // Required. The ID of the selected location for planning. To list the available
-  // plannable location IDs use [ReachPlanService.ListPlannableLocations][google.ads.googleads.v11.services.ReachPlanService.ListPlannableLocations].
+  // Required. The ID of the selected location for planning. To list the
+  // available plannable location IDs use
+  // [ReachPlanService.ListPlannableLocations][google.ads.googleads.v26.services.ReachPlanService.ListPlannableLocations].
   string plannable_location_id = 2 [(google.api.field_behavior) = REQUIRED];
+
+  // Optional. Additional information on the application issuing the request.
+  google.ads.googleads.v26.common.AdditionalApplicationInfo
+      reach_application_info = 3 [(google.api.field_behavior) = OPTIONAL];
 }
 
 // A response with all available products.
@@ -173,17 +289,101 @@ message ListPlannableProductsResponse {
 
 // The metadata associated with an available plannable product.
 message ProductMetadata {
-  // The code associated with the ad product (for example: BUMPER,
-  // TRUEVIEW_IN_STREAM).
+  // The code associated with the ad product.
+  //
+  // For example: "VIDEO_VIEW_CAMPAIGN".
   // To list the available plannable product codes use
-  // [ReachPlanService.ListPlannableProducts][google.ads.googleads.v11.services.ReachPlanService.ListPlannableProducts].
+  // [ReachPlanService.ListPlannableProducts][google.ads.googleads.v26.services.ReachPlanService.ListPlannableProducts].
   optional string plannable_product_code = 4;
 
   // The name associated with the ad product.
+  //
+  // For example: "Video View Campaign".
   string plannable_product_name = 3;
+
+  // The plain-text description of the ad product.
+  //
+  // For example: "Video view campaign allows you to plan for a configurable
+  // mix of skippable in-stream, in-feed, and Shorts video ads in a single
+  // campaign designed to drive more views."
+  optional string plannable_product_description = 5;
+
+  // Descriptive attributes of the ad product to further describe its
+  // capabilities.
+  optional ProductCoreAttributes plannable_product_core_attributes = 6;
 
   // The allowed plannable targeting for this product.
   PlannableTargeting plannable_targeting = 2;
+}
+
+// A collection of attributes that offer more information about a specific
+// product.
+message ProductCoreAttributes {
+  // A specific, measurable goal that a company wants to achieve through its
+  // marketing efforts.
+  optional google.ads.googleads.v26.enums.ReachPlanMarketingObjectiveEnum
+      .ReachPlanMarketingObjective marketing_objective = 1;
+
+  // How an advertiser pays for their ad campaign.
+  optional
+      google.ads.googleads.v26.enums.ReachPlanCostModelEnum.ReachPlanCostModel
+          cost_model = 2;
+
+  // The method of buying this product.
+  //
+  // For example, Auction pricing is dynamic and Reservation is booked at a
+  // fixed price.
+  optional google.ads.googleads.v26.enums.ReachPlanBuyingMethodEnum
+      .ReachPlanBuyingMethod buying_method = 3;
+}
+
+// Request message for
+// [ReachPlanService.ListPlannableUserLists][google.ads.googleads.v26.services.ReachPlanService.ListPlannableUserLists]
+// that lists the available user lists for a customer.
+message ListPlannableUserListsRequest {
+  // Required. The ID of the customer.
+  string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
+
+  // The name of the customer being planned for. This is a user-defined value.
+  optional string customer_reach_group = 2;
+
+  // Optional. Additional information on the application issuing the request.
+  google.ads.googleads.v26.common.AdditionalApplicationInfo
+      reach_application_info = 3 [(google.api.field_behavior) = OPTIONAL];
+}
+
+// A response with all available user lists with their plannable status.
+message ListPlannableUserListsResponse {
+  // The list of user lists available for planning and related targeting
+  // metadata.
+  repeated PlannableUserList plannable_user_lists = 1;
+}
+
+// A plannable user list.
+message PlannableUserList {
+  // The user list ID.
+  google.ads.googleads.v26.common.UserListInfo user_list_info = 1;
+
+  // The name of the user list.
+  string display_name = 2;
+
+  // The user list type.
+  google.ads.googleads.v26.enums.UserListTypeEnum.UserListType user_list_type =
+      3;
+
+  // The plannable status of the user list.
+  google.ads.googleads.v26.enums.ReachPlanPlannableUserListStatusEnum
+      .ReachPlanPlannableUserListStatus plannable_status = 4;
+
+  // The relevant metadata for this user list.
+  PlannableUserListMetadata plannable_user_list_metadata = 5;
+}
+
+// The metadata associated with a plannable user list.
+message PlannableUserListMetadata {
+  // The data source type of a CRM based user list.
+  google.ads.googleads.v26.enums.UserListCrmDataSourceTypeEnum
+      .UserListCrmDataSourceType user_list_crm_data_source_type = 1;
 }
 
 // The targeting for which traffic metrics will be reported.
@@ -191,90 +391,94 @@ message PlannableTargeting {
   // Allowed plannable age ranges for the product for which metrics will be
   // reported. Actual targeting is computed by mapping this age range onto
   // standard Google common.AgeRangeInfo values.
-  repeated google.ads.googleads.v11.enums.ReachPlanAgeRangeEnum.ReachPlanAgeRange age_ranges = 1;
+  repeated
+      google.ads.googleads.v26.enums.ReachPlanAgeRangeEnum.ReachPlanAgeRange
+          age_ranges = 1;
 
   // Targetable genders for the ad product.
-  repeated google.ads.googleads.v11.common.GenderInfo genders = 2;
+  repeated google.ads.googleads.v26.common.GenderInfo genders = 2;
 
   // Targetable devices for the ad product.
   // TABLET device targeting is automatically applied to reported metrics
   // when MOBILE targeting is selected for CPM_MASTHEAD,
   // GOOGLE_PREFERRED_BUMPER, and GOOGLE_PREFERRED_SHORT products.
-  repeated google.ads.googleads.v11.common.DeviceInfo devices = 3;
+  repeated google.ads.googleads.v26.common.DeviceInfo devices = 3;
 
   // Targetable networks for the ad product.
-  repeated google.ads.googleads.v11.enums.ReachPlanNetworkEnum.ReachPlanNetwork networks = 4;
+  repeated google.ads.googleads.v26.enums.ReachPlanNetworkEnum.ReachPlanNetwork
+      networks = 4;
+
+  // Targetable parental statuses for the ad product.
+  repeated google.ads.googleads.v26.common.ParentalStatusInfo
+      parental_statuses = 8;
 
   // Targetable YouTube Select Lineups for the ad product.
-  repeated YouTubeSelectLineUp youtube_select_lineups = 5;
+  //
+  // This field replaces the deprecated `youtube_select_lineups` field.
+  YouTubeSelectLineUpTargeting youtube_select_lineup_targeting = 7;
+
+  // Targetable surface combinations for the ad product.
+  SurfaceTargetingCombinations surface_targeting = 6;
 }
 
-// Request message for [ReachPlanService.GenerateProductMixIdeas][google.ads.googleads.v11.services.ReachPlanService.GenerateProductMixIdeas].
-message GenerateProductMixIdeasRequest {
+// Request message for
+// [ReachPlanService.ListPlannableUserInterests][google.ads.googleads.v26.services.ReachPlanService.ListPlannableUserInterests].
+message ListPlannableUserInterestsRequest {
   // Required. The ID of the customer.
   string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
 
-  // Required. The ID of the location, this is one of the IDs returned by
-  // [ReachPlanService.ListPlannableLocations][google.ads.googleads.v11.services.ReachPlanService.ListPlannableLocations].
-  string plannable_location_id = 6 [(google.api.field_behavior) = REQUIRED];
+  // Optional. A filter by user interest type. If set, only user interests with
+  // a type listed in the filter will be returned. If not set, user interests of
+  // all supported types will be returned. Supported user interest types are
+  // AFFINITY and IN_MARKET. Each type must be specified at most once.
+  repeated google.ads.googleads.v26.enums.UserInterestTaxonomyTypeEnum
+      .UserInterestTaxonomyType user_interest_taxonomy_types = 2
+      [(google.api.field_behavior) = OPTIONAL];
 
-  // Required. Currency code.
-  // Three-character ISO 4217 currency code.
-  string currency_code = 7 [(google.api.field_behavior) = REQUIRED];
+  // A filter by user interest name. If set, only user interests with a name
+  // containing the literal string (case insensitive) in the filter will be
+  // returned. Maximum length is 200 characters.
+  optional string name_query = 3;
 
-  // Required. Total budget.
-  // Amount in micros. One million is equivalent to one unit.
-  int64 budget_micros = 8 [(google.api.field_behavior) = REQUIRED];
+  // A filter by user interest path. If set, only user interests with a path
+  // containing the literal string (case insensitive) in the filter will be
+  // returned. Maximum length is 200 characters.
+  optional string path_query = 4;
 
-  // The preferences of the suggested product mix.
-  // An unset preference is interpreted as all possible values are allowed,
-  // unless explicitly specified.
-  Preferences preferences = 5;
+  // Optional. Additional information on the application issuing the request.
+  google.ads.googleads.v26.common.AdditionalApplicationInfo
+      reach_application_info = 5 [(google.api.field_behavior) = OPTIONAL];
 }
 
-// Set of preferences about the planned mix.
-message Preferences {
-  // True if ad skippable.
-  // If not set, default is any value.
-  optional bool is_skippable = 6;
-
-  // True if ad start with sound.
-  // If not set, default is any value.
-  optional bool starts_with_sound = 7;
-
-  // The length of the ad.
-  // If not set, default is any value.
-  google.ads.googleads.v11.enums.ReachPlanAdLengthEnum.ReachPlanAdLength ad_length = 3;
-
-  // True if ad will only show on the top content.
-  // If not set, default is false.
-  optional bool top_content_only = 8;
-
-  // True if the price is guaranteed. The cost of serving the ad is agreed
-  // upfront and not subject to an auction.
-  // If not set, default is any value.
-  optional bool has_guaranteed_price = 9;
+// Response message for
+// [ReachPlanService.ListPlannableUserInterests][google.ads.googleads.v26.services.ReachPlanService.ListPlannableUserInterests].
+message ListPlannableUserInterestsResponse {
+  // The list of plannable user interests.
+  repeated PlannableUserInterest plannable_user_interests = 1;
 }
 
-// The suggested product mix.
-message GenerateProductMixIdeasResponse {
-  // A list of products (ad formats) and the associated budget allocation idea.
-  repeated ProductAllocation product_allocation = 1;
+// A plannable user interest that can be targeted in a reach forecast using
+// [ReachPlanService.GenerateReachForecast][google.ads.googleads.v26.services.ReachPlanService.GenerateReachForecast].
+message PlannableUserInterest {
+  // The user interest id.
+  google.ads.googleads.v26.common.UserInterestInfo user_interest = 1;
+
+  // The user interest type.
+  google.ads.googleads.v26.enums.UserInterestTaxonomyTypeEnum
+      .UserInterestTaxonomyType user_interest_type = 2;
+
+  // The user interest display name.
+  // For example, "Autos & Vehicles"
+  string user_interest_display_name = 3;
+
+  // The user interest path.
+  // For example, "/Autos & Vehicles/Motor Vehicles/Motor Vehicles by
+  // Type/Off-Road Vehicles"
+  string user_interest_path = 4;
 }
 
-// An allocation of a part of the budget on a given product.
-message ProductAllocation {
-  // Selected product for planning. The product codes returned are within the
-  // set of the ones returned by ListPlannableProducts when using the same
-  // location ID.
-  optional string plannable_product_code = 3;
-
-  // The value to be allocated for the suggested product in requested currency.
-  // Amount in micros. One million is equivalent to one unit.
-  optional int64 budget_micros = 4;
-}
-
-// Request message for [ReachPlanService.GenerateReachForecast][google.ads.googleads.v11.services.ReachPlanService.GenerateReachForecast].
+// Request message for
+// [ReachPlanService.GenerateReachForecast][google.ads.googleads.v26.services.ReachPlanService.GenerateReachForecast].
 message GenerateReachForecastRequest {
   // Required. The ID of the customer.
   string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
@@ -284,17 +488,8 @@ message GenerateReachForecastRequest {
   optional string currency_code = 9;
 
   // Required. Campaign duration.
-  CampaignDuration campaign_duration = 3 [(google.api.field_behavior) = REQUIRED];
-
-  // Chosen cookie frequency cap to be applied to each planned product.
-  // This is equivalent to the frequency cap exposed in Google Ads when creating
-  // a campaign, it represents the maximum number of times an ad can be shown to
-  // the same user.
-  // If not specified, no cap is applied.
-  //
-  // This field is deprecated in v4 and will eventually be removed.
-  // Use cookie_frequency_cap_setting instead.
-  optional int32 cookie_frequency_cap = 10;
+  CampaignDuration campaign_duration = 3
+      [(google.api.field_behavior) = REQUIRED];
 
   // Chosen cookie frequency cap to be applied to each planned product.
   // This is equivalent to the frequency cap exposed in Google Ads when creating
@@ -302,7 +497,7 @@ message GenerateReachForecastRequest {
   // the same user during a specified time interval.
   // If not specified, a default of 0 (no cap) is applied.
   //
-  // This field replaces the deprecated cookie_frequency_cap field.
+  // This field replaces the deprecated `cookie_frequency_cap` field.
   FrequencyCap cookie_frequency_cap_setting = 8;
 
   // Chosen minimum effective frequency (the number of times a person was
@@ -320,7 +515,7 @@ message GenerateReachForecastRequest {
   // provided.
   //
   // The effective frequency value provided here will also be used as the
-  // minimum effective frequency for the reported reach metrics.
+  // minimum effective frequency for the reported reach metrics in Forecast.
   //
   // This field cannot be combined with the min_effective_frequency field.
   optional EffectiveFrequencyLimit effective_frequency_limit = 12;
@@ -335,21 +530,26 @@ message GenerateReachForecastRequest {
 
   // Required. The products to be forecast.
   // The max number of allowed planned products is 15.
-  repeated PlannedProduct planned_products = 7 [(google.api.field_behavior) = REQUIRED];
+  repeated PlannedProduct planned_products = 7
+      [(google.api.field_behavior) = REQUIRED];
 
   // Controls the forecast metrics returned in the response.
   ForecastMetricOptions forecast_metric_options = 13;
 
   // The name of the customer being planned for. This is a user-defined value.
-  // Required if targeting.audience_targeting is set.
   optional string customer_reach_group = 14;
+
+  // Optional. Additional information on the application issuing the request.
+  google.ads.googleads.v26.common.AdditionalApplicationInfo
+      reach_application_info = 15 [(google.api.field_behavior) = OPTIONAL];
 }
 
 // Effective frequency limit.
 message EffectiveFrequencyLimit {
   // The highest effective frequency value to include in
-  // Forecast.effective_frequency_breakdowns.
-  // This field supports frequencies 1-10, inclusive.
+  // Forecast.effective_frequency_breakdowns. This field supports frequencies
+  // 1-10, inclusive, and is also used as the minimum effective frequency for
+  // the reported reach metrics in Forecast.
   int32 effective_frequency_breakdown_limit = 1;
 }
 
@@ -360,34 +560,48 @@ message FrequencyCap {
   int32 impressions = 3 [(google.api.field_behavior) = REQUIRED];
 
   // Required. The type of time unit.
-  google.ads.googleads.v11.enums.FrequencyCapTimeUnitEnum.FrequencyCapTimeUnit time_unit = 2 [(google.api.field_behavior) = REQUIRED];
+  google.ads.googleads.v26.enums.FrequencyCapTimeUnitEnum.FrequencyCapTimeUnit
+      time_unit = 2 [(google.api.field_behavior) = REQUIRED];
 }
 
 // The targeting for which traffic metrics will be reported.
 message Targeting {
-  // Required. The ID of the selected location. Plannable location IDs can be
-  // obtained from [ReachPlanService.ListPlannableLocations][google.ads.googleads.v11.services.ReachPlanService.ListPlannableLocations].
-  optional string plannable_location_id = 6;
+  // The list of plannable location IDs to target with this forecast.
+  //
+  // If more than one ID is provided, all IDs must have the same
+  // `parent_country_id`. Planning for more than `parent_county` is not
+  // supported. Plannable location IDs and their `parent_country_id` can be
+  // obtained from
+  // [ReachPlanService.ListPlannableLocations][google.ads.googleads.v26.services.ReachPlanService.ListPlannableLocations].
+  repeated string plannable_location_ids = 8;
 
   // Targeted age range.
   // An unset value is equivalent to targeting all ages.
-  google.ads.googleads.v11.enums.ReachPlanAgeRangeEnum.ReachPlanAgeRange age_range = 2;
+  google.ads.googleads.v26.enums.ReachPlanAgeRangeEnum.ReachPlanAgeRange
+      age_range = 2;
 
   // Targeted genders.
   // An unset value is equivalent to targeting MALE and FEMALE.
-  repeated google.ads.googleads.v11.common.GenderInfo genders = 3;
+  repeated google.ads.googleads.v26.common.GenderInfo genders = 3;
 
   // Targeted devices.
   // If not specified, targets all applicable devices. Applicable devices vary
   // by product and region and can be obtained from
-  // [ReachPlanService.ListPlannableProducts][google.ads.googleads.v11.services.ReachPlanService.ListPlannableProducts].
-  repeated google.ads.googleads.v11.common.DeviceInfo devices = 4;
+  // [ReachPlanService.ListPlannableProducts][google.ads.googleads.v26.services.ReachPlanService.ListPlannableProducts].
+  repeated google.ads.googleads.v26.common.DeviceInfo devices = 4;
 
   // Targetable network for the ad product.
   // If not specified, targets all applicable networks. Applicable networks vary
   // by product and region and can be obtained from
-  // [ReachPlanService.ListPlannableProducts][google.ads.googleads.v11.services.ReachPlanService.ListPlannableProducts].
-  google.ads.googleads.v11.enums.ReachPlanNetworkEnum.ReachPlanNetwork network = 5;
+  // [ReachPlanService.ListPlannableProducts][google.ads.googleads.v26.services.ReachPlanService.ListPlannableProducts].
+  google.ads.googleads.v26.enums.ReachPlanNetworkEnum.ReachPlanNetwork network =
+      5;
+
+  // Targeted parental statuses.
+  // If not specified, targets all parental statuses (PARENT, NOT_A_PARENT, and
+  // UNDETERMINED).
+  repeated google.ads.googleads.v26.common.ParentalStatusInfo
+      parental_statuses = 9;
 
   // Targeted audiences.
   // If not specified, does not target any specific audience.
@@ -407,25 +621,35 @@ message CampaignDuration {
   // date range must be <= 92 days long.
   //
   // This field cannot be combined with the duration_in_days field.
-  google.ads.googleads.v11.common.DateRange date_range = 3;
+  google.ads.googleads.v26.common.DateRange date_range = 3;
 }
 
 // A product being planned for reach.
 message PlannedProduct {
   // Required. Selected product for planning.
-  // The code associated with the ad product (for example: Trueview, Bumper).
+  // The code associated with the ad product (for example:
+  // VIDEO_REACH_CAMPAIGN, VIDEO_VIEW_CAMPAIGN).
   // To list the available plannable product codes use
-  // [ReachPlanService.ListPlannableProducts][google.ads.googleads.v11.services.ReachPlanService.ListPlannableProducts].
-  optional string plannable_product_code = 3;
+  // [ReachPlanService.ListPlannableProducts][google.ads.googleads.v26.services.ReachPlanService.ListPlannableProducts].
+  optional string plannable_product_code = 3
+      [(google.api.field_behavior) = REQUIRED];
 
   // Required. Maximum budget allocation in micros for the selected product.
   // The value is specified in the selected planning currency_code.
   // For example: 1 000 000$ = 1 000 000 000 000 micros.
-  optional int64 budget_micros = 4;
+  optional int64 budget_micros = 4 [(google.api.field_behavior) = REQUIRED];
+
+  // Conversion rate as a decimal between 0 and 1, exclusive.
+  // For example: if 2% of ad interactions are expected to lead to conversions,
+  // conversion_rate should be 0.02.
+  // This field is required for the DEMAND_GEN_MAX_CONVERSIONS plannable
+  // product and optional for the DEMAND_GEN_MAX_CLICKS plannable product. It
+  // is not supported for other plannable products.
+  optional double conversion_rate = 6;
 
   // Targeting settings for the selected product.
   // To list the available targeting for each product use
-  // [ReachPlanService.ListPlannableProducts][google.ads.googleads.v11.services.ReachPlanService.ListPlannableProducts].
+  // [ReachPlanService.ListPlannableProducts][google.ads.googleads.v26.services.ReachPlanService.ListPlannableProducts].
   AdvancedProductTargeting advanced_product_targeting = 5;
 }
 
@@ -499,12 +723,25 @@ message Forecast {
   // effective_frequency_limit was set, this list will be empty.
   repeated EffectiveFrequencyBreakdown effective_frequency_breakdowns = 10;
 
-  // Number of unique people reached that exactly matches the Targeting
-  // including co-viewers.
+  // Number of unique people reached at least
+  // GenerateReachForecastRequest.min_effective_frequency or
+  // GenerateReachForecastRequest.effective_frequency_limit times that exactly
+  // matches the Targeting including co-viewers.
+  //
+  // Note that a minimum number of unique people must be reached in order for
+  // data to be reported. If the minimum number is not met, the
+  // on_target_coview_reach value will be rounded to 0.
   optional int64 on_target_coview_reach = 11;
 
-  // Number of unique people reached including co-viewers. This includes
-  // people that may fall outside the specified Targeting.
+  // Number of unique people reached at least
+  // GenerateReachForecastRequest.min_effective_frequency or
+  // GenerateReachForecastRequest.effective_frequency_limit times including
+  // co-viewers. This includes people that may fall outside the specified
+  // Targeting.
+  //
+  // Note that a minimum number of unique people must be reached in order for
+  // data to be reported. If the minimum number is not met, the
+  // total_coview_reach value will be rounded to 0.
   optional int64 total_coview_reach = 12;
 
   // Number of ad impressions that exactly matches the Targeting including
@@ -515,6 +752,29 @@ message Forecast {
   // impressions that may fall outside the specified Targeting, due to
   // insufficient information on signed-in users.
   optional int64 total_coview_impressions = 14;
+
+  // The number of conversions.
+  // This metric is only available for DEMAND_GEN_MAX_CONVERSIONS, or for
+  // DEMAND_GEN_MAX_CLICKS when PlannedProduct.conversion_rate is set.
+  //
+  // See https://support.google.com/google-ads/answer/2375431 for
+  // more information on conversions.
+  optional double conversions = 16;
+
+  // Number of ad views forecasted for the specified product and targeting.
+  // A TrueView View is counted when a viewer views a larger portion or the
+  // entirety of an ad beyond an impression.
+  //
+  // See https://support.google.com/google-ads/answer/2375431 for
+  // more information on TrueView Views.
+  optional int64 trueview_views = 17;
+
+  // The number of clicks, which is the main user action associated with an ad
+  // format of bid type CPC (Cost-Per-Click).
+  //
+  // See https://support.google.com/google-ads/answer/31799 for more
+  // information on clicks.
+  optional int64 clicks = 18;
 }
 
 // The forecasted allocation and traffic metrics for a specific product
@@ -536,15 +796,16 @@ message PlannedProductReachForecast {
 
 // Forecasted traffic metrics for a planned product.
 message PlannedProductForecast {
-  // Number of unique people reached that exactly matches the Targeting.
+  // Number of unique people reached at least once that exactly matches the
+  // Targeting.
   //
   // Note that a minimum number of unique people must be reached in order for
   // data to be reported. If the minimum number is not met, the on_target_reach
   // value will be rounded to 0.
   int64 on_target_reach = 1;
 
-  // Number of unique people reached. This includes people that may fall
-  // outside the specified Targeting.
+  // Number of unique people reached at least once. This includes people that
+  // may fall outside the specified Targeting.
   //
   // Note that a minimum number of unique people must be reached in order for
   // data to be reported. If the minimum number is not met, the total_reach
@@ -565,12 +826,20 @@ message PlannedProductForecast {
   // viewability is measured.
   optional int64 viewable_impressions = 5;
 
-  // Number of unique people reached that exactly matches the Targeting
-  // including co-viewers.
+  // Number of unique people reached at least once that exactly matches the
+  // Targeting including co-viewers.
+  //
+  // Note that a minimum number of unique people must be reached in order for
+  // data to be reported. If the minimum number is not met, the
+  // on_target_coview_reach value will be rounded to 0.
   optional int64 on_target_coview_reach = 6;
 
-  // Number of unique people reached including co-viewers. This includes
-  // people that may fall outside the specified Targeting.
+  // Number of unique people reached at least once including co-viewers. This
+  // includes people that may fall outside the specified Targeting.
+  //
+  // Note that a minimum number of unique people must be reached in order for
+  // data to be reported. If the minimum number is not met, the
+  // total_coview_reach value will be rounded to 0.
   optional int64 total_coview_reach = 7;
 
   // Number of ad impressions that exactly matches the Targeting including
@@ -581,6 +850,37 @@ message PlannedProductForecast {
   // impressions that may fall outside the specified Targeting, due to
   // insufficient information on signed-in users.
   optional int64 total_coview_impressions = 9;
+
+  // The number of times per selected time unit a user will see an ad, averaged
+  // over the number of time units in the forecast length. This field will only
+  // be populated for a Target Frequency campaign.
+  //
+  // See https://support.google.com/google-ads/answer/12400225 for more
+  // information about Target Frequency campaigns.
+  optional double average_frequency = 10;
+
+  // The number of conversions.
+  // This metric is only available for DEMAND_GEN_MAX_CONVERSIONS, or for
+  // DEMAND_GEN_MAX_CLICKS when PlannedProduct.conversion_rate is set.
+  //
+  // See https://support.google.com/google-ads/answer/2375431 for
+  // more information on conversions.
+  optional double conversions = 12;
+
+  // Number of ad views forecasted for the specified product and targeting.
+  // A TrueView View is counted when a viewer views a larger portion or the
+  // entirety of an ad beyond an impression.
+  //
+  // See https://support.google.com/google-ads/answer/2375431 for
+  // more information on TrueView Views.
+  optional int64 trueview_views = 13;
+
+  // The number of clicks, which is the main user action associated with an ad
+  // format of bid type CPC (Cost-Per-Click).
+  //
+  // See https://support.google.com/google-ads/answer/31799 for more
+  // information on clicks.
+  optional int64 clicks = 14;
 }
 
 // Audience metrics for the planned products.
@@ -589,6 +889,7 @@ message PlannedProductForecast {
 // - Location
 // - PlannableAgeRange
 // - Gender
+// - AudienceTargeting (only for youtube_audience_size)
 message OnTargetAudienceMetrics {
   // Reference audience size matching the considered targeting for YouTube.
   optional int64 youtube_audience_size = 3;
@@ -619,12 +920,21 @@ message EffectiveFrequencyBreakdown {
   // value will be rounded to 0.
   int64 total_reach = 3;
 
-  // The number of users (including co-viewing users) reached for the associated
-  // effective_frequency value.
+  // Total number of unique people reached at least effective_frequency times
+  // including co-viewers. This includes people that may fall outside the
+  // specified Targeting.
+  //
+  // Note that a minimum number of unique people must be reached in order for
+  // data to be reported. If the minimum number is not met, the
+  // effective_coview_reach value will be rounded to 0.
   optional int64 effective_coview_reach = 4;
 
-  // The number of users (including co-viewing users) reached for the associated
-  // effective_frequency value within the specified plan demographic.
+  // The number of unique people reached at least effective_frequency times that
+  // exactly matches the Targeting including co-viewers.
+  //
+  // Note that a minimum number of unique people must be reached in order for
+  // data to be reported. If the minimum number is not met, the
+  // on_target_effective_coview_reach value will be rounded to 0.
   optional int64 on_target_effective_coview_reach = 5;
 }
 
@@ -637,11 +947,24 @@ message ForecastMetricOptions {
 // Audience targeting for reach forecast.
 message AudienceTargeting {
   // List of audiences based on user interests to be targeted.
-  repeated google.ads.googleads.v11.common.UserInterestInfo user_interest = 1;
+  repeated google.ads.googleads.v26.common.UserInterestInfo user_interest = 1;
+
+  // List of audiences based on user lists to be targeted.
+  repeated google.ads.googleads.v26.common.UserListInfo user_lists = 2;
 }
 
 // Advanced targeting settings for products.
 message AdvancedProductTargeting {
+  // Surface targeting settings for this product.
+  SurfaceTargeting surface_targeting_settings = 2;
+
+  // Settings for a Target frequency campaign. Must be set when selecting the
+  // TARGET_FREQUENCY product.
+  //
+  // See https://support.google.com/google-ads/answer/12400225 for more
+  // information about Target Frequency campaigns.
+  TargetFrequencySettings target_frequency_settings = 3;
+
   // Targeting options for this product.
   oneof advanced_targeting {
     // Settings for YouTube Select targeting.
@@ -662,4 +985,42 @@ message YouTubeSelectLineUp {
 
   // The unique name of the YouTube Select Lineup.
   string lineup_name = 2;
+}
+
+// Targetable YouTube Select Lineups for the ad product and the default Lineup.
+message YouTubeSelectLineUpTargeting {
+  // Targetable YouTube Select Lineups for the ad product.
+  repeated YouTubeSelectLineUp youtube_select_lineups = 1;
+
+  // The default YouTube Select Lineup for the ad product if available.
+  YouTubeSelectLineUp default_youtube_select_lineup = 2;
+}
+
+// The surface targeting combinations available for an ad product.
+message SurfaceTargetingCombinations {
+  // Default surface targeting applied to the ad product.
+  SurfaceTargeting default_targeting = 1;
+
+  // Available surface target combinations for the ad product.
+  repeated SurfaceTargeting available_targeting_combinations = 2;
+}
+
+// Container for surfaces for a product. Surfaces refer to the available types
+// of ad inventories such as In-Feed, In-Stream, and Shorts.
+message SurfaceTargeting {
+  // List of surfaces available to target.
+  repeated google.ads.googleads.v26.enums.ReachPlanSurfaceEnum.ReachPlanSurface
+      surfaces = 1;
+}
+
+// Target Frequency settings for a supported product.
+message TargetFrequencySettings {
+  // Required. The time unit used to describe the time frame for
+  // target_frequency.
+  google.ads.googleads.v26.enums.TargetFrequencyTimeUnitEnum
+      .TargetFrequencyTimeUnit time_unit = 1
+      [(google.api.field_behavior) = REQUIRED];
+
+  // Required. The target frequency goal per selected time unit.
+  int32 target_frequency = 2 [(google.api.field_behavior) = REQUIRED];
 }

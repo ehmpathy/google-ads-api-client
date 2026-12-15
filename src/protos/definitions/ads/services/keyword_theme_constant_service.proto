@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,20 +14,20 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.services;
+package google.ads.googleads.v26.services;
 
 import "ads/resources/keyword_theme_constant.proto";
 import "google/api/annotations.proto";
 import "google/api/client.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Services";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/services;services";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Services";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/services;services";
 option java_multiple_files = true;
 option java_outer_classname = "KeywordThemeConstantServiceProto";
-option java_package = "com.google.ads.googleads.v11.services";
+option java_package = "com.google.ads.googleads.v26.services";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Services";
-option ruby_package = "Google::Ads::GoogleAds::V11::Services";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Services";
+option ruby_package = "Google::Ads::GoogleAds::V26::Services";
 
 // Proto file describing the Smart Campaign keyword theme constant service.
 
@@ -45,16 +45,17 @@ service KeywordThemeConstantService {
   //   [InternalError]()
   //   [QuotaError]()
   //   [RequestError]()
-  rpc SuggestKeywordThemeConstants(SuggestKeywordThemeConstantsRequest) returns (SuggestKeywordThemeConstantsResponse) {
+  rpc SuggestKeywordThemeConstants(SuggestKeywordThemeConstantsRequest)
+      returns (SuggestKeywordThemeConstantsResponse) {
     option (google.api.http) = {
-      post: "/v11/keywordThemeConstants:suggest"
+      post: "/v26/keywordThemeConstants:suggest"
       body: "*"
     };
   }
 }
 
 // Request message for
-// [KeywordThemeConstantService.SuggestKeywordThemeConstants][google.ads.googleads.v11.services.KeywordThemeConstantService.SuggestKeywordThemeConstants].
+// [KeywordThemeConstantService.SuggestKeywordThemeConstants][google.ads.googleads.v26.services.KeywordThemeConstantService.SuggestKeywordThemeConstants].
 message SuggestKeywordThemeConstantsRequest {
   // The query text of a keyword theme that will be used to map to similar
   // keyword themes. For example, "plumber" or "roofer".
@@ -70,8 +71,9 @@ message SuggestKeywordThemeConstantsRequest {
 }
 
 // Response message for
-// [KeywordThemeConstantService.SuggestKeywordThemeConstants][google.ads.googleads.v11.services.KeywordThemeConstantService.SuggestKeywordThemeConstants].
+// [KeywordThemeConstantService.SuggestKeywordThemeConstants][google.ads.googleads.v26.services.KeywordThemeConstantService.SuggestKeywordThemeConstants].
 message SuggestKeywordThemeConstantsResponse {
   // Smart Campaign keyword theme suggestions.
-  repeated google.ads.googleads.v11.resources.KeywordThemeConstant keyword_theme_constants = 1;
+  repeated google.ads.googleads.v26.resources.KeywordThemeConstant
+      keyword_theme_constants = 1;
 }

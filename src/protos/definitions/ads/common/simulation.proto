@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,24 +14,18 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.common;
+package google.ads.googleads.v26.common;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Common";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/common;common";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Common";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/common;common";
 option java_multiple_files = true;
 option java_outer_classname = "SimulationProto";
-option java_package = "com.google.ads.googleads.v11.common";
+option java_package = "com.google.ads.googleads.v26.common";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Common";
-option ruby_package = "Google::Ads::GoogleAds::V11::Common";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Common";
+option ruby_package = "Google::Ads::GoogleAds::V26::Common";
 
 // Proto file describing simulation points.
-
-// A container for simulation points for simulations of type BID_MODIFIER.
-message BidModifierSimulationPointList {
-  // Projected metrics for a series of bid modifier amounts.
-  repeated BidModifierSimulationPoint points = 1;
-}
 
 // A container for simulation points for simulations of type CPC_BID.
 message CpcBidSimulationPointList {
@@ -74,58 +68,6 @@ message BudgetSimulationPointList {
 message TargetImpressionShareSimulationPointList {
   // Projected metrics for a specific target impression share value.
   repeated TargetImpressionShareSimulationPoint points = 1;
-}
-
-// Projected metrics for a specific bid modifier amount.
-message BidModifierSimulationPoint {
-  // The simulated bid modifier upon which projected metrics are based.
-  optional double bid_modifier = 15;
-
-  // Projected number of biddable conversions.
-  // Only search advertising channel type supports this field.
-  optional double biddable_conversions = 16;
-
-  // Projected total value of biddable conversions.
-  // Only search advertising channel type supports this field.
-  optional double biddable_conversions_value = 17;
-
-  // Projected number of clicks.
-  optional int64 clicks = 18;
-
-  // Projected cost in micros.
-  optional int64 cost_micros = 19;
-
-  // Projected number of impressions.
-  optional int64 impressions = 20;
-
-  // Projected number of top slot impressions.
-  // Only search advertising channel type supports this field.
-  optional int64 top_slot_impressions = 21;
-
-  // Projected number of biddable conversions for the parent resource.
-  // Only search advertising channel type supports this field.
-  optional double parent_biddable_conversions = 22;
-
-  // Projected total value of biddable conversions for the parent resource.
-  // Only search advertising channel type supports this field.
-  optional double parent_biddable_conversions_value = 23;
-
-  // Projected number of clicks for the parent resource.
-  optional int64 parent_clicks = 24;
-
-  // Projected cost in micros for the parent resource.
-  optional int64 parent_cost_micros = 25;
-
-  // Projected number of impressions for the parent resource.
-  optional int64 parent_impressions = 26;
-
-  // Projected number of top slot impressions for the parent resource.
-  // Only search advertising channel type supports this field.
-  optional int64 parent_top_slot_impressions = 27;
-
-  // Projected minimum daily budget that must be available to the parent
-  // resource to realize this simulation.
-  optional int64 parent_required_budget_micros = 28;
 }
 
 // Projected metrics for a specific CPC bid amount.
@@ -213,6 +155,10 @@ message TargetCpaSimulationPoint {
   // Projected number of top slot impressions.
   // Only search advertising channel type supports this field.
   optional int64 top_slot_impressions = 14;
+
+  // Projected number of interactions.
+  // Only discovery advertising channel type supports this field.
+  optional int64 interactions = 20;
 
   // When SimulationModificationMethod = UNIFORM or DEFAULT,
   // target_cpa_micros is set.
@@ -313,6 +259,10 @@ message BudgetSimulationPoint {
   // Projected number of top slot impressions.
   // Only search advertising channel type supports this field.
   int64 top_slot_impressions = 8;
+
+  // Projected number of interactions.
+  // Only discovery advertising channel type supports this field.
+  int64 interactions = 9;
 }
 
 // Projected metrics for a specific target impression share value.

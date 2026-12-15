@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,21 +14,21 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/common/criteria.proto";
 import "ads/enums/criterion_type.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "SharedCriterionProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the SharedCriterion resource.
 
@@ -64,28 +64,56 @@ message SharedCriterion {
   optional int64 criterion_id = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. The type of the criterion.
-  google.ads.googleads.v11.enums.CriterionTypeEnum.CriterionType type = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.CriterionTypeEnum.CriterionType type = 4
+      [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Immutable. If true, the criterion is excluded. If false, the criterion is
+  // targeted.
+  optional bool negative = 15 [(google.api.field_behavior) = IMMUTABLE];
 
   // The criterion.
   //
   // Exactly one must be set.
   oneof criterion {
     // Immutable. Keyword.
-    google.ads.googleads.v11.common.KeywordInfo keyword = 3 [(google.api.field_behavior) = IMMUTABLE];
+    google.ads.googleads.v26.common.KeywordInfo keyword = 3
+        [(google.api.field_behavior) = IMMUTABLE];
 
     // Immutable. YouTube Video.
-    google.ads.googleads.v11.common.YouTubeVideoInfo youtube_video = 5 [(google.api.field_behavior) = IMMUTABLE];
+    google.ads.googleads.v26.common.YouTubeVideoInfo youtube_video = 5
+        [(google.api.field_behavior) = IMMUTABLE];
 
     // Immutable. YouTube Channel.
-    google.ads.googleads.v11.common.YouTubeChannelInfo youtube_channel = 6 [(google.api.field_behavior) = IMMUTABLE];
+    google.ads.googleads.v26.common.YouTubeChannelInfo youtube_channel = 6
+        [(google.api.field_behavior) = IMMUTABLE];
 
     // Immutable. Placement.
-    google.ads.googleads.v11.common.PlacementInfo placement = 7 [(google.api.field_behavior) = IMMUTABLE];
+    google.ads.googleads.v26.common.PlacementInfo placement = 7
+        [(google.api.field_behavior) = IMMUTABLE];
 
     // Immutable. Mobile App Category.
-    google.ads.googleads.v11.common.MobileAppCategoryInfo mobile_app_category = 8 [(google.api.field_behavior) = IMMUTABLE];
+    google.ads.googleads.v26.common.MobileAppCategoryInfo mobile_app_category =
+        8 [(google.api.field_behavior) = IMMUTABLE];
 
     // Immutable. Mobile application.
-    google.ads.googleads.v11.common.MobileApplicationInfo mobile_application = 9 [(google.api.field_behavior) = IMMUTABLE];
+    google.ads.googleads.v26.common.MobileApplicationInfo mobile_application = 9
+        [(google.api.field_behavior) = IMMUTABLE];
+
+    // Immutable. Brand.
+    google.ads.googleads.v26.common.BrandInfo brand = 12
+        [(google.api.field_behavior) = IMMUTABLE];
+
+    // Immutable. Webpage.
+    google.ads.googleads.v26.common.WebpageInfo webpage = 13
+        [(google.api.field_behavior) = IMMUTABLE];
+
+    // Immutable. Vertical ads item group rule.
+    google.ads.googleads.v26.common.VerticalAdsItemGroupRuleInfo
+        vertical_ads_item_group_rule = 14
+        [(google.api.field_behavior) = IMMUTABLE];
+
+    // Immutable. Retail Filter.
+    google.ads.googleads.v26.common.RetailFilter retail_filter = 181
+        [(google.api.field_behavior) = IMMUTABLE];
   }
 }

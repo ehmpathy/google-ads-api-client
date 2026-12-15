@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.errors;
+package google.ads.googleads.v26.errors;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Errors";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/errors;errors";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Errors";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/errors;errors";
 option java_multiple_files = true;
 option java_outer_classname = "CampaignErrorProto";
-option java_package = "com.google.ads.googleads.v11.errors";
+option java_package = "com.google.ads.googleads.v26.errors";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Errors";
-option ruby_package = "Google::Ads::GoogleAds::V11::Errors";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Errors";
+option ruby_package = "Google::Ads::GoogleAds::V26::Errors";
 
 // Proto file describing campaign errors.
 
@@ -205,7 +205,217 @@ message CampaignErrorEnum {
     // Category bid list in the local services campaign setting is missing a
     // bid for a category ID that must be present.
     LOCAL_SERVICES_MISSING_CATEGORY_BID = 55;
+
+    // The requested change in status is not supported.
+    INVALID_STATUS_CHANGE = 57;
+
+    // Travel Campaign's travel_account_id does not match any customer links.
+    MISSING_TRAVEL_CUSTOMER_LINK = 58;
+
+    // Travel Campaign's travel_account_id matches an existing customer link
+    // but the customer link is not active.
+    INVALID_TRAVEL_CUSTOMER_LINK = 59;
+
+    // The asset set type is invalid to be set in
+    // excluded_parent_asset_set_types field.
+    INVALID_EXCLUDED_PARENT_ASSET_SET_TYPE = 62;
+
+    // Campaign.hotel_property_asset_set must point to an asset set of type
+    // HOTEL_PROPERTY.
+    ASSET_SET_NOT_A_HOTEL_PROPERTY_ASSET_SET = 63;
+
+    // The hotel property asset set can only be set on Performance Max for
+    // travel goals campaigns.
+    HOTEL_PROPERTY_ASSET_SET_ONLY_FOR_PERFORMANCE_MAX_FOR_TRAVEL_GOALS = 64;
+
+    // Customer's average daily spend is too high to enable this feature.
+    AVERAGE_DAILY_SPEND_TOO_HIGH = 65;
+
+    // Cannot attach the campaign to a deleted campaign group.
+    CANNOT_ATTACH_TO_REMOVED_CAMPAIGN_GROUP = 66;
+
+    // Cannot attach the campaign to this bidding strategy.
+    CANNOT_ATTACH_TO_BIDDING_STRATEGY = 67;
+
+    // A budget with a different period cannot be assigned to the campaign.
+    CANNOT_CHANGE_BUDGET_PERIOD = 68;
+
+    // Customer does not have enough conversions to enable this feature.
+    NOT_ENOUGH_CONVERSIONS = 71;
+
+    // This campaign type can only have one conversion action.
+    CANNOT_SET_MORE_THAN_ONE_CONVERSION_ACTION = 72;
+
+    // The field is not compatible with the budget type.
+    NOT_COMPATIBLE_WITH_BUDGET_TYPE = 73;
+
+    // The feature is incompatible with ConversionActionType.UPLOAD_CLICKS.
+    NOT_COMPATIBLE_WITH_UPLOAD_CLICKS_CONVERSION = 74;
+
+    // App campaign setting app ID must match selective optimization conversion
+    // action app ID.
+    APP_ID_MUST_MATCH_CONVERSION_ACTION_APP_ID = 76;
+
+    // Selective optimization conversion action with Download category is not
+    // allowed.
+    CONVERSION_ACTION_WITH_DOWNLOAD_CATEGORY_NOT_ALLOWED = 77;
+
+    // One software download for selective optimization conversion action is
+    // required for this campaign conversion action.
+    CONVERSION_ACTION_WITH_DOWNLOAD_CATEGORY_REQUIRED = 78;
+
+    // Conversion tracking is not enabled and is required for this feature.
+    CONVERSION_TRACKING_NOT_ENABLED = 79;
+
+    // The field is not compatible with the bidding strategy type.
+    NOT_COMPATIBLE_WITH_BIDDING_STRATEGY_TYPE = 80;
+
+    // Campaign is not compatible with a conversion tracker that has Google
+    // attribution enabled.
+    NOT_COMPATIBLE_WITH_GOOGLE_ATTRIBUTION_CONVERSIONS = 81;
+
+    // Customer level conversion lag is too high.
+    CONVERSION_LAG_TOO_HIGH = 82;
+
+    // The advertiser set as an advertising partner is not an actively linked
+    // advertiser to this customer.
+    NOT_LINKED_ADVERTISING_PARTNER = 83;
+
+    // Invalid number of advertising partner IDs.
+    INVALID_NUMBER_OF_ADVERTISING_PARTNER_IDS = 84;
+
+    // Cannot target the display network without also targeting YouTube.
+    CANNOT_TARGET_DISPLAY_NETWORK_WITHOUT_YOUTUBE = 85;
+
+    // This campaign type cannot be linked to a Comparison Shopping Service
+    // account.
+    CANNOT_LINK_TO_COMPARISON_SHOPPING_SERVICE_ACCOUNT = 86;
+
+    // Standard Shopping campaigns that are linked to a Comparison Shopping
+    // Service account cannot target this network.
+    CANNOT_TARGET_NETWORK_FOR_COMPARISON_SHOPPING_SERVICE_LINKED_ACCOUNTS = 87;
+
+    // Text asset automation settings cannot be modified when there is an
+    // active Performance Max optimization text customization
+    // experiment. End the experiment to modify these settings.
+    CANNOT_MODIFY_TEXT_ASSET_AUTOMATION_WITH_ENABLED_TRIAL = 88;
+
+    // Dynamic text asset cannot be opted out when final URL expansion is opted
+    // in.
+    DYNAMIC_TEXT_ASSET_CANNOT_OPT_OUT_WITH_FINAL_URL_EXPANSION_OPT_IN = 89;
+
+    // Cannot set a campaign level match type.
+    CANNOT_SET_CAMPAIGN_KEYWORD_MATCH_TYPE = 90;
+
+    // The campaign level keyword match type cannot be switched to non-broad
+    // when keyword conversion to broad match is in process.
+    CANNOT_DISABLE_BROAD_MATCH_WHEN_KEYWORD_CONVERSION_IN_PROCESS = 91;
+
+    // The campaign level keyword match type cannot be switched to non-broad
+    // when the campaign has any attached brand list or when a brand hint shared
+    // set is attached to the campaign.
+    CANNOT_DISABLE_BROAD_MATCH_WHEN_TARGETING_BRANDS = 92;
+
+    // Cannot set campaign level keyword match type to BROAD if the campaign is
+    // a base campaign with an associated trial that is currently promoting.
+    CANNOT_ENABLE_BROAD_MATCH_FOR_BASE_CAMPAIGN_WITH_PROMOTING_TRIAL = 93;
+
+    // Cannot set campaign level keyword match type to BROAD if the campaign is
+    // a trial currently promoting.
+    CANNOT_ENABLE_BROAD_MATCH_FOR_PROMOTING_TRIAL_CAMPAIGN = 94;
+
+    // Performance Max campaigns with Brand Guidelines enabled require at least
+    // one business name to be linked as a CampaignAsset. Performance Max
+    // campaigns for online sales with a product feed must meet this requirement
+    // only when there are assets that are linked to the campaign's asset
+    // groups.
+    REQUIRED_BUSINESS_NAME_ASSET_NOT_LINKED = 95;
+
+    // Performance Max campaigns with Brand Guidelines enabled require at least
+    // one square logo to be linked as a CampaignAsset. Performance Max
+    // campaigns for online sales with a product feed must meet this requirement
+    // only when there are assets that are linked to the campaign's asset
+    // groups.
+    REQUIRED_LOGO_ASSET_NOT_LINKED = 96;
+
+    // This campaign does not support brand targeting overrides. Brand targeting
+    // overrides are only supported for Performance Max campaigns that have a
+    // product feed.
+    BRAND_TARGETING_OVERRIDES_NOT_SUPPORTED = 97;
+
+    // Brand Guideline fields can only be set for campaigns that have Brand
+    // Guidelines enabled.
+    BRAND_GUIDELINES_NOT_ENABLED_FOR_CAMPAIGN = 98;
+
+    // When a Brand Guidelines color field is set, both main color and accent
+    // color are required.
+    BRAND_GUIDELINES_MAIN_AND_ACCENT_COLORS_REQUIRED = 99;
+
+    // Brand Guidelines colors must be hex colors matching the regular
+    // expression '#[0-9a-fA-F]{6}', for example '#abc123'
+    BRAND_GUIDELINES_COLOR_INVALID_FORMAT = 100;
+
+    // Brand Guidelines font family must be one of the supported Google Fonts.
+    // See Campaign.brand_guidelines.predefined_font_family for the list of
+    // supported fonts.
+    BRAND_GUIDELINES_UNSUPPORTED_FONT_FAMILY = 101;
+
+    // Brand Guidelines cannot be set for this channel type. Brand Guidelines
+    // supports Performance Max campaigns.
+    BRAND_GUIDELINES_UNSUPPORTED_CHANNEL = 102;
+
+    // Brand Guidelines cannot be enabled for Performance Max for travel goals
+    // campaigns.
+    CANNOT_ENABLE_BRAND_GUIDELINES_FOR_TRAVEL_GOALS = 103;
+
+    // This customer is not allowlisted for enabling Brand Guidelines.
+    CUSTOMER_NOT_ALLOWLISTED_FOR_BRAND_GUIDELINES = 104;
+
+    // Using campaign third-party integration partners that are not set at the
+    // customer level is not allowed.
+    THIRD_PARTY_INTEGRATION_PARTNER_NOT_ALLOWED = 105;
+
+    // Campaign third-party integration partners are not allowed to share cost
+    // if it is not enabled at the customer level.
+    THIRD_PARTY_INTEGRATION_PARTNER_SHARE_COST_NOT_ALLOWED = 106;
+
+    // Each `previous_step_interaction_type` can be used at most once for the
+    // same `previous_step_id`
+    DUPLICATE_INTERACTION_TYPE = 107;
+
+    // Previous step interaction type cannot happen for previous step AdGroup
+    // type. For example, `SKIP` interaction type is not valid for non-skippable
+    // formats.
+    INVALID_INTERACTION_TYPE = 108;
+
+    // Campaign video ads sequence is required for `VIDEO_SEQUENCE` advertising
+    // channel sub type.
+    VIDEO_SEQUENCE_ERROR_SEQUENCE_DEFINITION_REQUIRED = 109;
+
+    // This feature is only available for campaigns with AI Max enabled.
+    AI_MAX_MUST_BE_ENABLED = 110;
+
+    // Duration too long for total budget.
+    DURATION_TOO_LONG_FOR_TOTAL_BUDGET = 111;
+
+    // Campaigns with total budgets must have end date/time specified.
+    END_DATE_TIME_REQUIRED_FOR_TOTAL_BUDGET = 112;
+
+    // Multiple Local Services Performance Max campaigns are not allowed under a
+    // single customer.
+    LOCAL_SERVICES_MULTIPLE_PERFORMANCE_MAX_CAMPAIGNS_NOT_ALLOWED = 113;
+
+    // The Local Services Terms of Service must be accepted before creating or
+    // enabling a Local Services Performance Max campaign.
+    LOCAL_SERVICES_AGREEMENT_REQUIRED = 114;
+
+    // The listing ID provided on the Local Services Performance Max campaign
+    // settings is invalid or not linked to the account as an enabled LOCATION
+    // asset.
+    INVALID_LOCAL_SERVICES_PERFORMANCE_MAX_LISTING_ID = 115;
+
+    // A linked Hotel Center account is required for the hotel property asset
+    // set.
+    HOTEL_PROPERTY_ASSET_SET_HOTEL_CENTER_LINK_REQUIRED = 118;
   }
-
-
 }

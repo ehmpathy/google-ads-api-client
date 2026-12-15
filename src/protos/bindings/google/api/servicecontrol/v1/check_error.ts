@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/servicecontrol/v1/check_error.proto" (package "google.api.servicecontrol.v1", syntax proto3)
 // tslint:disable
 //
-// Copyright 2021 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -73,27 +73,31 @@ export interface CheckError {
  */
 export enum CheckError_Code {
     /**
-     * This is never used in `CheckResponse`.
+     * This is the default value if error code is not explicitly set.
+     * It should not be used directly.
      *
      * @generated from protobuf enum value: ERROR_CODE_UNSPECIFIED = 0;
      */
     ERROR_CODE_UNSPECIFIED = 0,
     /**
      * The consumer's project id, network container, or resource container was
-     * not found. Same as [google.rpc.Code.NOT_FOUND][google.rpc.Code.NOT_FOUND].
+     * not found. Same as
+     * [google.rpc.Code.NOT_FOUND][google.rpc.Code.NOT_FOUND].
      *
      * @generated from protobuf enum value: NOT_FOUND = 5;
      */
     NOT_FOUND = 5,
     /**
      * The consumer doesn't have access to the specified resource.
-     * Same as [google.rpc.Code.PERMISSION_DENIED][google.rpc.Code.PERMISSION_DENIED].
+     * Same as
+     * [google.rpc.Code.PERMISSION_DENIED][google.rpc.Code.PERMISSION_DENIED].
      *
      * @generated from protobuf enum value: PERMISSION_DENIED = 7;
      */
     PERMISSION_DENIED = 7,
     /**
-     * Quota check failed. Same as [google.rpc.Code.RESOURCE_EXHAUSTED][google.rpc.Code.RESOURCE_EXHAUSTED].
+     * Quota check failed. Same as
+     * [google.rpc.Code.RESOURCE_EXHAUSTED][google.rpc.Code.RESOURCE_EXHAUSTED].
      *
      * @generated from protobuf enum value: RESOURCE_EXHAUSTED = 8;
      */

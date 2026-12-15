@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/endpoint.proto" (package "google.api", syntax proto3)
 // tslint:disable
 //
-// Copyright 2015 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -27,21 +27,26 @@ import { reflectionMergePartial } from "@protobuf-ts/runtime";
 import { MESSAGE_TYPE } from "@protobuf-ts/runtime";
 import { MessageType } from "@protobuf-ts/runtime";
 /**
- * `Endpoint` describes a network endpoint of a service that serves a set of
+ * `Endpoint` describes a network address of a service that serves a set of
  * APIs. It is commonly known as a service endpoint. A service may expose
  * any number of service endpoints, and all service endpoints share the same
  * service definition, such as quota limits and monitoring metrics.
  *
- * Example service configuration:
+ * Example:
  *
+ *     type: google.api.Service
  *     name: library-example.googleapis.com
  *     endpoints:
- *       # Below entry makes 'google.example.library.v1.Library'
- *       # API be served from endpoint address library-example.googleapis.com.
- *       # It also allows HTTP OPTIONS calls to be passed to the backend, for
- *       # it to decide whether the subsequent cross-origin request is
- *       # allowed to proceed.
+ *       # Declares network address `https://library-example.googleapis.com`
+ *       # for service `library-example.googleapis.com`. The `https` scheme
+ *       # is implicit for all service endpoints. Other schemes may be
+ *       # supported in the future.
  *     - name: library-example.googleapis.com
+ *       allow_cors: false
+ *     - name: content-staging-library-example.googleapis.com
+ *       # Allows HTTP OPTIONS calls to be passed to the API frontend, for it
+ *       # to decide whether the subsequent cross-origin request is allowed
+ *       # to proceed.
  *       allow_cors: true
  *
  * @generated from protobuf message google.api.Endpoint
@@ -54,16 +59,11 @@ export interface Endpoint {
      */
     name: string;
     /**
-     * Unimplemented. Dot not use.
+     * Aliases for this endpoint, these will be served by the same UrlMap as the
+     * parent endpoint, and will be provisioned in the GCP stack for the Regional
+     * Endpoints.
      *
-     * DEPRECATED: This field is no longer supported. Instead of using aliases,
-     * please specify multiple [google.api.Endpoint][google.api.Endpoint] for each of the intended
-     * aliases.
-     *
-     * Additional names that this endpoint will be hosted on.
-     *
-     * @deprecated
-     * @generated from protobuf field: repeated string aliases = 2 [deprecated = true];
+     * @generated from protobuf field: repeated string aliases = 2;
      */
     aliases: string[];
     /**
@@ -113,7 +113,7 @@ class Endpoint$Type extends MessageType<Endpoint> {
                 case /* string name */ 1:
                     message.name = reader.string();
                     break;
-                case /* repeated string aliases = 2 [deprecated = true];*/ 2:
+                case /* repeated string aliases */ 2:
                     message.aliases.push(reader.string());
                     break;
                 case /* string target */ 101:
@@ -137,7 +137,7 @@ class Endpoint$Type extends MessageType<Endpoint> {
         /* string name = 1; */
         if (message.name !== "")
             writer.tag(1, WireType.LengthDelimited).string(message.name);
-        /* repeated string aliases = 2 [deprecated = true]; */
+        /* repeated string aliases = 2; */
         for (let i = 0; i < message.aliases.length; i++)
             writer.tag(2, WireType.LengthDelimited).string(message.aliases[i]);
         /* string target = 101; */

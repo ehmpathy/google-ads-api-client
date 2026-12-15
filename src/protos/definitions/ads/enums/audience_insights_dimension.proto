@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,22 +14,22 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.enums;
+package google.ads.googleads.v26.enums;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Enums";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/enums;enums";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Enums";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/enums;enums";
 option java_multiple_files = true;
 option java_outer_classname = "AudienceInsightsDimensionProto";
-option java_package = "com.google.ads.googleads.v11.enums";
+option java_package = "com.google.ads.googleads.v26.enums";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Enums";
-option ruby_package = "Google::Ads::GoogleAds::V11::Enums";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Enums";
+option ruby_package = "Google::Ads::GoogleAds::V26::Enums";
 
-// Proto file describing a plannable network.
+// Proto file describing audience insights dimensions.
 
-// Container for enum describing audience insights dimensions.
+// Container for enum describing insights dimensions.
 message AudienceInsightsDimensionEnum {
-  // Possible audience dimensions for use in generating insights.
+  // Possible dimensions for use in generating insights.
   enum AudienceInsightsDimension {
     // Not specified.
     UNSPECIFIED = 0;
@@ -52,9 +52,6 @@ message AudienceInsightsDimensionEnum {
     // A YouTube channel.
     YOUTUBE_CHANNEL = 6;
 
-    // A YouTube Dynamic Lineup.
-    YOUTUBE_DYNAMIC_LINEUP = 7;
-
     // An Affinity UserInterest.
     AFFINITY_USER_INTEREST = 8;
 
@@ -72,7 +69,20 @@ message AudienceInsightsDimensionEnum {
 
     // A gender.
     GENDER = 13;
+
+    // A YouTube video.
+    YOUTUBE_VIDEO = 14;
+
+    // A device type, such as Mobile, Desktop, Tablet, and Connected TV.
+    DEVICE = 15;
+
+    // A YouTube Lineup.
+    YOUTUBE_LINEUP = 16;
+
+    // A User List.
+    USER_LIST = 17;
+
+    // A Life Event UserInterest.
+    LIFE_EVENT_USER_INTEREST = 18;
   }
-
-
 }

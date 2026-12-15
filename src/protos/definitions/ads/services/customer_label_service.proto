@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.services;
+package google.ads.googleads.v26.services;
 
 import "ads/resources/customer_label.proto";
 import "google/api/annotations.proto";
@@ -23,18 +23,22 @@ import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 import "google/rpc/status.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Services";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/services;services";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Services";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/services;services";
 option java_multiple_files = true;
 option java_outer_classname = "CustomerLabelServiceProto";
-option java_package = "com.google.ads.googleads.v11.services";
+option java_package = "com.google.ads.googleads.v26.services";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Services";
-option ruby_package = "Google::Ads::GoogleAds::V11::Services";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Services";
+option ruby_package = "Google::Ads::GoogleAds::V26::Services";
 
 // Proto file describing the Customer Label service.
 
-// Service to manage labels on customers.
+// Service to manage labels on Google Ads customers.
+//
+// This service is commonly used by manager accounts to apply their own labels
+// to their client accounts. The label entity must exist under the manager
+// account.
 service CustomerLabelService {
   option (google.api.default_host) = "googleads.googleapis.com";
   option (google.api.oauth_scopes) = "https://www.googleapis.com/auth/adwords";
@@ -52,22 +56,32 @@ service CustomerLabelService {
   //   [MutateError]()
   //   [QuotaError]()
   //   [RequestError]()
-  rpc MutateCustomerLabels(MutateCustomerLabelsRequest) returns (MutateCustomerLabelsResponse) {
+  rpc MutateCustomerLabels(MutateCustomerLabelsRequest)
+      returns (MutateCustomerLabelsResponse) {
     option (google.api.http) = {
-      post: "/v11/customers/{customer_id=*}/customerLabels:mutate"
+      post: "/v26/customers/{customer_id=*}/customerLabels:mutate"
       body: "*"
     };
     option (google.api.method_signature) = "customer_id,operations";
   }
 }
 
-// Request message for [CustomerLabelService.MutateCustomerLabels][google.ads.googleads.v11.services.CustomerLabelService.MutateCustomerLabels].
+// Request message for
+// [CustomerLabelService.MutateCustomerLabels][google.ads.googleads.v26.services.CustomerLabelService.MutateCustomerLabels].
+//
+// A single `MutateCustomerLabelsRequest` can only modify labels for the single
+// customer account specified in the request. To apply a label to multiple
+// different accounts, separate `MutateCustomerLabelsRequest` calls must be
+// made.
 message MutateCustomerLabelsRequest {
-  // Required. ID of the customer whose customer-label relationships are being modified.
+  // Required. ID of the customer whose customer-label relationships are being
+  // modified.
   string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
 
-  // Required. The list of operations to perform on customer-label relationships.
-  repeated CustomerLabelOperation operations = 2 [(google.api.field_behavior) = REQUIRED];
+  // Required. The list of operations to perform on customer-label
+  // relationships.
+  repeated CustomerLabelOperation operations = 2
+      [(google.api.field_behavior) = REQUIRED];
 
   // If true, successful operations will be carried out and invalid
   // operations will return errors. If false, all operations will be carried
@@ -86,15 +100,15 @@ message CustomerLabelOperation {
   oneof operation {
     // Create operation: No resource name is expected for the new customer-label
     // relationship.
-    google.ads.googleads.v11.resources.CustomerLabel create = 1;
+    google.ads.googleads.v26.resources.CustomerLabel create = 1;
 
     // Remove operation: A resource name for the customer-label relationship
     // being removed, in this format:
     //
     // `customers/{customer_id}/customerLabels/{label_id}`
     string remove = 2 [(google.api.resource_reference) = {
-                         type: "googleads.googleapis.com/CustomerLabel"
-                       }];
+      type: "googleads.googleapis.com/CustomerLabel"
+    }];
   }
 }
 
@@ -114,6 +128,6 @@ message MutateCustomerLabelsResponse {
 message MutateCustomerLabelResult {
   // Returned for successful operations.
   string resource_name = 1 [(google.api.resource_reference) = {
-                              type: "googleads.googleapis.com/CustomerLabel"
-                            }];
+    type: "googleads.googleapis.com/CustomerLabel"
+  }];
 }

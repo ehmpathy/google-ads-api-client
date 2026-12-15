@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.services;
+package google.ads.googleads.v26.services;
 
 import "ads/resources/billing_setup.proto";
 import "google/api/annotations.proto";
@@ -22,14 +22,14 @@ import "google/api/client.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Services";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/services;services";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Services";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/services;services";
 option java_multiple_files = true;
 option java_outer_classname = "BillingSetupServiceProto";
-option java_package = "com.google.ads.googleads.v11.services";
+option java_package = "com.google.ads.googleads.v26.services";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Services";
-option ruby_package = "Google::Ads::GoogleAds::V11::Services";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Services";
+option ruby_package = "Google::Ads::GoogleAds::V26::Services";
 
 // Proto file describing the BillingSetup service.
 
@@ -59,9 +59,10 @@ service BillingSetupService {
   //   [MutateError]()
   //   [QuotaError]()
   //   [RequestError]()
-  rpc MutateBillingSetup(MutateBillingSetupRequest) returns (MutateBillingSetupResponse) {
+  rpc MutateBillingSetup(MutateBillingSetupRequest)
+      returns (MutateBillingSetupResponse) {
     option (google.api.http) = {
-      post: "/v11/customers/{customer_id=*}/billingSetups:mutate"
+      post: "/v26/customers/{customer_id=*}/billingSetups:mutate"
       body: "*"
     };
     option (google.api.method_signature) = "customer_id,operation";
@@ -70,7 +71,8 @@ service BillingSetupService {
 
 // Request message for billing setup mutate operations.
 message MutateBillingSetupRequest {
-  // Required. Id of the customer to apply the billing setup mutate operation to.
+  // Required. Id of the customer to apply the billing setup mutate operation
+  // to.
   string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
 
   // Required. The operation to perform.
@@ -85,15 +87,15 @@ message BillingSetupOperation {
   oneof operation {
     // Creates a billing setup. No resource name is expected for the new billing
     // setup.
-    google.ads.googleads.v11.resources.BillingSetup create = 2;
+    google.ads.googleads.v26.resources.BillingSetup create = 2;
 
     // Resource name of the billing setup to remove. A setup cannot be
     // removed unless it is in a pending state or its scheduled start time is in
     // the future. The resource name looks like
     // `customers/{customer_id}/billingSetups/{billing_id}`.
     string remove = 1 [(google.api.resource_reference) = {
-                         type: "googleads.googleapis.com/BillingSetup"
-                       }];
+      type: "googleads.googleapis.com/BillingSetup"
+    }];
   }
 }
 
@@ -107,6 +109,6 @@ message MutateBillingSetupResponse {
 message MutateBillingSetupResult {
   // Returned for successful operations.
   string resource_name = 1 [(google.api.resource_reference) = {
-                              type: "googleads.googleapis.com/BillingSetup"
-                            }];
+    type: "googleads.googleapis.com/BillingSetup"
+  }];
 }

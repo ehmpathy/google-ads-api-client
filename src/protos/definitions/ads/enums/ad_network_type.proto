@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.enums;
+package google.ads.googleads.v26.enums;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Enums";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/enums;enums";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Enums";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/enums;enums";
 option java_multiple_files = true;
 option java_outer_classname = "AdNetworkTypeProto";
-option java_package = "com.google.ads.googleads.v11.enums";
+option java_package = "com.google.ads.googleads.v26.enums";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Enums";
-option ruby_package = "Google::Ads::GoogleAds::V11::Enums";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Enums";
+option ruby_package = "Google::Ads::GoogleAds::V26::Enums";
 
 // Proto file describing ad network types.
 
@@ -46,15 +46,29 @@ message AdNetworkTypeEnum {
     // Display Network.
     CONTENT = 4;
 
-    // YouTube Search.
-    YOUTUBE_SEARCH = 5;
-
-    // YouTube Videos
-    YOUTUBE_WATCH = 6;
-
     // Cross-network.
     MIXED = 7;
+
+    // YouTube
+    YOUTUBE = 8;
+
+    // Google TV
+    GOOGLE_TV = 9;
+
+    // This network is used for Google Owned channels such as
+    // Discover feed, Gmail, YouTube. Starting with V20, Demand Gen Stats will
+    // be attributed to more granular network types such as GMAIL, DISCOVER,
+    // MAPS, YOUTUBE; this value will only be used for historical
+    // data.
+    GOOGLE_OWNED_CHANNELS = 10;
+
+    // Gmail
+    GMAIL = 11;
+
+    // Discover Feed
+    DISCOVER = 12;
+
+    // Maps
+    MAPS = 13;
   }
-
-
 }

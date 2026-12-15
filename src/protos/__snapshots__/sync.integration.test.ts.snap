@@ -1,0 +1,81 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`sync.sh given: [case1] a constant that is not in the shape sync.sh reads when: [t0] it runs then: it refuses as a constraint, with exit 2, on stderr 1`] = `
+"✋ ConstraintError: could not read GOOGLE_ADS_API_VERSION from src/constants.ts
+   └─ expected a line like: export const GOOGLE_ADS_API_VERSION = 'v26';
+"
+`;
+
+exports[`sync.sh given: [case2] a version that is not on googleapis master when: [t0] it runs then: it refuses as a constraint and lists the versions it found 1`] = `
+"✋ ConstraintError: no protos at googleapis-master/google/ads/googleads/v99
+   └─ versions on googleapis master: v23 v26
+"
+`;
+
+exports[`sync.sh given: [case3] a checkout with no versions on it, and the download skipped when: [t0] it runs then: the refusal says none were found, not an empty list 1`] = `
+"✋ ConstraintError: no protos at googleapis-master/google/ads/googleads/v26
+   └─ versions on googleapis master: none found; the download was skipped
+"
+`;
+
+exports[`sync.sh given: [case4] a download that fails when: [t0] it runs with the download on then: it stops as a malfunction, with exit 1, before it extracts 1`] = `
+"💥 MalfunctionError: could not download the protos repo from google
+   └─ the curl or unzip output above says why; rerun once the network is back
+"
+`;
+
+exports[`sync.sh given: [case5] a download that curl completes but unzip cannot open when: [t0] it runs with the download on then: it stops as a malfunction, with exit 1, before it extracts 1`] = `
+"💥 MalfunctionError: could not download the protos repo from google
+   └─ the curl or unzip output above says why; rerun once the network is back
+"
+`;
+
+exports[`sync.sh given: [case6] a proto that protoc cannot compile when: [t0] it runs then: it stops as a malfunction, with exit 1, and names the proto 1`] = `
+"💥 MalfunctionError: codegen failed on 1 of 1 protos
+   ├─ ads/services/a_service.proto
+   ├─ fix: bump protoc or @protobuf-ts/* (the bound), else halt to the director
+   └─ the tree is half regenerated: restore it with git checkout -- src/protos
+"
+`;
+
+exports[`sync.sh given: [case7] a version on googleapis master and a protoc that succeeds when: [t0] it runs then: it reports each step, in order, and done, with exit 0 1`] = `
+"⏳ starting to sync typescript bindings with published protos schema
+🔖 version: v26 (from src/constants.ts)
+🚚 extracted protos
+🔧 fixed extracted protos
+🏗️  generated typescript bindings for protos
+📦️ exposed typescript bindings in export index
+🎉 done
+"
+`;
+
+exports[`sync.sh given: [case8] a download that succeeds, from a real zip that real unzip opens when: [t0] it runs with the download on then: it reports the download between the version and the extract, and done, with exit 0 1`] = `
+"⏳ starting to sync typescript bindings with published protos schema
+🔖 version: v26 (from src/constants.ts)
+📥 downloaded protos repo
+🚚 extracted protos
+🔧 fixed extracted protos
+🏗️  generated typescript bindings for protos
+📦️ exposed typescript bindings in export index
+🎉 done
+"
+`;
+
+exports[`sync.sh given: [case9] the extract and generate steps skipped by their toggles when: [t0] it runs with SKIP_EXTRACT=true and SKIP_GENERATE=true then: it reports only the steps it ran, and done, with exit 0 1`] = `
+"⏳ starting to sync typescript bindings with published protos schema
+🔖 version: v26 (from src/constants.ts)
+📦️ exposed typescript bindings in export index
+🎉 done
+"
+`;
+
+exports[`sync.sh given: [case10] the next version, set in the constant when: [t0] it runs then: it reads v27 from the one constant and reports it, with exit 0 1`] = `
+"⏳ starting to sync typescript bindings with published protos schema
+🔖 version: v27 (from src/constants.ts)
+🚚 extracted protos
+🔧 fixed extracted protos
+🏗️  generated typescript bindings for protos
+📦️ exposed typescript bindings in export index
+🎉 done
+"
+`;

@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.errors;
+package google.ads.googleads.v26.errors;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Errors";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/errors;errors";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Errors";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/errors;errors";
 option java_multiple_files = true;
 option java_outer_classname = "AuthenticationErrorProto";
-option java_package = "com.google.ads.googleads.v11.errors";
+option java_package = "com.google.ads.googleads.v26.errors";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Errors";
-option ruby_package = "Google::Ads::GoogleAds::V11::Errors";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Errors";
+option ruby_package = "Google::Ads::GoogleAds::V26::Errors";
 
 // Proto file describing authentication errors.
 
@@ -62,7 +62,9 @@ message AuthenticationErrorEnum {
     // Login cookie is required for authentication.
     LOGIN_COOKIE_REQUIRED = 13;
 
-    // User in the cookie is not a valid Ads user.
+    // The Google account that generated the OAuth access
+    // token is not associated with a Google Ads account. Create a new
+    // account, or add the Google account to an existing Google Ads account.
     NOT_ADS_USER = 14;
 
     // OAuth token in the header is not valid.
@@ -83,6 +85,9 @@ message AuthenticationErrorEnum {
     // Login cookie is not valid.
     LOGIN_COOKIE_INVALID = 20;
 
+    // The email address provided is invalid or does not exist.
+    INVALID_EMAIL_ADDRESS = 21;
+
     // User ID in the header is not a valid ID.
     USER_ID_INVALID = 22;
 
@@ -95,7 +100,21 @@ message AuthenticationErrorEnum {
     // To access this Google Ads account, enable Advanced Protection in your
     // Google account at https://landing.google.com/advancedprotection.
     ADVANCED_PROTECTION_NOT_ENROLLED = 24;
+
+    // The Cloud organization associated with the project is not recognized.
+    ORGANIZATION_NOT_RECOGNIZED = 26;
+
+    // The Cloud organization associated with the project is not approved for
+    // prod access.
+    ORGANIZATION_NOT_APPROVED = 27;
+
+    // Deprecated: Developer tokens have been sunset.
+    // The Cloud organization associated with the project is not associated with
+    // the developer token.
+    ORGANIZATION_NOT_ASSOCIATED_WITH_DEVELOPER_TOKEN = 28 [deprecated = true];
+
+    // Deprecated: Developer tokens have been sunset.
+    // The developer token is not valid.
+    DEVELOPER_TOKEN_INVALID = 29 [deprecated = true];
   }
-
-
 }

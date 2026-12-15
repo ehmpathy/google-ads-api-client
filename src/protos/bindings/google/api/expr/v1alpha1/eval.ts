@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/expr/v1alpha1/eval.proto" (package "google.api.expr.v1alpha1", syntax proto3)
 // tslint:disable
 //
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -31,7 +31,7 @@ import { Value } from "./value";
 /**
  * The state of an evaluation.
  *
- * Can represent an inital, partial, or completed state of evaluation.
+ * Can represent an initial, partial, or completed state of evaluation.
  *
  * @generated from protobuf message google.api.expr.v1alpha1.EvalState
  */
@@ -53,13 +53,13 @@ export interface EvalState {
     results: EvalState_Result[];
 }
 /**
- * A single evalution result.
+ * A single evaluation result.
  *
  * @generated from protobuf message google.api.expr.v1alpha1.EvalState.Result
  */
 export interface EvalState_Result {
     /**
-     * The id of the expression this result if for.
+     * The id of the expression this result is for.
      *
      * @generated from protobuf field: int64 expr = 1;
      */
@@ -91,14 +91,14 @@ export interface ExprValue {
     } | {
         oneofKind: "error";
         /**
-         * The set of errors in the critical path of evalution.
+         * The set of errors in the critical path of evaluation.
          *
          * Only errors in the critical path are included. For example,
          * `(<error1> || true) && <error2>` will only result in `<error2>`,
          * while `<error1> || <error2>` will result in both `<error1>` and
          * `<error2>`.
          *
-         * Errors cause by the presence of other errors are not included in the
+         * Errors caused by the presence of other errors are not included in the
          * set. For example `<error1>.foo`, `foo(<error1>)`, and `<error1> + 1` will
          * only result in `<error1>`.
          *
@@ -128,13 +128,13 @@ export interface ExprValue {
          *     foo(<unknown[1]>) -> <unknown[1]>
          *     <unknown[1]> + <unknown[2]> -> <unknown[1]> or <unknown[2[>
          *
-         * Unknown takes precidence over Error in cases where a `Value` can short
+         * Unknown takes precedence over Error in cases where a `Value` can short
          * circuit the result:
          *
          *     <error> || <unknown> -> <unknown>
          *     <error> && <unknown> -> <unknown>
          *
-         * Errors take precidence in all other cases:
+         * Errors take precedence in all other cases:
          *
          *     <unknown> + <error> -> <error>
          *     foo(<unknown>, <error>) -> <error>

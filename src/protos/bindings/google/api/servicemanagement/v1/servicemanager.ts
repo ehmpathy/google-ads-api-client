@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/servicemanagement/v1/servicemanager.proto" (package "google.api.servicemanagement.v1", syntax proto3)
 // tslint:disable
 //
-// Copyright 2022 Google LLC
+// Copyright 2025 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -49,7 +49,7 @@ export interface ListServicesRequest {
     producerProjectId: string;
     /**
      * The max number of items to include in the response list. Page size is 50
-     * if not specified. Maximum value is 100.
+     * if not specified. Maximum value is 500.
      *
      * @generated from protobuf field: int32 page_size = 5;
      */
@@ -127,8 +127,8 @@ export interface CreateServiceRequest {
 export interface DeleteServiceRequest {
     /**
      * Required. The name of the service.  See the
-     * [overview](https://cloud.google.com/service-infrastructure/docs/overview) for naming requirements.  For
-     * example: `example.googleapis.com`.
+     * [overview](https://cloud.google.com/service-management/overview) for naming
+     * requirements.  For example: `example.googleapis.com`.
      *
      * @generated from protobuf field: string service_name = 1;
      */
@@ -142,8 +142,8 @@ export interface DeleteServiceRequest {
 export interface UndeleteServiceRequest {
     /**
      * Required. The name of the service. See the
-     * [overview](https://cloud.google.com/service-infrastructure/docs/overview) for naming requirements. For
-     * example: `example.googleapis.com`.
+     * [overview](https://cloud.google.com/service-management/overview) for naming
+     * requirements. For example: `example.googleapis.com`.
      *
      * @generated from protobuf field: string service_name = 1;
      */
@@ -170,8 +170,8 @@ export interface UndeleteServiceResponse {
 export interface GetServiceConfigRequest {
     /**
      * Required. The name of the service.  See the
-     * [overview](https://cloud.google.com/service-infrastructure/docs/overview) for naming requirements.  For
-     * example: `example.googleapis.com`.
+     * [overview](https://cloud.google.com/service-management/overview) for naming
+     * requirements.  For example: `example.googleapis.com`.
      *
      * @generated from protobuf field: string service_name = 1;
      */
@@ -221,8 +221,8 @@ export enum GetServiceConfigRequest_ConfigView {
 export interface ListServiceConfigsRequest {
     /**
      * Required. The name of the service.  See the
-     * [overview](https://cloud.google.com/service-infrastructure/docs/overview) for naming requirements.  For
-     * example: `example.googleapis.com`.
+     * [overview](https://cloud.google.com/service-management/overview) for naming
+     * requirements.  For example: `example.googleapis.com`.
      *
      * @generated from protobuf field: string service_name = 1;
      */
@@ -268,8 +268,8 @@ export interface ListServiceConfigsResponse {
 export interface CreateServiceConfigRequest {
     /**
      * Required. The name of the service.  See the
-     * [overview](https://cloud.google.com/service-infrastructure/docs/overview) for naming requirements.  For
-     * example: `example.googleapis.com`.
+     * [overview](https://cloud.google.com/service-management/overview) for naming
+     * requirements.  For example: `example.googleapis.com`.
      *
      * @generated from protobuf field: string service_name = 1;
      */
@@ -289,8 +289,8 @@ export interface CreateServiceConfigRequest {
 export interface SubmitConfigSourceRequest {
     /**
      * Required. The name of the service.  See the
-     * [overview](https://cloud.google.com/service-infrastructure/docs/overview) for naming requirements.  For
-     * example: `example.googleapis.com`.
+     * [overview](https://cloud.google.com/service-management/overview) for naming
+     * requirements.  For example: `example.googleapis.com`.
      *
      * @generated from protobuf field: string service_name = 1;
      */
@@ -324,6 +324,7 @@ export interface SubmitConfigSourceResponse {
     serviceConfig?: Service;
 }
 /**
+ *
  * Request message for 'CreateServiceRollout'
  *
  * @generated from protobuf message google.api.servicemanagement.v1.CreateServiceRolloutRequest
@@ -331,8 +332,8 @@ export interface SubmitConfigSourceResponse {
 export interface CreateServiceRolloutRequest {
     /**
      * Required. The name of the service.  See the
-     * [overview](https://cloud.google.com/service-infrastructure/docs/overview) for naming requirements.  For
-     * example: `example.googleapis.com`.
+     * [overview](https://cloud.google.com/service-management/overview) for naming
+     * requirements.  For example: `example.googleapis.com`.
      *
      * @generated from protobuf field: string service_name = 1;
      */
@@ -352,8 +353,8 @@ export interface CreateServiceRolloutRequest {
 export interface ListServiceRolloutsRequest {
     /**
      * Required. The name of the service.  See the
-     * [overview](https://cloud.google.com/service-infrastructure/docs/overview) for naming requirements.  For
-     * example: `example.googleapis.com`.
+     * [overview](https://cloud.google.com/service-management/overview) for naming
+     * requirements.  For example: `example.googleapis.com`.
      *
      * @generated from protobuf field: string service_name = 1;
      */
@@ -374,12 +375,14 @@ export interface ListServiceRolloutsRequest {
     /**
      * Required. Use `filter` to return subset of rollouts.
      * The following filters are supported:
-     *   -- To limit the results to only those in
-     *      status (google.api.servicemanagement.v1.RolloutStatus) 'SUCCESS',
-     *      use filter='status=SUCCESS'
-     *   -- To limit the results to those in
-     *      status (google.api.servicemanagement.v1.RolloutStatus) 'CANCELLED'
-     *      or 'FAILED', use filter='status=CANCELLED OR status=FAILED'
+     *
+     *  -- By [status]
+     *  [google.api.servicemanagement.v1.Rollout.RolloutStatus]. For example,
+     *  `filter='status=SUCCESS'`
+     *
+     *  -- By [strategy]
+     *  [google.api.servicemanagement.v1.Rollout.strategy]. For example,
+     *  `filter='strategy=TrafficPercentStrategy'`
      *
      * @generated from protobuf field: string filter = 4;
      */
@@ -412,8 +415,8 @@ export interface ListServiceRolloutsResponse {
 export interface GetServiceRolloutRequest {
     /**
      * Required. The name of the service.  See the
-     * [overview](https://cloud.google.com/service-infrastructure/docs/overview) for naming requirements.  For
-     * example: `example.googleapis.com`.
+     * [overview](https://cloud.google.com/service-management/overview) for naming
+     * requirements.  For example: `example.googleapis.com`.
      *
      * @generated from protobuf field: string service_name = 1;
      */
@@ -424,6 +427,13 @@ export interface GetServiceRolloutRequest {
      * @generated from protobuf field: string rollout_id = 2;
      */
     rolloutId: string;
+}
+/**
+ * Operation payload for EnableService method.
+ *
+ * @generated from protobuf message google.api.servicemanagement.v1.EnableServiceResponse
+ */
+export interface EnableServiceResponse {
 }
 /**
  * Request message for GenerateConfigReport method.
@@ -1411,6 +1421,32 @@ class GetServiceRolloutRequest$Type extends MessageType<GetServiceRolloutRequest
  * @generated MessageType for protobuf message google.api.servicemanagement.v1.GetServiceRolloutRequest
  */
 export const GetServiceRolloutRequest = new GetServiceRolloutRequest$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class EnableServiceResponse$Type extends MessageType<EnableServiceResponse> {
+    constructor() {
+        super("google.api.servicemanagement.v1.EnableServiceResponse", []);
+    }
+    create(value?: PartialMessage<EnableServiceResponse>): EnableServiceResponse {
+        const message = {};
+        globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
+        if (value !== undefined)
+            reflectionMergePartial<EnableServiceResponse>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: EnableServiceResponse): EnableServiceResponse {
+        return target ?? this.create();
+    }
+    internalBinaryWrite(message: EnableServiceResponse, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message google.api.servicemanagement.v1.EnableServiceResponse
+ */
+export const EnableServiceResponse = new EnableServiceResponse$Type();
 // @generated message type with reflection information, may provide speed optimized methods
 class GenerateConfigReportRequest$Type extends MessageType<GenerateConfigReportRequest> {
     constructor() {

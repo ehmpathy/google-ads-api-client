@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,19 +14,19 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "DomainCategoryProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the Domain Category resource.
 
@@ -59,32 +59,36 @@ message DomainCategory {
     }
   ];
 
-  // Output only. Recommended category for the website domain, for example, if you have a
-  // website about electronics, the categories could be "cameras",
+  // Output only. Recommended category for the website domain, for example, if
+  // you have a website about electronics, the categories could be "cameras",
   // "televisions", etc.
   optional string category = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. The language code specifying the language of the website, for example, "en"
-  // for English. The language can be specified in the DynamicSearchAdsSetting
-  // required for dynamic search ads. This is the language of the pages from
-  // your website that you want Google Ads to find, create ads for,
-  // and match searches with.
-  optional string language_code = 12 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Output only. The language code specifying the language of the website, for
+  // example, "en" for English. The language can be specified in the
+  // DynamicSearchAdsSetting required for dynamic search ads. This is the
+  // language of the pages from your website that you want Google Ads to find,
+  // create ads for, and match searches with.
+  optional string language_code = 12
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. The domain for the website. The domain can be specified in the
   // DynamicSearchAdsSetting required for dynamic search ads.
   optional string domain = 13 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. Fraction of pages on your site that this category matches.
-  optional double coverage_fraction = 14 [(google.api.field_behavior) = OUTPUT_ONLY];
+  optional double coverage_fraction = 14
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. The position of this category in the set of categories. Lower numbers
-  // indicate a better match for the domain. null indicates not recommended.
+  // Output only. The position of this category in the set of categories. Lower
+  // numbers indicate a better match for the domain. null indicates not
+  // recommended.
   optional int64 category_rank = 15 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. Indicates whether this category has sub-categories.
   optional bool has_children = 16 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. The recommended cost per click for the category.
-  optional int64 recommended_cpc_bid_micros = 17 [(google.api.field_behavior) = OUTPUT_ONLY];
+  optional int64 recommended_cpc_bid_micros = 17
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 }

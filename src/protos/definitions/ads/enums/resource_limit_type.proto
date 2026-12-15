@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.enums;
+package google.ads.googleads.v26.enums;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Enums";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/enums;enums";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Enums";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/enums;enums";
 option java_multiple_files = true;
 option java_outer_classname = "ResourceLimitTypeProto";
-option java_package = "com.google.ads.googleads.v11.enums";
+option java_package = "com.google.ads.googleads.v26.enums";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Enums";
-option ruby_package = "Google::Ads::GoogleAds::V11::Enums";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Enums";
+option ruby_package = "Google::Ads::GoogleAds::V26::Enums";
 
 // Container for enum describing possible resource limit types.
 message ResourceLimitTypeEnum {
@@ -300,13 +300,20 @@ message ResourceLimitTypeEnum {
     // Number of ENABLED price AdGroupAssets per ad group.
     PRICE_AD_GROUP_ASSETS_PER_AD_GROUP = 156;
 
-    // Number of ENABLED page feed asset sets per customer.
+    // Number of ENABLED ad image CampaignAssets per campaign.
+    AD_IMAGE_CAMPAIGN_ASSETS_PER_CAMPAIGN = 175;
+
+    // Number of ENABLED ad image AdGroupAssets per ad group.
+    AD_IMAGE_AD_GROUP_ASSETS_PER_AD_GROUP = 176;
+
+    // Number of ENABLED page URL inclusion sets per customer.
     PAGE_FEED_ASSET_SETS_PER_CUSTOMER = 157;
 
     // Number of ENABLED dynamic education feed asset sets per customer.
     DYNAMIC_EDUCATION_FEED_ASSET_SETS_PER_CUSTOMER = 158;
 
-    // Number of ENABLED assets per page feed asset set.
+    // Number of ENABLED assets per page URL inclusion set (formerly page feed
+    // asset set).
     ASSETS_PER_PAGE_FEED_ASSET_SET = 159;
 
     // Number of ENABLED assets per dynamic education asset set.
@@ -354,6 +361,12 @@ message ResourceLimitTypeEnum {
 
     // Number of ENABLED assets per dynamic jobs asset set.
     ASSETS_PER_DYNAMIC_JOBS_ASSET_SET = 174;
+
+    // Number of ENABLED business name CampaignAssets per campaign.
+    BUSINESS_NAME_CAMPAIGN_ASSETS_PER_CAMPAIGN = 179;
+
+    // Number of ENABLED business logo CampaignAssets per campaign.
+    BUSINESS_LOGO_CAMPAIGN_ASSETS_PER_CAMPAIGN = 180;
 
     // Number of versions per ad.
     VERSIONS_PER_AD = 82;
@@ -455,7 +468,48 @@ message ResourceLimitTypeEnum {
 
     // Number of hotel check-in date range bid modifiers per ad agroup.
     HOTEL_CHECK_IN_DATE_RANGE_BID_MODIFIERS_PER_AD_GROUP = 132;
+
+    // Number of shared sets of type ACCOUNT_LEVEL_NEGATIVE_KEYWORDS per
+    // account.
+    SHARED_SETS_PER_ACCOUNT_FOR_ACCOUNT_LEVEL_NEGATIVE_KEYWORDS = 177;
+
+    // Number of keywords per ACCOUNT_LEVEL_NEGATIVE_KEYWORDS shared set.
+    ACCOUNT_LEVEL_NEGATIVE_KEYWORDS_PER_SHARED_SET = 178;
+
+    // Maximum number of asset per hotel property asset set.
+    ENABLED_ASSET_PER_HOTEL_PROPERTY_ASSET_SET = 181;
+
+    // Maximum number of enabled hotel property assets per asset group.
+    ENABLED_HOTEL_PROPERTY_ASSET_LINKS_PER_ASSET_GROUP = 182;
+
+    // Number of criteria per brand shared set.
+    BRANDS_PER_SHARED_SET = 183;
+
+    // Number of active brand list criteria per campaign.
+    ENABLED_BRAND_LIST_CRITERIA_PER_CAMPAIGN = 184;
+
+    // Maximum number of shared sets of brand type for an account.
+    SHARED_SETS_PER_ACCOUNT_FOR_BRAND = 185;
+
+    // Maximum number of lookalike lists per customer.
+    LOOKALIKE_USER_LISTS_PER_CUSTOMER = 186;
+
+    // Total number of enabled IMAGE CampaignAssets with LOGO and LANDSCAPE_LOGO
+    // field types per campaign.
+    LOGO_CAMPAIGN_ASSETS_PER_CAMPAIGN = 187;
+
+    // Maximum number of active business message asset links at customer level.
+    BUSINESS_MESSAGE_ASSET_LINKS_PER_CUSTOMER = 188;
+
+    // Maximum number of active WhatsApp business message asset links at
+    // campaign level.
+    WHATSAPP_BUSINESS_MESSAGE_ASSET_LINKS_PER_CAMPAIGN = 189;
+
+    // Maximum number of active WhatsApp business message asset links at ad
+    // group level.
+    WHATSAPP_BUSINESS_MESSAGE_ASSET_LINKS_PER_AD_GROUP = 190;
+
+    // Number of ENABLED brand list criteria per ad group.
+    BRAND_LIST_CRITERIA_PER_AD_GROUP = 193;
   }
-
-
 }

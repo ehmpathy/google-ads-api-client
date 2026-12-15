@@ -1,6 +1,6 @@
 {
   "name": "google-ads-api-client",
-  "version": "1.1.3",
+  "version": "2.0.0",
   "description": "A friendly and exhaustive client to the google-ads-api, code generated directly from google's published protobuf schema.",
   "author": "UladKasach @uladkasach",
   "license": "MIT",
@@ -18,7 +18,7 @@
   "bugs": "https://github.com/ehmpathy/google-ads-api-client/issues",
   "main": "dist/index.js",
   "engines": {
-    "node": ">=8.0.0"
+    "node": ">=12"
   },
   "files": [
     "/dist"
@@ -31,8 +31,9 @@
     "test:format": "prettier --parser typescript --check 'src/**/*.ts' --config ./prettier.config.js",
     "test:lint": "eslint -c ./.eslintrc.js src/**/*.ts",
     "test:unit": "jest --forceExit --verbose --passWithNoTests",
+    "test:hermetic": "jest -c ./jest.integration.config.js --forceExit --verbose --testPathIgnorePatterns '/node_modules/' '/dist/' 'src/index.integration'",
     "test:integration": "jest -c ./jest.integration.config.js --forceExit --verbose --passWithNoTests",
-    "test": "npm run test:types && npm run test:lint && npm run test:unit",
+    "test": "npm run test:types && npm run test:lint && npm run test:unit && npm run test:hermetic",
     "prepublish": "npm run build",
     "preversion": "npm run prepublish && npm run test",
     "postversion": "git push origin HEAD --tags --no-verify"
@@ -57,8 +58,14 @@
     "husky": "1.3.1",
     "jest": "27.0.6",
     "prettier": "2.0.4",
-    "ts-jest": "27.0.4",
-    "typescript": "4.4.3",
+    "rhachet": "^1.55.2",
+    "rhachet-brains-openrouter": "0.2.0",
+    "rhachet-roles-bhrain": "^0.45.0",
+    "rhachet-roles-bhuild": "^0.26.0",
+    "rhachet-roles-ehmpathy": "^1.46.1",
+    "test-fns": "1.17.1",
+    "ts-jest": "27.0.5",
+    "typescript": "4.9.5",
     "uuid": "3.3.3"
   },
   "dependencies": {

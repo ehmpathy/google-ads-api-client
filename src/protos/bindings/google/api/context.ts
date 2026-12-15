@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/context.proto" (package "google.api", syntax proto3)
 // tslint:disable
 //
-// Copyright 2015 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -86,19 +86,22 @@ export interface ContextRule {
     /**
      * Selects the methods to which this rule applies.
      *
-     * Refer to [selector][google.api.DocumentationRule.selector] for syntax details.
+     * Refer to [selector][google.api.DocumentationRule.selector] for syntax
+     * details.
      *
      * @generated from protobuf field: string selector = 1;
      */
     selector: string;
     /**
-     * A list of full type names of requested contexts.
+     * A list of full type names of requested contexts, only the requested context
+     * will be made available to the backend.
      *
      * @generated from protobuf field: repeated string requested = 2;
      */
     requested: string[];
     /**
-     * A list of full type names of provided contexts.
+     * A list of full type names of provided contexts. It is used to support
+     * propagating HTTP headers and ETags from the response extension.
      *
      * @generated from protobuf field: repeated string provided = 3;
      */

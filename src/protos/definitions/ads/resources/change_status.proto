@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,21 +14,21 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/enums/change_status_operation.proto";
 import "ads/enums/change_status_resource_type.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "ChangeStatusProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the Change Status resource.
 
@@ -51,13 +51,17 @@ message ChangeStatus {
     }
   ];
 
-  // Output only. Time at which the most recent change has occurred on this resource.
-  optional string last_change_date_time = 24 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Output only. Time at which the most recent change has occurred on this
+  // resource.
+  optional string last_change_date_time = 24
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. Represents the type of the changed resource. This dictates what fields
-  // will be set. For example, for AD_GROUP, campaign and ad_group fields will
-  // be set.
-  google.ads.googleads.v11.enums.ChangeStatusResourceTypeEnum.ChangeStatusResourceType resource_type = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Output only. Represents the type of the changed resource. This dictates
+  // what fields will be set. For example, for AD_GROUP, campaign and ad_group
+  // fields will be set.
+  google.ads.googleads.v26.enums.ChangeStatusResourceTypeEnum
+      .ChangeStatusResourceType resource_type = 4
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. The Campaign affected by this change.
   optional string campaign = 17 [
@@ -76,7 +80,8 @@ message ChangeStatus {
   ];
 
   // Output only. Represents the status of the changed resource.
-  google.ads.googleads.v11.enums.ChangeStatusOperationEnum.ChangeStatusOperation resource_status = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.ads.googleads.v26.enums.ChangeStatusOperationEnum.ChangeStatusOperation
+      resource_status = 8 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. The AdGroupAd affected by this change.
   optional string ad_group_ad = 25 [
@@ -99,38 +104,6 @@ message ChangeStatus {
     (google.api.field_behavior) = OUTPUT_ONLY,
     (google.api.resource_reference) = {
       type: "googleads.googleapis.com/CampaignCriterion"
-    }
-  ];
-
-  // Output only. The Feed affected by this change.
-  optional string feed = 28 [
-    (google.api.field_behavior) = OUTPUT_ONLY,
-    (google.api.resource_reference) = {
-      type: "googleads.googleapis.com/Feed"
-    }
-  ];
-
-  // Output only. The FeedItem affected by this change.
-  optional string feed_item = 29 [
-    (google.api.field_behavior) = OUTPUT_ONLY,
-    (google.api.resource_reference) = {
-      type: "googleads.googleapis.com/FeedItem"
-    }
-  ];
-
-  // Output only. The AdGroupFeed affected by this change.
-  optional string ad_group_feed = 30 [
-    (google.api.field_behavior) = OUTPUT_ONLY,
-    (google.api.resource_reference) = {
-      type: "googleads.googleapis.com/AdGroupFeed"
-    }
-  ];
-
-  // Output only. The CampaignFeed affected by this change.
-  optional string campaign_feed = 31 [
-    (google.api.field_behavior) = OUTPUT_ONLY,
-    (google.api.resource_reference) = {
-      type: "googleads.googleapis.com/CampaignFeed"
     }
   ];
 
@@ -161,9 +134,7 @@ message ChangeStatus {
   // Output only. The Asset affected by this change.
   string asset = 35 [
     (google.api.field_behavior) = OUTPUT_ONLY,
-    (google.api.resource_reference) = {
-      type: "googleads.googleapis.com/Asset"
-    }
+    (google.api.resource_reference) = { type: "googleads.googleapis.com/Asset" }
   ];
 
   // Output only. The CustomerAsset affected by this change.
@@ -187,6 +158,46 @@ message ChangeStatus {
     (google.api.field_behavior) = OUTPUT_ONLY,
     (google.api.resource_reference) = {
       type: "googleads.googleapis.com/AdGroupAsset"
+    }
+  ];
+
+  // Output only. The CombinedAudience affected by this change.
+  string combined_audience = 40 [
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    (google.api.resource_reference) = {
+      type: "googleads.googleapis.com/CombinedAudience"
+    }
+  ];
+
+  // Output only. The AssetGroup affected by this change.
+  string asset_group = 41 [
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    (google.api.resource_reference) = {
+      type: "googleads.googleapis.com/AssetGroup"
+    }
+  ];
+
+  // Output only. The AssetSet affected by this change.
+  string asset_set = 43 [
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    (google.api.resource_reference) = {
+      type: "googleads.googleapis.com/AssetSet"
+    }
+  ];
+
+  // Output only. The CampaignBudget affected by this change.
+  string campaign_budget = 42 [
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    (google.api.resource_reference) = {
+      type: "googleads.googleapis.com/CampaignBudget"
+    }
+  ];
+
+  // Output only. The CampaignAssetSet affected by this change.
+  string campaign_asset_set = 44 [
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    (google.api.resource_reference) = {
+      type: "googleads.googleapis.com/CampaignAssetSet"
     }
   ];
 }

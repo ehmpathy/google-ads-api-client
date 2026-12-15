@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,20 +14,21 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.common;
+package google.ads.googleads.v26.common;
 
 import "ads/enums/gender_type.proto";
 import "ads/enums/income_range_type.proto";
 import "ads/enums/parental_status_type.proto";
+import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Common";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/common;common";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Common";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/common;common";
 option java_multiple_files = true;
 option java_outer_classname = "AudiencesProto";
-option java_package = "com.google.ads.googleads.v11.common";
+option java_package = "com.google.ads.googleads.v26.common";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Common";
-option ruby_package = "Google::Ads::GoogleAds::V11::Common";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Common";
+option ruby_package = "Google::Ads::GoogleAds::V26::Common";
 
 // Positive dimension specifying user's audience.
 message AudienceDimension {
@@ -90,7 +91,7 @@ message AgeSegment {
 // Dimension specifying users by their gender.
 message GenderDimension {
   // Included gender demographic segments.
-  repeated google.ads.googleads.v11.enums.GenderTypeEnum.GenderType genders = 1;
+  repeated google.ads.googleads.v26.enums.GenderTypeEnum.GenderType genders = 1;
 
   // Include users whose gender is not determined.
   optional bool include_undetermined = 2;
@@ -99,7 +100,8 @@ message GenderDimension {
 // Dimension specifying users by their household income.
 message HouseholdIncomeDimension {
   // Included household income demographic segments.
-  repeated google.ads.googleads.v11.enums.IncomeRangeTypeEnum.IncomeRangeType income_ranges = 1;
+  repeated google.ads.googleads.v26.enums.IncomeRangeTypeEnum.IncomeRangeType
+      income_ranges = 1;
 
   // Include users whose household income is not determined.
   optional bool include_undetermined = 2;
@@ -108,7 +110,9 @@ message HouseholdIncomeDimension {
 // Dimension specifying users by their parental status.
 message ParentalStatusDimension {
   // Included parental status demographic segments.
-  repeated google.ads.googleads.v11.enums.ParentalStatusTypeEnum.ParentalStatusType parental_statuses = 1;
+  repeated
+      google.ads.googleads.v26.enums.ParentalStatusTypeEnum.ParentalStatusType
+          parental_statuses = 1;
 
   // Include users whose parental status is undetermined.
   optional bool include_undetermined = 2;
@@ -157,13 +161,17 @@ message UserInterestSegment {
 // Live event segment.
 message LifeEventSegment {
   // The life event resource.
-  optional string life_event = 1;
+  optional string life_event = 1 [(google.api.resource_reference) = {
+    type: "googleads.googleapis.com/LifeEvent"
+  }];
 }
 
 // Detailed demographic segment.
 message DetailedDemographicSegment {
   // The detailed demographic resource.
-  optional string detailed_demographic = 1;
+  optional string detailed_demographic = 1 [(google.api.resource_reference) = {
+    type: "googleads.googleapis.com/DetailedDemographic"
+  }];
 }
 
 // Custom audience segment.

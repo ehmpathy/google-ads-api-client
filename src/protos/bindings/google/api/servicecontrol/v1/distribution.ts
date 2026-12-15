@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/servicecontrol/v1/distribution.proto" (package "google.api.servicecontrol.v1", syntax proto3)
 // tslint:disable
 //
-// Copyright 2021 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -81,7 +81,7 @@ export interface Distribution {
      * The buckets are defined below in `bucket_option`. There are N buckets.
      * `bucket_counts[0]` is the number of samples in the underflow bucket.
      * `bucket_counts[1]` to `bucket_counts[N-1]` are the numbers of samples
-     * in each of the finite buckets. And `bucket_counts[N] is the number
+     * in each of the finite buckets. And `bucket_counts[N]` is the number
      * of samples in the overflow bucket. See the comments of `bucket_option`
      * below for more details.
      *

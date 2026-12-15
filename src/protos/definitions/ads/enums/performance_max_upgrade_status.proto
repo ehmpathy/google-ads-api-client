@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.enums;
+package google.ads.googleads.v26.enums;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Enums";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/enums;enums";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Enums";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/enums;enums";
 option java_multiple_files = true;
 option java_outer_classname = "PerformanceMaxUpgradeStatusProto";
-option java_package = "com.google.ads.googleads.v11.enums";
+option java_package = "com.google.ads.googleads.v26.enums";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Enums";
-option ruby_package = "Google::Ads::GoogleAds::V11::Enums";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Enums";
+option ruby_package = "Google::Ads::GoogleAds::V26::Enums";
 
 // Proto file describing advertising channel types
 
@@ -37,9 +37,6 @@ message PerformanceMaxUpgradeStatusEnum {
     // Used for return value only. Represents value unknown in this version.
     UNKNOWN = 1;
 
-    // The campaign is eligible for upgrade to a Performance Max campaign.
-    UPGRADE_ELIBIGLE = 2;
-
     // The upgrade to a Performance Max campaign is in progress.
     UPGRADE_IN_PROGRESS = 3;
 
@@ -49,7 +46,8 @@ message PerformanceMaxUpgradeStatusEnum {
     // The upgrade to a Performance Max campaign failed.
     // The campaign will still serve as it was before upgrade was attempted.
     UPGRADE_FAILED = 5;
+
+    // The campaign is eligible for upgrade to a Performance Max campaign.
+    UPGRADE_ELIGIBLE = 6;
   }
-
-
 }

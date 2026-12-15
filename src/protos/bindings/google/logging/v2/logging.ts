@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/logging/v2/logging.proto" (package "google.logging.v2", syntax proto3)
 // tslint:disable
 //
-// Copyright 2022 Google LLC
+// Copyright 2025 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -140,11 +140,13 @@ export interface WriteLogEntriesRequest {
      */
     entries: LogEntry[];
     /**
-     * Optional. Whether valid entries should be written even if some other
-     * entries fail due to INVALID_ARGUMENT or PERMISSION_DENIED errors. If any
-     * entry is not written, then the response status is the error associated
-     * with one of the failed entries and the response includes error details
-     * keyed by the entries' zero-based index in the `entries.write` method.
+     * Optional. Whether a batch's valid entries should be written even if some
+     * other entry failed due to a permanent error such as INVALID_ARGUMENT or
+     * PERMISSION_DENIED. If any entry failed, then the response status is the
+     * response status of one of the failed entries. The response will include
+     * error details in `WriteLogEntriesPartialErrors.log_entry_errors` keyed by
+     * the entries' zero-based index in the `entries`. Failed requests for which
+     * no entries are written will not include per-entry errors.
      *
      * @generated from protobuf field: bool partial_success = 5;
      */
@@ -208,18 +210,17 @@ export interface ListLogEntriesRequest {
      *  * `folders/[FOLDER_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/views/[VIEW_ID]`
      *
      * Projects listed in the `project_ids` field are added to this list.
+     * A maximum of 100 resources may be specified in a single request.
      *
      * @generated from protobuf field: repeated string resource_names = 8;
      */
     resourceNames: string[];
     /**
-     * Optional. A filter that chooses which log entries to return.  See [Advanced
-     * Logs Queries](https://cloud.google.com/logging/docs/view/advanced-queries).
-     * Only log entries that match the filter are returned.  An empty filter
-     * matches all log entries in the resources listed in `resource_names`.
+     * Optional. Only log entries that match the filter are returned.  An empty
+     * filter matches all log entries in the resources listed in `resource_names`.
      * Referencing a parent resource that is not listed in `resource_names` will
-     * cause the filter to return no results. The maximum length of the filter is
-     * 20000 characters.
+     * cause the filter to return no results. The maximum length of a filter is
+     * 20,000 characters.
      *
      * @generated from protobuf field: string filter = 2;
      */
@@ -236,10 +237,10 @@ export interface ListLogEntriesRequest {
      */
     orderBy: string;
     /**
-     * Optional. The maximum number of results to return from this request. Default is 50.
-     * If the value is negative or exceeds 1000, the request is rejected. The
-     * presence of `next_page_token` in the response indicates that more results
-     * might be available.
+     * Optional. The maximum number of results to return from this request.
+     * Default is 50. If the value is negative or exceeds 1000, the request is
+     * rejected. The presence of `next_page_token` in the response indicates that
+     * more results might be available.
      *
      * @generated from protobuf field: int32 page_size = 4;
      */
@@ -336,7 +337,7 @@ export interface ListMonitoredResourceDescriptorsResponse {
  */
 export interface ListLogsRequest {
     /**
-     * Required. The resource name that owns the logs:
+     * Required. The resource name to list logs for:
      *
      * *  `projects/[PROJECT_ID]`
      * *  `organizations/[ORGANIZATION_ID]`
@@ -346,6 +347,26 @@ export interface ListLogsRequest {
      * @generated from protobuf field: string parent = 1;
      */
     parent: string;
+    /**
+     * Optional. List of resource names to list logs for:
+     *
+     *  * `projects/[PROJECT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/views/[VIEW_ID]`
+     *  * `organizations/[ORGANIZATION_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/views/[VIEW_ID]`
+     *  * `billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/views/[VIEW_ID]`
+     *  * `folders/[FOLDER_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/views/[VIEW_ID]`
+     *
+     * To support legacy queries, it could also be:
+     *
+     * *  `projects/[PROJECT_ID]`
+     * *  `organizations/[ORGANIZATION_ID]`
+     * *  `billingAccounts/[BILLING_ACCOUNT_ID]`
+     * *  `folders/[FOLDER_ID]`
+     *
+     * The resource name in the `parent` field is added to this list.
+     *
+     * @generated from protobuf field: repeated string resource_names = 8;
+     */
+    resourceNames: string[];
     /**
      * Optional. The maximum number of results to return from this request.
      * Non-positive values are ignored.  The presence of `nextPageToken` in the
@@ -363,24 +384,6 @@ export interface ListLogsRequest {
      * @generated from protobuf field: string page_token = 3;
      */
     pageToken: string;
-    /**
-     * Optional. The resource name that owns the logs:
-     *
-     *  * `projects/[PROJECT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/views/[VIEW_ID]`
-     *  * `organizations/[ORGANIZATION_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/views/[VIEW_ID]`
-     *  * `billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/views/[VIEW_ID]`
-     *  * `folders/[FOLDER_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/views/[VIEW_ID]`
-     *
-     * To support legacy queries, it could also be:
-     *
-     * *  `projects/[PROJECT_ID]`
-     * *  `organizations/[ORGANIZATION_ID]`
-     * *  `billingAccounts/[BILLING_ACCOUNT_ID]`
-     * *  `folders/[FOLDER_ID]`
-     *
-     * @generated from protobuf field: repeated string resource_names = 8;
-     */
-    resourceNames: string[];
 }
 /**
  * Result returned from ListLogs.
@@ -430,13 +433,11 @@ export interface TailLogEntriesRequest {
      */
     resourceNames: string[];
     /**
-     * Optional. A filter that chooses which log entries to return.  See [Advanced
-     * Logs Filters](https://cloud.google.com/logging/docs/view/advanced_filters).
-     * Only log entries that match the filter are returned.  An empty filter
-     * matches all log entries in the resources listed in `resource_names`.
-     * Referencing a parent resource that is not in `resource_names` will cause
-     * the filter to return no results. The maximum length of the filter is 20000
-     * characters.
+     * Optional. Only log entries that match the filter are returned.  An empty
+     * filter matches all log entries in the resources listed in `resource_names`.
+     * Referencing a parent resource that is not listed in `resource_names` will
+     * cause the filter to return no results. The maximum length of a filter is
+     * 20,000 characters.
      *
      * @generated from protobuf field: string filter = 2;
      */
@@ -1004,13 +1005,13 @@ class ListLogsRequest$Type extends MessageType<ListLogsRequest> {
     constructor() {
         super("google.logging.v2.ListLogsRequest", [
             { no: 1, name: "parent", kind: "scalar", T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["REQUIRED"], "google.api.resource_reference": { childType: "logging.googleapis.com/Log" } } },
+            { no: 8, name: "resource_names", kind: "scalar", repeat: 2 /*RepeatType.UNPACKED*/, T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["OPTIONAL"], "google.api.resource_reference": { childType: "logging.googleapis.com/Log" } } },
             { no: 2, name: "page_size", kind: "scalar", T: 5 /*ScalarType.INT32*/, options: { "google.api.field_behavior": ["OPTIONAL"] } },
-            { no: 3, name: "page_token", kind: "scalar", T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["OPTIONAL"] } },
-            { no: 8, name: "resource_names", kind: "scalar", repeat: 2 /*RepeatType.UNPACKED*/, T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["OPTIONAL"], "google.api.resource_reference": { childType: "logging.googleapis.com/Log" } } }
+            { no: 3, name: "page_token", kind: "scalar", T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["OPTIONAL"] } }
         ]);
     }
     create(value?: PartialMessage<ListLogsRequest>): ListLogsRequest {
-        const message = { parent: "", pageSize: 0, pageToken: "", resourceNames: [] };
+        const message = { parent: "", resourceNames: [], pageSize: 0, pageToken: "" };
         globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
         if (value !== undefined)
             reflectionMergePartial<ListLogsRequest>(this, message, value);
@@ -1024,14 +1025,14 @@ class ListLogsRequest$Type extends MessageType<ListLogsRequest> {
                 case /* string parent */ 1:
                     message.parent = reader.string();
                     break;
+                case /* repeated string resource_names */ 8:
+                    message.resourceNames.push(reader.string());
+                    break;
                 case /* int32 page_size */ 2:
                     message.pageSize = reader.int32();
                     break;
                 case /* string page_token */ 3:
                     message.pageToken = reader.string();
-                    break;
-                case /* repeated string resource_names */ 8:
-                    message.resourceNames.push(reader.string());
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -1048,15 +1049,15 @@ class ListLogsRequest$Type extends MessageType<ListLogsRequest> {
         /* string parent = 1; */
         if (message.parent !== "")
             writer.tag(1, WireType.LengthDelimited).string(message.parent);
+        /* repeated string resource_names = 8; */
+        for (let i = 0; i < message.resourceNames.length; i++)
+            writer.tag(8, WireType.LengthDelimited).string(message.resourceNames[i]);
         /* int32 page_size = 2; */
         if (message.pageSize !== 0)
             writer.tag(2, WireType.Varint).int32(message.pageSize);
         /* string page_token = 3; */
         if (message.pageToken !== "")
             writer.tag(3, WireType.LengthDelimited).string(message.pageToken);
-        /* repeated string resource_names = 8; */
-        for (let i = 0; i < message.resourceNames.length; i++)
-            writer.tag(8, WireType.LengthDelimited).string(message.resourceNames[i]);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
@@ -1298,6 +1299,6 @@ export const LoggingServiceV2 = new ServiceType("google.logging.v2.LoggingServic
     { name: "WriteLogEntries", options: { "google.api.http": { post: "/v2/entries:write", body: "*" }, "google.api.method_signature": ["log_name,resource,labels,entries"] }, I: WriteLogEntriesRequest, O: WriteLogEntriesResponse },
     { name: "ListLogEntries", options: { "google.api.http": { post: "/v2/entries:list", body: "*" }, "google.api.method_signature": ["resource_names,filter,order_by"] }, I: ListLogEntriesRequest, O: ListLogEntriesResponse },
     { name: "ListMonitoredResourceDescriptors", options: { "google.api.http": { get: "/v2/monitoredResourceDescriptors" } }, I: ListMonitoredResourceDescriptorsRequest, O: ListMonitoredResourceDescriptorsResponse },
-    { name: "ListLogs", options: { "google.api.http": { get: "/v2/{parent=*/*}/logs", additionalBindings: [{ get: "/v2/{parent=projects/*}/logs" }, { get: "/v2/{parent=organizations/*}/logs" }, { get: "/v2/{parent=folders/*}/logs" }, { get: "/v2/{parent=billingAccounts/*}/logs" }] }, "google.api.method_signature": ["parent"] }, I: ListLogsRequest, O: ListLogsResponse },
+    { name: "ListLogs", options: { "google.api.http": { get: "/v2/{parent=*/*}/logs", additionalBindings: [{ get: "/v2/{parent=projects/*}/logs" }, { get: "/v2/{parent=organizations/*}/logs" }, { get: "/v2/{parent=folders/*}/logs" }, { get: "/v2/{parent=billingAccounts/*}/logs" }, { get: "/v2/{parent=projects/*/locations/*/buckets/*/views/*}/logs" }, { get: "/v2/{parent=organizations/*/locations/*/buckets/*/views/*}/logs" }, { get: "/v2/{parent=folders/*/locations/*/buckets/*/views/*}/logs" }, { get: "/v2/{parent=billingAccounts/*/locations/*/buckets/*/views/*}/logs" }] }, "google.api.method_signature": ["parent"] }, I: ListLogsRequest, O: ListLogsResponse },
     { name: "TailLogEntries", serverStreaming: true, clientStreaming: true, options: { "google.api.http": { post: "/v2/entries:tail", body: "*" } }, I: TailLogEntriesRequest, O: TailLogEntriesResponse }
 ], { "google.api.default_host": "logging.googleapis.com", "google.api.oauth_scopes": "https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/cloud-platform.read-only,https://www.googleapis.com/auth/logging.admin,https://www.googleapis.com/auth/logging.read,https://www.googleapis.com/auth/logging.write" });

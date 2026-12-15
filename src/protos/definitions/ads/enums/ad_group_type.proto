@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.enums;
+package google.ads.googleads.v26.enums;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Enums";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/enums;enums";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Enums";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/enums;enums";
 option java_multiple_files = true;
 option java_outer_classname = "AdGroupTypeProto";
-option java_package = "com.google.ads.googleads.v11.enums";
+option java_package = "com.google.ads.googleads.v26.enums";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Enums";
-option ruby_package = "Google::Ads::GoogleAds::V11::Enums";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Enums";
+option ruby_package = "Google::Ads::GoogleAds::V26::Enums";
 
 // Proto file describing ad group types.
 
@@ -53,7 +53,8 @@ message AdGroupTypeEnum {
     // The default ad group type for Hotel campaigns.
     HOTEL_ADS = 6;
 
-    // The type for ad groups in Smart Shopping campaigns.
+    // The type for ad groups in Smart Shopping campaigns. New Smart Shopping
+    // campaigns cannot be created.
     SHOPPING_SMART_ADS = 7;
 
     // Short unskippable in-stream video ads.
@@ -67,9 +68,6 @@ message AdGroupTypeEnum {
 
     // Unskippable in-stream video ads.
     VIDEO_NON_SKIPPABLE_IN_STREAM = 11;
-
-    // Outstream video ads.
-    VIDEO_OUTSTREAM = 12;
 
     // Ad group type for Dynamic Search Ads ad groups.
     SEARCH_DYNAMIC_ADS = 13;
@@ -88,7 +86,11 @@ message AdGroupTypeEnum {
 
     // Ad group type for Smart campaigns.
     SMART_CAMPAIGN_ADS = 18;
+
+    // Ad group type for Travel campaigns.
+    TRAVEL_ADS = 19;
+
+    // Ad group type for YouTube Audio campaigns.
+    YOUTUBE_AUDIO = 20;
   }
-
-
 }

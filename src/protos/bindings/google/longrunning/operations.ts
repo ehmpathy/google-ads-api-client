@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/longrunning/operations.proto" (package "google.longrunning", syntax proto3)
 // tslint:disable
 //
-// Copyright 2020 Google LLC
+// Copyright 2025 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -77,7 +77,7 @@ export interface Operation {
     } | {
         oneofKind: "response";
         /**
-         * The normal response of the operation in case of success.  If the original
+         * The normal, successful response of the operation.  If the original
          * method returns no data on success, such as `Delete`, the response is
          * `google.protobuf.Empty`.  If the original method is standard
          * `Get`/`Create`/`Update`, the response should be the resource.  For other
@@ -94,7 +94,8 @@ export interface Operation {
     };
 }
 /**
- * The request message for [Operations.GetOperation][google.longrunning.Operations.GetOperation].
+ * The request message for
+ * [Operations.GetOperation][google.longrunning.Operations.GetOperation].
  *
  * @generated from protobuf message google.longrunning.GetOperationRequest
  */
@@ -107,7 +108,8 @@ export interface GetOperationRequest {
     name: string;
 }
 /**
- * The request message for [Operations.ListOperations][google.longrunning.Operations.ListOperations].
+ * The request message for
+ * [Operations.ListOperations][google.longrunning.Operations.ListOperations].
  *
  * @generated from protobuf message google.longrunning.ListOperationsRequest
  */
@@ -136,9 +138,25 @@ export interface ListOperationsRequest {
      * @generated from protobuf field: string page_token = 3;
      */
     pageToken: string;
+    /**
+     * When set to `true`, operations that are reachable are returned as normal,
+     * and those that are unreachable are returned in the
+     * [ListOperationsResponse.unreachable] field.
+     *
+     * This can only be `true` when reading across collections e.g. when `parent`
+     * is set to `"projects/example/locations/-"`.
+     *
+     * This field is not by default supported and will result in an
+     * `UNIMPLEMENTED` error if set unless explicitly documented otherwise in
+     * service or product specific documentation.
+     *
+     * @generated from protobuf field: bool return_partial_success = 5;
+     */
+    returnPartialSuccess: boolean;
 }
 /**
- * The response message for [Operations.ListOperations][google.longrunning.Operations.ListOperations].
+ * The response message for
+ * [Operations.ListOperations][google.longrunning.Operations.ListOperations].
  *
  * @generated from protobuf message google.longrunning.ListOperationsResponse
  */
@@ -155,9 +173,19 @@ export interface ListOperationsResponse {
      * @generated from protobuf field: string next_page_token = 2;
      */
     nextPageToken: string;
+    /**
+     * Unordered list. Unreachable resources. Populated when the request sets
+     * `ListOperationsRequest.return_partial_success` and reads across
+     * collections e.g. when attempting to list all resources across all supported
+     * locations.
+     *
+     * @generated from protobuf field: repeated string unreachable = 3;
+     */
+    unreachable: string[];
 }
 /**
- * The request message for [Operations.CancelOperation][google.longrunning.Operations.CancelOperation].
+ * The request message for
+ * [Operations.CancelOperation][google.longrunning.Operations.CancelOperation].
  *
  * @generated from protobuf message google.longrunning.CancelOperationRequest
  */
@@ -170,7 +198,8 @@ export interface CancelOperationRequest {
     name: string;
 }
 /**
- * The request message for [Operations.DeleteOperation][google.longrunning.Operations.DeleteOperation].
+ * The request message for
+ * [Operations.DeleteOperation][google.longrunning.Operations.DeleteOperation].
  *
  * @generated from protobuf message google.longrunning.DeleteOperationRequest
  */
@@ -183,7 +212,8 @@ export interface DeleteOperationRequest {
     name: string;
 }
 /**
- * The request message for [Operations.WaitOperation][google.longrunning.Operations.WaitOperation].
+ * The request message for
+ * [Operations.WaitOperation][google.longrunning.Operations.WaitOperation].
  *
  * @generated from protobuf message google.longrunning.WaitOperationRequest
  */
@@ -208,13 +238,12 @@ export interface WaitOperationRequest {
  *
  * Example:
  *
- *   rpc LongRunningRecognize(LongRunningRecognizeRequest)
- *       returns (google.longrunning.Operation) {
- *     option (google.longrunning.operation_info) = {
- *       response_type: "LongRunningRecognizeResponse"
- *       metadata_type: "LongRunningRecognizeMetadata"
- *     };
- *   }
+ *     rpc Export(ExportRequest) returns (google.longrunning.Operation) {
+ *       option (google.longrunning.operation_info) = {
+ *         response_type: "ExportResponse"
+ *         metadata_type: "ExportMetadata"
+ *       };
+ *     }
  *
  * @generated from protobuf message google.longrunning.OperationInfo
  */
@@ -380,11 +409,12 @@ class ListOperationsRequest$Type extends MessageType<ListOperationsRequest> {
             { no: 4, name: "name", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
             { no: 1, name: "filter", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
             { no: 2, name: "page_size", kind: "scalar", T: 5 /*ScalarType.INT32*/ },
-            { no: 3, name: "page_token", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
+            { no: 3, name: "page_token", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
+            { no: 5, name: "return_partial_success", kind: "scalar", T: 8 /*ScalarType.BOOL*/ }
         ]);
     }
     create(value?: PartialMessage<ListOperationsRequest>): ListOperationsRequest {
-        const message = { name: "", filter: "", pageSize: 0, pageToken: "" };
+        const message = { name: "", filter: "", pageSize: 0, pageToken: "", returnPartialSuccess: false };
         globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
         if (value !== undefined)
             reflectionMergePartial<ListOperationsRequest>(this, message, value);
@@ -406,6 +436,9 @@ class ListOperationsRequest$Type extends MessageType<ListOperationsRequest> {
                     break;
                 case /* string page_token */ 3:
                     message.pageToken = reader.string();
+                    break;
+                case /* bool return_partial_success */ 5:
+                    message.returnPartialSuccess = reader.bool();
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -431,6 +464,9 @@ class ListOperationsRequest$Type extends MessageType<ListOperationsRequest> {
         /* string page_token = 3; */
         if (message.pageToken !== "")
             writer.tag(3, WireType.LengthDelimited).string(message.pageToken);
+        /* bool return_partial_success = 5; */
+        if (message.returnPartialSuccess !== false)
+            writer.tag(5, WireType.Varint).bool(message.returnPartialSuccess);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
@@ -446,11 +482,12 @@ class ListOperationsResponse$Type extends MessageType<ListOperationsResponse> {
     constructor() {
         super("google.longrunning.ListOperationsResponse", [
             { no: 1, name: "operations", kind: "message", repeat: 1 /*RepeatType.PACKED*/, T: () => Operation },
-            { no: 2, name: "next_page_token", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
+            { no: 2, name: "next_page_token", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
+            { no: 3, name: "unreachable", kind: "scalar", repeat: 2 /*RepeatType.UNPACKED*/, T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["UNORDERED_LIST"] } }
         ]);
     }
     create(value?: PartialMessage<ListOperationsResponse>): ListOperationsResponse {
-        const message = { operations: [], nextPageToken: "" };
+        const message = { operations: [], nextPageToken: "", unreachable: [] };
         globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
         if (value !== undefined)
             reflectionMergePartial<ListOperationsResponse>(this, message, value);
@@ -466,6 +503,9 @@ class ListOperationsResponse$Type extends MessageType<ListOperationsResponse> {
                     break;
                 case /* string next_page_token */ 2:
                     message.nextPageToken = reader.string();
+                    break;
+                case /* repeated string unreachable */ 3:
+                    message.unreachable.push(reader.string());
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -485,6 +525,9 @@ class ListOperationsResponse$Type extends MessageType<ListOperationsResponse> {
         /* string next_page_token = 2; */
         if (message.nextPageToken !== "")
             writer.tag(2, WireType.LengthDelimited).string(message.nextPageToken);
+        /* repeated string unreachable = 3; */
+        for (let i = 0; i < message.unreachable.length; i++)
+            writer.tag(3, WireType.LengthDelimited).string(message.unreachable[i]);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);

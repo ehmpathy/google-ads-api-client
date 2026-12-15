@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/servicecontrol/v2/service_controller.proto" (package "google.api.servicecontrol.v2", syntax proto3)
 // tslint:disable
 //
-// Copyright 2022 Google LLC
+// Copyright 2025 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -102,19 +102,18 @@ export interface ResourceInfo {
      * Optional. The identifier of the container of this resource. For Google
      * Cloud APIs, the resource container must be one of the following formats:
      *     - `projects/<project-id or project-number>`
-     *     - `folders/<folder-id>`
-     *     - `organizations/<organization-id>`
-     * For the policy enforcement on the container level (VPCSC and Location
-     * Policy check), this field takes precedence on the container extracted from
-     * name when presents.
+     *     - `folders/<folder-number>`
+     *     - `organizations/<organization-number>`
+     * Required for the policy enforcement on the container level (e.g. VPCSC,
+     * Location Policy check, Org Policy check).
      *
      * @generated from protobuf field: string container = 4;
      */
     container: string;
     /**
-     * Optional. The location of the resource. The value must be a valid zone,
-     * region or multiregion. For example: "europe-west4" or
-     * "northamerica-northeast1-a"
+     * Optional. The location of the resource, it must be a valid zone, region or
+     * multiregion, for example: "europe-west4", "northamerica-northeast1-a".
+     * Required for location policy check.
      *
      * @generated from protobuf field: string location = 5;
      */
@@ -184,6 +183,19 @@ export interface ReportRequest {
  * @generated from protobuf message google.api.servicecontrol.v2.ReportResponse
  */
 export interface ReportResponse {
+}
+/**
+ * Message containing resource details in a batch mode.
+ *
+ * @generated from protobuf message google.api.servicecontrol.v2.ResourceInfoList
+ */
+export interface ResourceInfoList {
+    /**
+     * The resource details.
+     *
+     * @generated from protobuf field: repeated google.api.servicecontrol.v2.ResourceInfo resources = 1;
+     */
+    resources: ResourceInfo[];
 }
 // @generated message type with reflection information, may provide speed optimized methods
 class CheckRequest$Type extends MessageType<CheckRequest> {
@@ -492,6 +504,53 @@ class ReportResponse$Type extends MessageType<ReportResponse> {
  * @generated MessageType for protobuf message google.api.servicecontrol.v2.ReportResponse
  */
 export const ReportResponse = new ReportResponse$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class ResourceInfoList$Type extends MessageType<ResourceInfoList> {
+    constructor() {
+        super("google.api.servicecontrol.v2.ResourceInfoList", [
+            { no: 1, name: "resources", kind: "message", repeat: 1 /*RepeatType.PACKED*/, T: () => ResourceInfo }
+        ]);
+    }
+    create(value?: PartialMessage<ResourceInfoList>): ResourceInfoList {
+        const message = { resources: [] };
+        globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
+        if (value !== undefined)
+            reflectionMergePartial<ResourceInfoList>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: ResourceInfoList): ResourceInfoList {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* repeated google.api.servicecontrol.v2.ResourceInfo resources */ 1:
+                    message.resources.push(ResourceInfo.internalBinaryRead(reader, reader.uint32(), options));
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: ResourceInfoList, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* repeated google.api.servicecontrol.v2.ResourceInfo resources = 1; */
+        for (let i = 0; i < message.resources.length; i++)
+            ResourceInfo.internalBinaryWrite(message.resources[i], writer.tag(1, WireType.LengthDelimited).fork(), options).join();
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message google.api.servicecontrol.v2.ResourceInfoList
+ */
+export const ResourceInfoList = new ResourceInfoList$Type();
 /**
  * @generated ServiceType for protobuf service google.api.servicecontrol.v2.ServiceController
  */

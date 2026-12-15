@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/logging/v2/logging_config.proto" (package "google.logging.v2", syntax proto3)
 // tslint:disable
 //
-// Copyright 2022 Google LLC
+// Copyright 2025 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -16,8 +16,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 //
-import { Operation } from "../../longrunning/operations";
 import { Empty } from "../../protobuf/empty";
+import { Operation } from "../../longrunning/operations";
 import { ServiceType } from "@protobuf-ts/runtime-rpc";
 import type { BinaryWriteOptions } from "@protobuf-ts/runtime";
 import type { IBinaryWriter } from "@protobuf-ts/runtime";
@@ -31,6 +31,41 @@ import { MESSAGE_TYPE } from "@protobuf-ts/runtime";
 import { MessageType } from "@protobuf-ts/runtime";
 import { FieldMask } from "../../protobuf/field_mask";
 import { Timestamp } from "../../protobuf/timestamp";
+/**
+ * Configuration for an indexed field.
+ *
+ * @generated from protobuf message google.logging.v2.IndexConfig
+ */
+export interface IndexConfig {
+    /**
+     * Required. The LogEntry field path to index.
+     *
+     * Note that some paths are automatically indexed, and other paths are not
+     * eligible for indexing. See [indexing documentation](
+     * https://cloud.google.com/logging/docs/view/advanced-queries#indexed-fields)
+     * for details.
+     *
+     * For example: `jsonPayload.request.status`
+     *
+     * @generated from protobuf field: string field_path = 1;
+     */
+    fieldPath: string;
+    /**
+     * Required. The type of data in this index.
+     *
+     * @generated from protobuf field: google.logging.v2.IndexType type = 2;
+     */
+    type: IndexType;
+    /**
+     * Output only. The timestamp when the index was last modified.
+     *
+     * This is used to return the timestamp, and will be ignored if supplied
+     * during update.
+     *
+     * @generated from protobuf field: google.protobuf.Timestamp create_time = 3;
+     */
+    createTime?: Timestamp;
+}
 /**
  * Describes a repository in which log entries are stored.
  *
@@ -62,8 +97,8 @@ export interface LogBucket {
      */
     description: string;
     /**
-     * Output only. The creation timestamp of the bucket. This is not set for any of the
-     * default buckets.
+     * Output only. The creation timestamp of the bucket. This is not set for any
+     * of the default buckets.
      *
      * @generated from protobuf field: google.protobuf.Timestamp create_time = 4;
      */
@@ -99,6 +134,14 @@ export interface LogBucket {
      */
     lifecycleState: LifecycleState;
     /**
+     * Whether log analytics is enabled for this bucket.
+     *
+     * Once enabled, log analytics features cannot be disabled.
+     *
+     * @generated from protobuf field: bool analytics_enabled = 14;
+     */
+    analyticsEnabled: boolean;
+    /**
      * Log entry field paths that are denied access in this bucket.
      *
      * The following fields and their children are eligible: `textPayload`,
@@ -110,6 +153,12 @@ export interface LogBucket {
      * @generated from protobuf field: repeated string restricted_fields = 15;
      */
     restrictedFields: string[];
+    /**
+     * A list of indexed fields and related configuration data.
+     *
+     * @generated from protobuf field: repeated google.logging.v2.IndexConfig index_configs = 17;
+     */
+    indexConfigs: IndexConfig[];
     /**
      * The CMEK settings of the log bucket. If present, new log entries written to
      * this log bucket are encrypted using the CMEK key provided in this
@@ -234,14 +283,15 @@ export interface LogSink {
      */
     description: string;
     /**
-     * Optional. If set to true, then this sink is disabled and it does not export any log
-     * entries.
+     * Optional. If set to true, then this sink is disabled and it does not export
+     * any log entries.
      *
      * @generated from protobuf field: bool disabled = 19;
      */
     disabled: boolean;
     /**
-     * Optional. Log entries that match any of these exclusion filters will not be exported.
+     * Optional. Log entries that match any of these exclusion filters will not be
+     * exported.
      *
      * If a log entry is matched by both `filter` and one of `exclusion_filters`
      * it will not be exported.
@@ -257,9 +307,10 @@ export interface LogSink {
      */
     outputVersionFormat: LogSink_VersionFormat;
     /**
-     * Output only. An IAM identity&mdash;a service account or group&mdash;under which Cloud
-     * Logging writes the exported log entries to the sink's destination. This
-     * field is set by
+     * Output only. An IAM identity&mdash;a service account or group&mdash;under
+     * which Cloud Logging writes the exported log entries to the sink's
+     * destination. This field is either set by specifying
+     * `custom_writer_identity` or set automatically by
      * [sinks.create][google.logging.v2.ConfigServiceV2.CreateSink] and
      * [sinks.update][google.logging.v2.ConfigServiceV2.UpdateSink] based on the
      * value of `unique_writer_identity` in those methods.
@@ -272,20 +323,20 @@ export interface LogSink {
      * appropriate IAM roles to assign to the identity.
      *
      * Sinks that have a destination that is a log bucket in the same project as
-     * the sink do not have a writer_identity and no additional permissions are
+     * the sink cannot have a writer_identity and no additional permissions are
      * required.
      *
      * @generated from protobuf field: string writer_identity = 8;
      */
     writerIdentity: string;
     /**
-     * Optional. This field applies only to sinks owned by organizations and folders. If the
-     * field is false, the default, only the logs owned by the sink's parent
-     * resource are available for export. If the field is true, then log entries
-     * from all the projects, folders, and billing accounts contained in the
-     * sink's parent resource are also available for export. Whether a particular
-     * log entry from the children is exported depends on the sink's filter
-     * expression.
+     * Optional. This field applies only to sinks owned by organizations and
+     * folders. If the field is false, the default, only the logs owned by the
+     * sink's parent resource are available for export. If the field is true, then
+     * log entries from all the projects, folders, and billing accounts contained
+     * in the sink's parent resource are also available for export. Whether a
+     * particular log entry from the children is exported depends on the sink's
+     * filter expression.
      *
      * For example, if this field is true, then the filter
      * `resource.type=gce_instance` would export all Compute Engine VM instance
@@ -357,6 +408,78 @@ export enum LogSink_VersionFormat {
     V1 = 2
 }
 /**
+ * Describes a BigQuery dataset that was created by a link.
+ *
+ * @generated from protobuf message google.logging.v2.BigQueryDataset
+ */
+export interface BigQueryDataset {
+    /**
+     * Output only. The full resource name of the BigQuery dataset. The DATASET_ID
+     * will match the ID of the link, so the link must match the naming
+     * restrictions of BigQuery datasets (alphanumeric characters and underscores
+     * only).
+     *
+     * The dataset will have a resource path of
+     *   "bigquery.googleapis.com/projects/[PROJECT_ID]/datasets/[DATASET_ID]"
+     *
+     * @generated from protobuf field: string dataset_id = 1;
+     */
+    datasetId: string;
+}
+/**
+ * Describes a link connected to an analytics enabled bucket.
+ *
+ * @generated from protobuf message google.logging.v2.Link
+ */
+export interface Link {
+    /**
+     * The resource name of the link. The name can have up to 100 characters.
+     * A valid link id (at the end of the link name) must only have alphanumeric
+     * characters and underscores within it.
+     *
+     *     "projects/[PROJECT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]"
+     *     "organizations/[ORGANIZATION_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]"
+     *     "billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]"
+     *     "folders/[FOLDER_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]"
+     *
+     * For example:
+     *
+     *   `projects/my-project/locations/global/buckets/my-bucket/links/my_link
+     *
+     * @generated from protobuf field: string name = 1;
+     */
+    name: string;
+    /**
+     * Describes this link.
+     *
+     * The maximum length of the description is 8000 characters.
+     *
+     * @generated from protobuf field: string description = 2;
+     */
+    description: string;
+    /**
+     * Output only. The creation timestamp of the link.
+     *
+     * @generated from protobuf field: google.protobuf.Timestamp create_time = 3;
+     */
+    createTime?: Timestamp;
+    /**
+     * Output only. The resource lifecycle state.
+     *
+     * @generated from protobuf field: google.logging.v2.LifecycleState lifecycle_state = 4;
+     */
+    lifecycleState: LifecycleState;
+    /**
+     * The information of a BigQuery Dataset. When a link is created, a BigQuery
+     * dataset is created along with it, in the same project as the LogBucket it's
+     * linked to. This dataset will also have BigQuery Views corresponding to the
+     * LogViews in the bucket.
+     *
+     * @generated from protobuf field: google.logging.v2.BigQueryDataset bigquery_dataset = 5;
+     */
+    bigqueryDataset?: BigQueryDataset;
+}
+/**
  * Options that change functionality of a sink exporting data to BigQuery.
  *
  * @generated from protobuf message google.logging.v2.BigQueryOptions
@@ -376,8 +499,8 @@ export interface BigQueryOptions {
      */
     usePartitionedTables: boolean;
     /**
-     * Output only. True if new timestamp column based partitioning is in use, false if legacy
-     * ingestion-time partitioning is in use.
+     * Output only. True if new timestamp column based partitioning is in use,
+     * false if legacy ingestion-time partitioning is in use.
      *
      * All new sinks will have this field set true and will use timestamp column
      * based partitioning. If use_partitioned_tables is false, this value has no
@@ -410,18 +533,18 @@ export interface ListBucketsRequest {
      */
     parent: string;
     /**
-     * Optional. If present, then retrieve the next batch of results from the preceding call
-     * to this method. `pageToken` must be the value of `nextPageToken` from the
-     * previous response. The values of other method parameters should be
-     * identical to those in the previous call.
+     * Optional. If present, then retrieve the next batch of results from the
+     * preceding call to this method. `pageToken` must be the value of
+     * `nextPageToken` from the previous response. The values of other method
+     * parameters should be identical to those in the previous call.
      *
      * @generated from protobuf field: string page_token = 2;
      */
     pageToken: string;
     /**
-     * Optional. The maximum number of results to return from this request. Non-positive
-     * values are ignored. The presence of `nextPageToken` in the response
-     * indicates that more results might be available.
+     * Optional. The maximum number of results to return from this request.
+     * Non-positive values are ignored. The presence of `nextPageToken` in the
+     * response indicates that more results might be available.
      *
      * @generated from protobuf field: int32 page_size = 3;
      */
@@ -467,17 +590,17 @@ export interface CreateBucketRequest {
      */
     parent: string;
     /**
-     * Required. A client-assigned identifier such as `"my-bucket"`. Identifiers are limited
-     * to 100 characters and can include only letters, digits, underscores,
-     * hyphens, and periods.
+     * Required. A client-assigned identifier such as `"my-bucket"`. Identifiers
+     * are limited to 100 characters and can include only letters, digits,
+     * underscores, hyphens, and periods.
      *
      * @generated from protobuf field: string bucket_id = 2;
      */
     bucketId: string;
     /**
-     * Required. The new bucket. The region specified in the new bucket must be compliant
-     * with any Location Restriction Org Policy. The name field in the bucket is
-     * ignored.
+     * Required. The new bucket. The region specified in the new bucket must be
+     * compliant with any Location Restriction Org Policy. The name field in the
+     * bucket is ignored.
      *
      * @generated from protobuf field: google.logging.v2.LogBucket bucket = 3;
      */
@@ -511,9 +634,9 @@ export interface UpdateBucketRequest {
      */
     bucket?: LogBucket;
     /**
-     * Required. Field mask that specifies the fields in `bucket` that need an update. A
-     * bucket field will be overwritten if, and only if, it is in the update mask.
-     * `name` and output only fields cannot be updated.
+     * Required. Field mask that specifies the fields in `bucket` that need an
+     * update. A bucket field will be overwritten if, and only if, it is in the
+     * update mask. `name` and output only fields cannot be updated.
      *
      * For a detailed `FieldMask` definition, see:
      * https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.FieldMask
@@ -605,10 +728,10 @@ export interface ListViewsRequest {
      */
     parent: string;
     /**
-     * Optional. If present, then retrieve the next batch of results from the preceding call
-     * to this method. `pageToken` must be the value of `nextPageToken` from the
-     * previous response. The values of other method parameters should be
-     * identical to those in the previous call.
+     * Optional. If present, then retrieve the next batch of results from the
+     * preceding call to this method. `pageToken` must be the value of
+     * `nextPageToken` from the previous response. The values of other method
+     * parameters should be identical to those in the previous call.
      *
      * @generated from protobuf field: string page_token = 2;
      */
@@ -663,7 +786,9 @@ export interface CreateViewRequest {
      */
     parent: string;
     /**
-     * Required. The id to use for this view.
+     * Required. A client-assigned identifier such as `"my-view"`. Identifiers are
+     * limited to 100 characters and can include only letters, digits,
+     * underscores, hyphens, and periods.
      *
      * @generated from protobuf field: string view_id = 2;
      */
@@ -869,7 +994,8 @@ export interface CreateSinkRequest {
      * If this field is set to true, or if the sink is owned by a non-project
      * resource such as an organization, then the value of `writer_identity` will
      * be a unique service account used only for exports from the new sink. For
-     * more information, see `writer_identity` in [LogSink][google.logging.v2.LogSink].
+     * more information, see `writer_identity` in
+     * [LogSink][google.logging.v2.LogSink].
      *
      * @generated from protobuf field: bool unique_writer_identity = 3;
      */
@@ -882,8 +1008,8 @@ export interface CreateSinkRequest {
  */
 export interface UpdateSinkRequest {
     /**
-     * Required. The full resource name of the sink to update, including the parent
-     * resource and the sink identifier:
+     * Required. The full resource name of the sink to update, including the
+     * parent resource and the sink identifier:
      *
      *     "projects/[PROJECT_ID]/sinks/[SINK_ID]"
      *     "organizations/[ORGANIZATION_ID]/sinks/[SINK_ID]"
@@ -898,8 +1024,8 @@ export interface UpdateSinkRequest {
      */
     sinkName: string;
     /**
-     * Required. The updated sink, whose name is the same identifier that appears as part
-     * of `sink_name`.
+     * Required. The updated sink, whose name is the same identifier that appears
+     * as part of `sink_name`.
      *
      * @generated from protobuf field: google.logging.v2.LogSink sink = 2;
      */
@@ -949,8 +1075,8 @@ export interface UpdateSinkRequest {
  */
 export interface DeleteSinkRequest {
     /**
-     * Required. The full resource name of the sink to delete, including the parent
-     * resource and the sink identifier:
+     * Required. The full resource name of the sink to delete, including the
+     * parent resource and the sink identifier:
      *
      *     "projects/[PROJECT_ID]/sinks/[SINK_ID]"
      *     "organizations/[ORGANIZATION_ID]/sinks/[SINK_ID]"
@@ -966,6 +1092,127 @@ export interface DeleteSinkRequest {
     sinkName: string;
 }
 /**
+ * The parameters to CreateLink.
+ *
+ * @generated from protobuf message google.logging.v2.CreateLinkRequest
+ */
+export interface CreateLinkRequest {
+    /**
+     * Required. The full resource name of the bucket to create a link for.
+     *
+     *     "projects/[PROJECT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]"
+     *     "organizations/[ORGANIZATION_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]"
+     *     "billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]"
+     *     "folders/[FOLDER_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]"
+     *
+     * @generated from protobuf field: string parent = 1;
+     */
+    parent: string;
+    /**
+     * Required. The new link.
+     *
+     * @generated from protobuf field: google.logging.v2.Link link = 2;
+     */
+    link?: Link;
+    /**
+     * Required. The ID to use for the link. The link_id can have up to 100
+     * characters. A valid link_id must only have alphanumeric characters and
+     * underscores within it.
+     *
+     * @generated from protobuf field: string link_id = 3;
+     */
+    linkId: string;
+}
+/**
+ * The parameters to DeleteLink.
+ *
+ * @generated from protobuf message google.logging.v2.DeleteLinkRequest
+ */
+export interface DeleteLinkRequest {
+    /**
+     * Required. The full resource name of the link to delete.
+     *
+     *  "projects/[PROJECT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]"
+     *   "organizations/[ORGANIZATION_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]"
+     *   "billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]"
+     *   "folders/[FOLDER_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]"
+     *
+     * @generated from protobuf field: string name = 1;
+     */
+    name: string;
+}
+/**
+ * The parameters to ListLinks.
+ *
+ * @generated from protobuf message google.logging.v2.ListLinksRequest
+ */
+export interface ListLinksRequest {
+    /**
+     * Required. The parent resource whose links are to be listed:
+     *
+     *   "projects/[PROJECT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/"
+     *   "organizations/[ORGANIZATION_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/"
+     *   "billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/"
+     *   "folders/[FOLDER_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/
+     *
+     * @generated from protobuf field: string parent = 1;
+     */
+    parent: string;
+    /**
+     * Optional. If present, then retrieve the next batch of results from the
+     * preceding call to this method. `pageToken` must be the value of
+     * `nextPageToken` from the previous response.
+     *
+     * @generated from protobuf field: string page_token = 2;
+     */
+    pageToken: string;
+    /**
+     * Optional. The maximum number of results to return from this request.
+     *
+     * @generated from protobuf field: int32 page_size = 3;
+     */
+    pageSize: number;
+}
+/**
+ * The response from ListLinks.
+ *
+ * @generated from protobuf message google.logging.v2.ListLinksResponse
+ */
+export interface ListLinksResponse {
+    /**
+     * A list of links.
+     *
+     * @generated from protobuf field: repeated google.logging.v2.Link links = 1;
+     */
+    links: Link[];
+    /**
+     * If there might be more results than those appearing in this response, then
+     * `nextPageToken` is included. To get the next set of results, call the same
+     * method again using the value of `nextPageToken` as `pageToken`.
+     *
+     * @generated from protobuf field: string next_page_token = 2;
+     */
+    nextPageToken: string;
+}
+/**
+ * The parameters to GetLink.
+ *
+ * @generated from protobuf message google.logging.v2.GetLinkRequest
+ */
+export interface GetLinkRequest {
+    /**
+     * Required. The resource name of the link:
+     *
+     *   "projects/[PROJECT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]"
+     *   "organizations/[ORGANIZATION_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]"
+     *   "billingAccounts/[BILLING_ACCOUNT_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]"
+     *   "folders/[FOLDER_ID]/locations/[LOCATION_ID]/buckets/[BUCKET_ID]/links/[LINK_ID]
+     *
+     * @generated from protobuf field: string name = 1;
+     */
+    name: string;
+}
+/**
  * Specifies a set of log entries that are filtered out by a sink. If
  * your Google Cloud resource receives a large volume of log entries, you can
  * use exclusions to reduce your chargeable logs. Note that exclusions on
@@ -976,10 +1223,10 @@ export interface DeleteSinkRequest {
  */
 export interface LogExclusion {
     /**
-     * Required. A client-assigned identifier, such as `"load-balancer-exclusion"`.
-     * Identifiers are limited to 100 characters and can include only letters,
-     * digits, underscores, hyphens, and periods. First character has to be
-     * alphanumeric.
+     * Required. A client-assigned identifier, such as
+     * `"load-balancer-exclusion"`. Identifiers are limited to 100 characters and
+     * can include only letters, digits, underscores, hyphens, and periods. First
+     * character has to be alphanumeric.
      *
      * @generated from protobuf field: string name = 1;
      */
@@ -1161,17 +1408,18 @@ export interface UpdateExclusionRequest {
      */
     name: string;
     /**
-     * Required. New values for the existing exclusion. Only the fields specified in
-     * `update_mask` are relevant.
+     * Required. New values for the existing exclusion. Only the fields specified
+     * in `update_mask` are relevant.
      *
      * @generated from protobuf field: google.logging.v2.LogExclusion exclusion = 2;
      */
     exclusion?: LogExclusion;
     /**
-     * Required. A non-empty list of fields to change in the existing exclusion. New values
-     * for the fields are taken from the corresponding fields in the
-     * [LogExclusion][google.logging.v2.LogExclusion] included in this request. Fields not mentioned in
-     * `update_mask` are not changed and are ignored in the request.
+     * Required. A non-empty list of fields to change in the existing exclusion.
+     * New values for the fields are taken from the corresponding fields in the
+     * [LogExclusion][google.logging.v2.LogExclusion] included in this request.
+     * Fields not mentioned in `update_mask` are not changed and are ignored in
+     * the request.
      *
      * For example, to change the filter and description of an exclusion,
      * specify an `update_mask` of `"filter,description"`.
@@ -1342,8 +1590,30 @@ export interface CmekSettings {
      */
     kmsKeyName: string;
     /**
-     * Output only. The service account that will be used by the Log Router to access your
-     * Cloud KMS key.
+     * The CryptoKeyVersion resource name for the configured Cloud KMS key.
+     *
+     * KMS key name format:
+     *
+     *     "projects/[PROJECT_ID]/locations/[LOCATION]/keyRings/[KEYRING]/cryptoKeys/[KEY]/cryptoKeyVersions/[VERSION]"
+     *
+     * For example:
+     *
+     *   `"projects/my-project/locations/us-central1/keyRings/my-ring/cryptoKeys/my-key/cryptoKeyVersions/1"`
+     *
+     * This is a read-only field used to convey the specific configured
+     * CryptoKeyVersion of `kms_key` that has been configured. It will be
+     * populated in cases where the CMEK settings are bound to a single key
+     * version.
+     *
+     * If this field is populated, the `kms_key` is tied to a specific
+     * CryptoKeyVersion.
+     *
+     * @generated from protobuf field: string kms_key_version_name = 4;
+     */
+    kmsKeyVersionName: string;
+    /**
+     * Output only. The service account that will be used by the Log Router to
+     * access your Cloud KMS key.
      *
      * Before enabling CMEK for Log Router, you must first assign the
      * cloudkms.cryptoKeyEncrypterDecrypter role to the service account that
@@ -1487,8 +1757,8 @@ export interface Settings {
      */
     kmsKeyName: string;
     /**
-     * Output only. The service account that will be used by the Log Router to access your
-     * Cloud KMS key.
+     * Output only. The service account that will be used by the Log Router to
+     * access your Cloud KMS key.
      *
      * Before enabling CMEK for Log Router, you must first assign the role
      * `roles/cloudkms.cryptoKeyEncrypterDecrypter` to the service account that
@@ -1504,18 +1774,18 @@ export interface Settings {
      */
     kmsServiceAccountId: string;
     /**
-     * Optional. The Cloud region that will be used for _Default and _Required log buckets
-     * for newly created projects and folders. For example `europe-west1`.
+     * Optional. The Cloud region that will be used for _Default and _Required log
+     * buckets for newly created projects and folders. For example `europe-west1`.
      * This setting does not affect the location of custom log buckets.
      *
      * @generated from protobuf field: string storage_location = 4;
      */
     storageLocation: string;
     /**
-     * Optional. If set to true, the _Default sink in newly created projects and folders
-     * will created in a disabled state. This can be used to automatically disable
-     * log ingestion if there is already an aggregated sink configured in the
-     * hierarchy. The _Default sink can be re-enabled manually if needed.
+     * Optional. If set to true, the _Default sink in newly created projects and
+     * folders will created in a disabled state. This can be used to automatically
+     * disable log ingestion if there is already an aggregated sink configured in
+     * the hierarchy. The _Default sink can be re-enabled manually if needed.
      *
      * @generated from protobuf field: bool disable_default_sink = 5;
      */
@@ -1538,8 +1808,8 @@ export interface CopyLogEntriesRequest {
      */
     name: string;
     /**
-     * Optional. A filter specifying which log entries to copy. The filter must be no more
-     * than 20k characters. An empty filter matches all log entries.
+     * Optional. A filter specifying which log entries to copy. The filter must be
+     * no more than 20k characters. An empty filter matches all log entries.
      *
      * @generated from protobuf field: string filter = 3;
      */
@@ -1620,31 +1890,112 @@ export interface CopyLogEntriesResponse {
     logEntriesCopiedCount: bigint;
 }
 /**
- * LogBucket lifecycle states.
+ * Metadata for LongRunningUpdateBucket Operations.
  *
- * @generated from protobuf enum google.logging.v2.LifecycleState
+ * @generated from protobuf message google.logging.v2.BucketMetadata
  */
-export enum LifecycleState {
+export interface BucketMetadata {
     /**
-     * Unspecified state. This is only used/useful for distinguishing unset
-     * values.
+     * The create time of an operation.
      *
-     * @generated from protobuf enum value: LIFECYCLE_STATE_UNSPECIFIED = 0;
+     * @generated from protobuf field: google.protobuf.Timestamp start_time = 1;
      */
-    LIFECYCLE_STATE_UNSPECIFIED = 0,
+    startTime?: Timestamp;
     /**
-     * The normal and active state.
+     * The end time of an operation.
      *
-     * @generated from protobuf enum value: ACTIVE = 1;
+     * @generated from protobuf field: google.protobuf.Timestamp end_time = 2;
      */
-    ACTIVE = 1,
+    endTime?: Timestamp;
     /**
-     * The resource has been marked for deletion by the user. For some resources
-     * (e.g. buckets), this can be reversed by an un-delete operation.
+     * State of an operation.
      *
-     * @generated from protobuf enum value: DELETE_REQUESTED = 2;
+     * @generated from protobuf field: google.logging.v2.OperationState state = 3;
      */
-    DELETE_REQUESTED = 2
+    state: OperationState;
+    /**
+     * @generated from protobuf oneof: request
+     */
+    request: {
+        oneofKind: "createBucketRequest";
+        /**
+         * LongRunningCreateBucket RPC request.
+         *
+         * @generated from protobuf field: google.logging.v2.CreateBucketRequest create_bucket_request = 4;
+         */
+        createBucketRequest: CreateBucketRequest;
+    } | {
+        oneofKind: "updateBucketRequest";
+        /**
+         * LongRunningUpdateBucket RPC request.
+         *
+         * @generated from protobuf field: google.logging.v2.UpdateBucketRequest update_bucket_request = 5;
+         */
+        updateBucketRequest: UpdateBucketRequest;
+    } | {
+        oneofKind: undefined;
+    };
+}
+/**
+ * Metadata for long running Link operations.
+ *
+ * @generated from protobuf message google.logging.v2.LinkMetadata
+ */
+export interface LinkMetadata {
+    /**
+     * The start time of an operation.
+     *
+     * @generated from protobuf field: google.protobuf.Timestamp start_time = 1;
+     */
+    startTime?: Timestamp;
+    /**
+     * The end time of an operation.
+     *
+     * @generated from protobuf field: google.protobuf.Timestamp end_time = 2;
+     */
+    endTime?: Timestamp;
+    /**
+     * State of an operation.
+     *
+     * @generated from protobuf field: google.logging.v2.OperationState state = 3;
+     */
+    state: OperationState;
+    /**
+     * @generated from protobuf oneof: request
+     */
+    request: {
+        oneofKind: "createLinkRequest";
+        /**
+         * CreateLink RPC request.
+         *
+         * @generated from protobuf field: google.logging.v2.CreateLinkRequest create_link_request = 4;
+         */
+        createLinkRequest: CreateLinkRequest;
+    } | {
+        oneofKind: "deleteLinkRequest";
+        /**
+         * DeleteLink RPC request.
+         *
+         * @generated from protobuf field: google.logging.v2.DeleteLinkRequest delete_link_request = 5;
+         */
+        deleteLinkRequest: DeleteLinkRequest;
+    } | {
+        oneofKind: undefined;
+    };
+}
+/**
+ * Cloud Logging specific location metadata.
+ *
+ * @generated from protobuf message google.logging.v2.LocationMetadata
+ */
+export interface LocationMetadata {
+    /**
+     * Indicates whether or not Log Analytics features are supported in the given
+     * location.
+     *
+     * @generated from protobuf field: bool log_analytics_enabled = 1;
+     */
+    logAnalyticsEnabled: boolean;
 }
 /**
  * List of different operation states.
@@ -1699,6 +2050,140 @@ export enum OperationState {
      */
     CANCELLED = 6
 }
+/**
+ * LogBucket lifecycle states.
+ *
+ * @generated from protobuf enum google.logging.v2.LifecycleState
+ */
+export enum LifecycleState {
+    /**
+     * Unspecified state. This is only used/useful for distinguishing unset
+     * values.
+     *
+     * @generated from protobuf enum value: LIFECYCLE_STATE_UNSPECIFIED = 0;
+     */
+    LIFECYCLE_STATE_UNSPECIFIED = 0,
+    /**
+     * The normal and active state.
+     *
+     * @generated from protobuf enum value: ACTIVE = 1;
+     */
+    ACTIVE = 1,
+    /**
+     * The resource has been marked for deletion by the user. For some resources
+     * (e.g. buckets), this can be reversed by an un-delete operation.
+     *
+     * @generated from protobuf enum value: DELETE_REQUESTED = 2;
+     */
+    DELETE_REQUESTED = 2,
+    /**
+     * The resource has been marked for an update by the user. It will remain in
+     * this state until the update is complete.
+     *
+     * @generated from protobuf enum value: UPDATING = 3;
+     */
+    UPDATING = 3,
+    /**
+     * The resource has been marked for creation by the user. It will remain in
+     * this state until the creation is complete.
+     *
+     * @generated from protobuf enum value: CREATING = 4;
+     */
+    CREATING = 4,
+    /**
+     * The resource is in an INTERNAL error state.
+     *
+     * @generated from protobuf enum value: FAILED = 5;
+     */
+    FAILED = 5
+}
+/**
+ * IndexType is used for custom indexing. It describes the type of an indexed
+ * field.
+ *
+ * @generated from protobuf enum google.logging.v2.IndexType
+ */
+export enum IndexType {
+    /**
+     * The index's type is unspecified.
+     *
+     * @generated from protobuf enum value: INDEX_TYPE_UNSPECIFIED = 0;
+     */
+    UNSPECIFIED = 0,
+    /**
+     * The index is a string-type index.
+     *
+     * @generated from protobuf enum value: INDEX_TYPE_STRING = 1;
+     */
+    STRING = 1,
+    /**
+     * The index is a integer-type index.
+     *
+     * @generated from protobuf enum value: INDEX_TYPE_INTEGER = 2;
+     */
+    INTEGER = 2
+}
+// @generated message type with reflection information, may provide speed optimized methods
+class IndexConfig$Type extends MessageType<IndexConfig> {
+    constructor() {
+        super("google.logging.v2.IndexConfig", [
+            { no: 1, name: "field_path", kind: "scalar", T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["REQUIRED"] } },
+            { no: 2, name: "type", kind: "enum", T: () => ["google.logging.v2.IndexType", IndexType, "INDEX_TYPE_"], options: { "google.api.field_behavior": ["REQUIRED"] } },
+            { no: 3, name: "create_time", kind: "message", T: () => Timestamp, options: { "google.api.field_behavior": ["OUTPUT_ONLY"] } }
+        ]);
+    }
+    create(value?: PartialMessage<IndexConfig>): IndexConfig {
+        const message = { fieldPath: "", type: 0 };
+        globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
+        if (value !== undefined)
+            reflectionMergePartial<IndexConfig>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: IndexConfig): IndexConfig {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* string field_path */ 1:
+                    message.fieldPath = reader.string();
+                    break;
+                case /* google.logging.v2.IndexType type */ 2:
+                    message.type = reader.int32();
+                    break;
+                case /* google.protobuf.Timestamp create_time */ 3:
+                    message.createTime = Timestamp.internalBinaryRead(reader, reader.uint32(), options, message.createTime);
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: IndexConfig, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* string field_path = 1; */
+        if (message.fieldPath !== "")
+            writer.tag(1, WireType.LengthDelimited).string(message.fieldPath);
+        /* google.logging.v2.IndexType type = 2; */
+        if (message.type !== 0)
+            writer.tag(2, WireType.Varint).int32(message.type);
+        /* google.protobuf.Timestamp create_time = 3; */
+        if (message.createTime)
+            Timestamp.internalBinaryWrite(message.createTime, writer.tag(3, WireType.LengthDelimited).fork(), options).join();
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message google.logging.v2.IndexConfig
+ */
+export const IndexConfig = new IndexConfig$Type();
 // @generated message type with reflection information, may provide speed optimized methods
 class LogBucket$Type extends MessageType<LogBucket> {
     constructor() {
@@ -1710,12 +2195,14 @@ class LogBucket$Type extends MessageType<LogBucket> {
             { no: 11, name: "retention_days", kind: "scalar", T: 5 /*ScalarType.INT32*/ },
             { no: 9, name: "locked", kind: "scalar", T: 8 /*ScalarType.BOOL*/ },
             { no: 12, name: "lifecycle_state", kind: "enum", T: () => ["google.logging.v2.LifecycleState", LifecycleState], options: { "google.api.field_behavior": ["OUTPUT_ONLY"] } },
+            { no: 14, name: "analytics_enabled", kind: "scalar", T: 8 /*ScalarType.BOOL*/ },
             { no: 15, name: "restricted_fields", kind: "scalar", repeat: 2 /*RepeatType.UNPACKED*/, T: 9 /*ScalarType.STRING*/ },
+            { no: 17, name: "index_configs", kind: "message", repeat: 1 /*RepeatType.PACKED*/, T: () => IndexConfig },
             { no: 19, name: "cmek_settings", kind: "message", T: () => CmekSettings }
         ], { "google.api.resource": { type: "logging.googleapis.com/LogBucket", pattern: ["projects/{project}/locations/{location}/buckets/{bucket}", "organizations/{organization}/locations/{location}/buckets/{bucket}", "folders/{folder}/locations/{location}/buckets/{bucket}", "billingAccounts/{billing_account}/locations/{location}/buckets/{bucket}"] } });
     }
     create(value?: PartialMessage<LogBucket>): LogBucket {
-        const message = { name: "", description: "", retentionDays: 0, locked: false, lifecycleState: 0, restrictedFields: [] };
+        const message = { name: "", description: "", retentionDays: 0, locked: false, lifecycleState: 0, analyticsEnabled: false, restrictedFields: [], indexConfigs: [] };
         globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
         if (value !== undefined)
             reflectionMergePartial<LogBucket>(this, message, value);
@@ -1747,8 +2234,14 @@ class LogBucket$Type extends MessageType<LogBucket> {
                 case /* google.logging.v2.LifecycleState lifecycle_state */ 12:
                     message.lifecycleState = reader.int32();
                     break;
+                case /* bool analytics_enabled */ 14:
+                    message.analyticsEnabled = reader.bool();
+                    break;
                 case /* repeated string restricted_fields */ 15:
                     message.restrictedFields.push(reader.string());
+                    break;
+                case /* repeated google.logging.v2.IndexConfig index_configs */ 17:
+                    message.indexConfigs.push(IndexConfig.internalBinaryRead(reader, reader.uint32(), options));
                     break;
                 case /* google.logging.v2.CmekSettings cmek_settings */ 19:
                     message.cmekSettings = CmekSettings.internalBinaryRead(reader, reader.uint32(), options, message.cmekSettings);
@@ -1786,9 +2279,15 @@ class LogBucket$Type extends MessageType<LogBucket> {
         /* google.logging.v2.LifecycleState lifecycle_state = 12; */
         if (message.lifecycleState !== 0)
             writer.tag(12, WireType.Varint).int32(message.lifecycleState);
+        /* bool analytics_enabled = 14; */
+        if (message.analyticsEnabled !== false)
+            writer.tag(14, WireType.Varint).bool(message.analyticsEnabled);
         /* repeated string restricted_fields = 15; */
         for (let i = 0; i < message.restrictedFields.length; i++)
             writer.tag(15, WireType.LengthDelimited).string(message.restrictedFields[i]);
+        /* repeated google.logging.v2.IndexConfig index_configs = 17; */
+        for (let i = 0; i < message.indexConfigs.length; i++)
+            IndexConfig.internalBinaryWrite(message.indexConfigs[i], writer.tag(17, WireType.LengthDelimited).fork(), options).join();
         /* google.logging.v2.CmekSettings cmek_settings = 19; */
         if (message.cmekSettings)
             CmekSettings.internalBinaryWrite(message.cmekSettings, writer.tag(19, WireType.LengthDelimited).fork(), options).join();
@@ -2004,6 +2503,128 @@ class LogSink$Type extends MessageType<LogSink> {
  * @generated MessageType for protobuf message google.logging.v2.LogSink
  */
 export const LogSink = new LogSink$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class BigQueryDataset$Type extends MessageType<BigQueryDataset> {
+    constructor() {
+        super("google.logging.v2.BigQueryDataset", [
+            { no: 1, name: "dataset_id", kind: "scalar", T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["OUTPUT_ONLY"] } }
+        ]);
+    }
+    create(value?: PartialMessage<BigQueryDataset>): BigQueryDataset {
+        const message = { datasetId: "" };
+        globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
+        if (value !== undefined)
+            reflectionMergePartial<BigQueryDataset>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: BigQueryDataset): BigQueryDataset {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* string dataset_id */ 1:
+                    message.datasetId = reader.string();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: BigQueryDataset, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* string dataset_id = 1; */
+        if (message.datasetId !== "")
+            writer.tag(1, WireType.LengthDelimited).string(message.datasetId);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message google.logging.v2.BigQueryDataset
+ */
+export const BigQueryDataset = new BigQueryDataset$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class Link$Type extends MessageType<Link> {
+    constructor() {
+        super("google.logging.v2.Link", [
+            { no: 1, name: "name", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
+            { no: 2, name: "description", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
+            { no: 3, name: "create_time", kind: "message", T: () => Timestamp, options: { "google.api.field_behavior": ["OUTPUT_ONLY"] } },
+            { no: 4, name: "lifecycle_state", kind: "enum", T: () => ["google.logging.v2.LifecycleState", LifecycleState], options: { "google.api.field_behavior": ["OUTPUT_ONLY"] } },
+            { no: 5, name: "bigquery_dataset", kind: "message", T: () => BigQueryDataset }
+        ], { "google.api.resource": { type: "logging.googleapis.com/Link", pattern: ["projects/{project}/locations/{location}/buckets/{bucket}/links/{link}", "organizations/{organization}/locations/{location}/buckets/{bucket}/links/{link}", "folders/{folder}/locations/{location}/buckets/{bucket}/links/{link}", "billingAccounts/{billing_account}/locations/{location}/buckets/{bucket}/links/{link}"] } });
+    }
+    create(value?: PartialMessage<Link>): Link {
+        const message = { name: "", description: "", lifecycleState: 0 };
+        globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
+        if (value !== undefined)
+            reflectionMergePartial<Link>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: Link): Link {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* string name */ 1:
+                    message.name = reader.string();
+                    break;
+                case /* string description */ 2:
+                    message.description = reader.string();
+                    break;
+                case /* google.protobuf.Timestamp create_time */ 3:
+                    message.createTime = Timestamp.internalBinaryRead(reader, reader.uint32(), options, message.createTime);
+                    break;
+                case /* google.logging.v2.LifecycleState lifecycle_state */ 4:
+                    message.lifecycleState = reader.int32();
+                    break;
+                case /* google.logging.v2.BigQueryDataset bigquery_dataset */ 5:
+                    message.bigqueryDataset = BigQueryDataset.internalBinaryRead(reader, reader.uint32(), options, message.bigqueryDataset);
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: Link, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* string name = 1; */
+        if (message.name !== "")
+            writer.tag(1, WireType.LengthDelimited).string(message.name);
+        /* string description = 2; */
+        if (message.description !== "")
+            writer.tag(2, WireType.LengthDelimited).string(message.description);
+        /* google.protobuf.Timestamp create_time = 3; */
+        if (message.createTime)
+            Timestamp.internalBinaryWrite(message.createTime, writer.tag(3, WireType.LengthDelimited).fork(), options).join();
+        /* google.logging.v2.LifecycleState lifecycle_state = 4; */
+        if (message.lifecycleState !== 0)
+            writer.tag(4, WireType.Varint).int32(message.lifecycleState);
+        /* google.logging.v2.BigQueryDataset bigquery_dataset = 5; */
+        if (message.bigqueryDataset)
+            BigQueryDataset.internalBinaryWrite(message.bigqueryDataset, writer.tag(5, WireType.LengthDelimited).fork(), options).join();
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message google.logging.v2.Link
+ */
+export const Link = new Link$Type();
 // @generated message type with reflection information, may provide speed optimized methods
 class BigQueryOptions$Type extends MessageType<BigQueryOptions> {
     constructor() {
@@ -3106,6 +3727,276 @@ class DeleteSinkRequest$Type extends MessageType<DeleteSinkRequest> {
  */
 export const DeleteSinkRequest = new DeleteSinkRequest$Type();
 // @generated message type with reflection information, may provide speed optimized methods
+class CreateLinkRequest$Type extends MessageType<CreateLinkRequest> {
+    constructor() {
+        super("google.logging.v2.CreateLinkRequest", [
+            { no: 1, name: "parent", kind: "scalar", T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["REQUIRED"], "google.api.resource_reference": { childType: "logging.googleapis.com/Link" } } },
+            { no: 2, name: "link", kind: "message", T: () => Link, options: { "google.api.field_behavior": ["REQUIRED"] } },
+            { no: 3, name: "link_id", kind: "scalar", T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["REQUIRED"] } }
+        ]);
+    }
+    create(value?: PartialMessage<CreateLinkRequest>): CreateLinkRequest {
+        const message = { parent: "", linkId: "" };
+        globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
+        if (value !== undefined)
+            reflectionMergePartial<CreateLinkRequest>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: CreateLinkRequest): CreateLinkRequest {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* string parent */ 1:
+                    message.parent = reader.string();
+                    break;
+                case /* google.logging.v2.Link link */ 2:
+                    message.link = Link.internalBinaryRead(reader, reader.uint32(), options, message.link);
+                    break;
+                case /* string link_id */ 3:
+                    message.linkId = reader.string();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: CreateLinkRequest, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* string parent = 1; */
+        if (message.parent !== "")
+            writer.tag(1, WireType.LengthDelimited).string(message.parent);
+        /* google.logging.v2.Link link = 2; */
+        if (message.link)
+            Link.internalBinaryWrite(message.link, writer.tag(2, WireType.LengthDelimited).fork(), options).join();
+        /* string link_id = 3; */
+        if (message.linkId !== "")
+            writer.tag(3, WireType.LengthDelimited).string(message.linkId);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message google.logging.v2.CreateLinkRequest
+ */
+export const CreateLinkRequest = new CreateLinkRequest$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class DeleteLinkRequest$Type extends MessageType<DeleteLinkRequest> {
+    constructor() {
+        super("google.logging.v2.DeleteLinkRequest", [
+            { no: 1, name: "name", kind: "scalar", T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["REQUIRED"], "google.api.resource_reference": { type: "logging.googleapis.com/Link" } } }
+        ]);
+    }
+    create(value?: PartialMessage<DeleteLinkRequest>): DeleteLinkRequest {
+        const message = { name: "" };
+        globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
+        if (value !== undefined)
+            reflectionMergePartial<DeleteLinkRequest>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: DeleteLinkRequest): DeleteLinkRequest {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* string name */ 1:
+                    message.name = reader.string();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: DeleteLinkRequest, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* string name = 1; */
+        if (message.name !== "")
+            writer.tag(1, WireType.LengthDelimited).string(message.name);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message google.logging.v2.DeleteLinkRequest
+ */
+export const DeleteLinkRequest = new DeleteLinkRequest$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class ListLinksRequest$Type extends MessageType<ListLinksRequest> {
+    constructor() {
+        super("google.logging.v2.ListLinksRequest", [
+            { no: 1, name: "parent", kind: "scalar", T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["REQUIRED"], "google.api.resource_reference": { childType: "logging.googleapis.com/Link" } } },
+            { no: 2, name: "page_token", kind: "scalar", T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["OPTIONAL"] } },
+            { no: 3, name: "page_size", kind: "scalar", T: 5 /*ScalarType.INT32*/, options: { "google.api.field_behavior": ["OPTIONAL"] } }
+        ]);
+    }
+    create(value?: PartialMessage<ListLinksRequest>): ListLinksRequest {
+        const message = { parent: "", pageToken: "", pageSize: 0 };
+        globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
+        if (value !== undefined)
+            reflectionMergePartial<ListLinksRequest>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: ListLinksRequest): ListLinksRequest {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* string parent */ 1:
+                    message.parent = reader.string();
+                    break;
+                case /* string page_token */ 2:
+                    message.pageToken = reader.string();
+                    break;
+                case /* int32 page_size */ 3:
+                    message.pageSize = reader.int32();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: ListLinksRequest, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* string parent = 1; */
+        if (message.parent !== "")
+            writer.tag(1, WireType.LengthDelimited).string(message.parent);
+        /* string page_token = 2; */
+        if (message.pageToken !== "")
+            writer.tag(2, WireType.LengthDelimited).string(message.pageToken);
+        /* int32 page_size = 3; */
+        if (message.pageSize !== 0)
+            writer.tag(3, WireType.Varint).int32(message.pageSize);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message google.logging.v2.ListLinksRequest
+ */
+export const ListLinksRequest = new ListLinksRequest$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class ListLinksResponse$Type extends MessageType<ListLinksResponse> {
+    constructor() {
+        super("google.logging.v2.ListLinksResponse", [
+            { no: 1, name: "links", kind: "message", repeat: 1 /*RepeatType.PACKED*/, T: () => Link },
+            { no: 2, name: "next_page_token", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
+        ]);
+    }
+    create(value?: PartialMessage<ListLinksResponse>): ListLinksResponse {
+        const message = { links: [], nextPageToken: "" };
+        globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
+        if (value !== undefined)
+            reflectionMergePartial<ListLinksResponse>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: ListLinksResponse): ListLinksResponse {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* repeated google.logging.v2.Link links */ 1:
+                    message.links.push(Link.internalBinaryRead(reader, reader.uint32(), options));
+                    break;
+                case /* string next_page_token */ 2:
+                    message.nextPageToken = reader.string();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: ListLinksResponse, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* repeated google.logging.v2.Link links = 1; */
+        for (let i = 0; i < message.links.length; i++)
+            Link.internalBinaryWrite(message.links[i], writer.tag(1, WireType.LengthDelimited).fork(), options).join();
+        /* string next_page_token = 2; */
+        if (message.nextPageToken !== "")
+            writer.tag(2, WireType.LengthDelimited).string(message.nextPageToken);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message google.logging.v2.ListLinksResponse
+ */
+export const ListLinksResponse = new ListLinksResponse$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class GetLinkRequest$Type extends MessageType<GetLinkRequest> {
+    constructor() {
+        super("google.logging.v2.GetLinkRequest", [
+            { no: 1, name: "name", kind: "scalar", T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["REQUIRED"], "google.api.resource_reference": { type: "logging.googleapis.com/Link" } } }
+        ]);
+    }
+    create(value?: PartialMessage<GetLinkRequest>): GetLinkRequest {
+        const message = { name: "" };
+        globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
+        if (value !== undefined)
+            reflectionMergePartial<GetLinkRequest>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: GetLinkRequest): GetLinkRequest {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* string name */ 1:
+                    message.name = reader.string();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: GetLinkRequest, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* string name = 1; */
+        if (message.name !== "")
+            writer.tag(1, WireType.LengthDelimited).string(message.name);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message google.logging.v2.GetLinkRequest
+ */
+export const GetLinkRequest = new GetLinkRequest$Type();
+// @generated message type with reflection information, may provide speed optimized methods
 class LogExclusion$Type extends MessageType<LogExclusion> {
     constructor() {
         super("google.logging.v2.LogExclusion", [
@@ -3625,11 +4516,12 @@ class CmekSettings$Type extends MessageType<CmekSettings> {
         super("google.logging.v2.CmekSettings", [
             { no: 1, name: "name", kind: "scalar", T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["OUTPUT_ONLY"] } },
             { no: 2, name: "kms_key_name", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
+            { no: 4, name: "kms_key_version_name", kind: "scalar", T: 9 /*ScalarType.STRING*/ },
             { no: 3, name: "service_account_id", kind: "scalar", T: 9 /*ScalarType.STRING*/, options: { "google.api.field_behavior": ["OUTPUT_ONLY"] } }
         ], { "google.api.resource": { type: "logging.googleapis.com/CmekSettings", pattern: ["projects/{project}/cmekSettings", "organizations/{organization}/cmekSettings", "folders/{folder}/cmekSettings", "billingAccounts/{billing_account}/cmekSettings"] } });
     }
     create(value?: PartialMessage<CmekSettings>): CmekSettings {
-        const message = { name: "", kmsKeyName: "", serviceAccountId: "" };
+        const message = { name: "", kmsKeyName: "", kmsKeyVersionName: "", serviceAccountId: "" };
         globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
         if (value !== undefined)
             reflectionMergePartial<CmekSettings>(this, message, value);
@@ -3645,6 +4537,9 @@ class CmekSettings$Type extends MessageType<CmekSettings> {
                     break;
                 case /* string kms_key_name */ 2:
                     message.kmsKeyName = reader.string();
+                    break;
+                case /* string kms_key_version_name */ 4:
+                    message.kmsKeyVersionName = reader.string();
                     break;
                 case /* string service_account_id */ 3:
                     message.serviceAccountId = reader.string();
@@ -3667,6 +4562,9 @@ class CmekSettings$Type extends MessageType<CmekSettings> {
         /* string kms_key_name = 2; */
         if (message.kmsKeyName !== "")
             writer.tag(2, WireType.LengthDelimited).string(message.kmsKeyName);
+        /* string kms_key_version_name = 4; */
+        if (message.kmsKeyVersionName !== "")
+            writer.tag(4, WireType.LengthDelimited).string(message.kmsKeyVersionName);
         /* string service_account_id = 3; */
         if (message.serviceAccountId !== "")
             writer.tag(3, WireType.LengthDelimited).string(message.serviceAccountId);
@@ -4060,18 +4958,229 @@ class CopyLogEntriesResponse$Type extends MessageType<CopyLogEntriesResponse> {
  * @generated MessageType for protobuf message google.logging.v2.CopyLogEntriesResponse
  */
 export const CopyLogEntriesResponse = new CopyLogEntriesResponse$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class BucketMetadata$Type extends MessageType<BucketMetadata> {
+    constructor() {
+        super("google.logging.v2.BucketMetadata", [
+            { no: 1, name: "start_time", kind: "message", T: () => Timestamp },
+            { no: 2, name: "end_time", kind: "message", T: () => Timestamp },
+            { no: 3, name: "state", kind: "enum", T: () => ["google.logging.v2.OperationState", OperationState, "OPERATION_STATE_"] },
+            { no: 4, name: "create_bucket_request", kind: "message", oneof: "request", T: () => CreateBucketRequest },
+            { no: 5, name: "update_bucket_request", kind: "message", oneof: "request", T: () => UpdateBucketRequest }
+        ]);
+    }
+    create(value?: PartialMessage<BucketMetadata>): BucketMetadata {
+        const message = { state: 0, request: { oneofKind: undefined } };
+        globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
+        if (value !== undefined)
+            reflectionMergePartial<BucketMetadata>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: BucketMetadata): BucketMetadata {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* google.protobuf.Timestamp start_time */ 1:
+                    message.startTime = Timestamp.internalBinaryRead(reader, reader.uint32(), options, message.startTime);
+                    break;
+                case /* google.protobuf.Timestamp end_time */ 2:
+                    message.endTime = Timestamp.internalBinaryRead(reader, reader.uint32(), options, message.endTime);
+                    break;
+                case /* google.logging.v2.OperationState state */ 3:
+                    message.state = reader.int32();
+                    break;
+                case /* google.logging.v2.CreateBucketRequest create_bucket_request */ 4:
+                    message.request = {
+                        oneofKind: "createBucketRequest",
+                        createBucketRequest: CreateBucketRequest.internalBinaryRead(reader, reader.uint32(), options, (message.request as any).createBucketRequest)
+                    };
+                    break;
+                case /* google.logging.v2.UpdateBucketRequest update_bucket_request */ 5:
+                    message.request = {
+                        oneofKind: "updateBucketRequest",
+                        updateBucketRequest: UpdateBucketRequest.internalBinaryRead(reader, reader.uint32(), options, (message.request as any).updateBucketRequest)
+                    };
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: BucketMetadata, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* google.protobuf.Timestamp start_time = 1; */
+        if (message.startTime)
+            Timestamp.internalBinaryWrite(message.startTime, writer.tag(1, WireType.LengthDelimited).fork(), options).join();
+        /* google.protobuf.Timestamp end_time = 2; */
+        if (message.endTime)
+            Timestamp.internalBinaryWrite(message.endTime, writer.tag(2, WireType.LengthDelimited).fork(), options).join();
+        /* google.logging.v2.OperationState state = 3; */
+        if (message.state !== 0)
+            writer.tag(3, WireType.Varint).int32(message.state);
+        /* google.logging.v2.CreateBucketRequest create_bucket_request = 4; */
+        if (message.request.oneofKind === "createBucketRequest")
+            CreateBucketRequest.internalBinaryWrite(message.request.createBucketRequest, writer.tag(4, WireType.LengthDelimited).fork(), options).join();
+        /* google.logging.v2.UpdateBucketRequest update_bucket_request = 5; */
+        if (message.request.oneofKind === "updateBucketRequest")
+            UpdateBucketRequest.internalBinaryWrite(message.request.updateBucketRequest, writer.tag(5, WireType.LengthDelimited).fork(), options).join();
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message google.logging.v2.BucketMetadata
+ */
+export const BucketMetadata = new BucketMetadata$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class LinkMetadata$Type extends MessageType<LinkMetadata> {
+    constructor() {
+        super("google.logging.v2.LinkMetadata", [
+            { no: 1, name: "start_time", kind: "message", T: () => Timestamp },
+            { no: 2, name: "end_time", kind: "message", T: () => Timestamp },
+            { no: 3, name: "state", kind: "enum", T: () => ["google.logging.v2.OperationState", OperationState, "OPERATION_STATE_"] },
+            { no: 4, name: "create_link_request", kind: "message", oneof: "request", T: () => CreateLinkRequest },
+            { no: 5, name: "delete_link_request", kind: "message", oneof: "request", T: () => DeleteLinkRequest }
+        ]);
+    }
+    create(value?: PartialMessage<LinkMetadata>): LinkMetadata {
+        const message = { state: 0, request: { oneofKind: undefined } };
+        globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
+        if (value !== undefined)
+            reflectionMergePartial<LinkMetadata>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: LinkMetadata): LinkMetadata {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* google.protobuf.Timestamp start_time */ 1:
+                    message.startTime = Timestamp.internalBinaryRead(reader, reader.uint32(), options, message.startTime);
+                    break;
+                case /* google.protobuf.Timestamp end_time */ 2:
+                    message.endTime = Timestamp.internalBinaryRead(reader, reader.uint32(), options, message.endTime);
+                    break;
+                case /* google.logging.v2.OperationState state */ 3:
+                    message.state = reader.int32();
+                    break;
+                case /* google.logging.v2.CreateLinkRequest create_link_request */ 4:
+                    message.request = {
+                        oneofKind: "createLinkRequest",
+                        createLinkRequest: CreateLinkRequest.internalBinaryRead(reader, reader.uint32(), options, (message.request as any).createLinkRequest)
+                    };
+                    break;
+                case /* google.logging.v2.DeleteLinkRequest delete_link_request */ 5:
+                    message.request = {
+                        oneofKind: "deleteLinkRequest",
+                        deleteLinkRequest: DeleteLinkRequest.internalBinaryRead(reader, reader.uint32(), options, (message.request as any).deleteLinkRequest)
+                    };
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: LinkMetadata, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* google.protobuf.Timestamp start_time = 1; */
+        if (message.startTime)
+            Timestamp.internalBinaryWrite(message.startTime, writer.tag(1, WireType.LengthDelimited).fork(), options).join();
+        /* google.protobuf.Timestamp end_time = 2; */
+        if (message.endTime)
+            Timestamp.internalBinaryWrite(message.endTime, writer.tag(2, WireType.LengthDelimited).fork(), options).join();
+        /* google.logging.v2.OperationState state = 3; */
+        if (message.state !== 0)
+            writer.tag(3, WireType.Varint).int32(message.state);
+        /* google.logging.v2.CreateLinkRequest create_link_request = 4; */
+        if (message.request.oneofKind === "createLinkRequest")
+            CreateLinkRequest.internalBinaryWrite(message.request.createLinkRequest, writer.tag(4, WireType.LengthDelimited).fork(), options).join();
+        /* google.logging.v2.DeleteLinkRequest delete_link_request = 5; */
+        if (message.request.oneofKind === "deleteLinkRequest")
+            DeleteLinkRequest.internalBinaryWrite(message.request.deleteLinkRequest, writer.tag(5, WireType.LengthDelimited).fork(), options).join();
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message google.logging.v2.LinkMetadata
+ */
+export const LinkMetadata = new LinkMetadata$Type();
+// @generated message type with reflection information, may provide speed optimized methods
+class LocationMetadata$Type extends MessageType<LocationMetadata> {
+    constructor() {
+        super("google.logging.v2.LocationMetadata", [
+            { no: 1, name: "log_analytics_enabled", kind: "scalar", T: 8 /*ScalarType.BOOL*/ }
+        ]);
+    }
+    create(value?: PartialMessage<LocationMetadata>): LocationMetadata {
+        const message = { logAnalyticsEnabled: false };
+        globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
+        if (value !== undefined)
+            reflectionMergePartial<LocationMetadata>(this, message, value);
+        return message;
+    }
+    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: LocationMetadata): LocationMetadata {
+        let message = target ?? this.create(), end = reader.pos + length;
+        while (reader.pos < end) {
+            let [fieldNo, wireType] = reader.tag();
+            switch (fieldNo) {
+                case /* bool log_analytics_enabled */ 1:
+                    message.logAnalyticsEnabled = reader.bool();
+                    break;
+                default:
+                    let u = options.readUnknownField;
+                    if (u === "throw")
+                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);
+                    let d = reader.skip(wireType);
+                    if (u !== false)
+                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);
+            }
+        }
+        return message;
+    }
+    internalBinaryWrite(message: LocationMetadata, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {
+        /* bool log_analytics_enabled = 1; */
+        if (message.logAnalyticsEnabled !== false)
+            writer.tag(1, WireType.Varint).bool(message.logAnalyticsEnabled);
+        let u = options.writeUnknownFields;
+        if (u !== false)
+            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);
+        return writer;
+    }
+}
+/**
+ * @generated MessageType for protobuf message google.logging.v2.LocationMetadata
+ */
+export const LocationMetadata = new LocationMetadata$Type();
 /**
  * @generated ServiceType for protobuf service google.logging.v2.ConfigServiceV2
  */
 export const ConfigServiceV2 = new ServiceType("google.logging.v2.ConfigServiceV2", [
     { name: "ListBuckets", options: { "google.api.http": { get: "/v2/{parent=*/*/locations/*}/buckets", additionalBindings: [{ get: "/v2/{parent=projects/*/locations/*}/buckets" }, { get: "/v2/{parent=organizations/*/locations/*}/buckets" }, { get: "/v2/{parent=folders/*/locations/*}/buckets" }, { get: "/v2/{parent=billingAccounts/*/locations/*}/buckets" }] }, "google.api.method_signature": ["parent"] }, I: ListBucketsRequest, O: ListBucketsResponse },
-    { name: "GetBucket", options: { "google.api.http": { get: "/v2/{name=*/*/locations/*/buckets/*}", additionalBindings: [{ get: "/v2/{name=projects/*/locations/*/buckets/*}" }, { get: "/v2/{name=organizations/*/locations/*/buckets/*}" }, { get: "/v2/{name=folders/*/locations/*/buckets/*}" }, { get: "/v2/{name=billingAccounts/*/buckets/*}" }] } }, I: GetBucketRequest, O: LogBucket },
+    { name: "GetBucket", options: { "google.api.http": { get: "/v2/{name=*/*/locations/*/buckets/*}", additionalBindings: [{ get: "/v2/{name=projects/*/locations/*/buckets/*}" }, { get: "/v2/{name=organizations/*/locations/*/buckets/*}" }, { get: "/v2/{name=folders/*/locations/*/buckets/*}" }, { get: "/v2/{name=billingAccounts/*/locations/*/buckets/*}" }] } }, I: GetBucketRequest, O: LogBucket },
+    { name: "CreateBucketAsync", options: { "google.api.http": { post: "/v2/{parent=*/*/locations/*}/buckets:createAsync", body: "bucket", additionalBindings: [{ post: "/v2/{parent=projects/*/locations/*}/buckets:createAsync", body: "bucket" }, { post: "/v2/{parent=organizations/*/locations/*}/buckets:createAsync", body: "bucket" }, { post: "/v2/{parent=folders/*/locations/*}/buckets:createAsync", body: "bucket" }, { post: "/v2/{parent=billingAccounts/*/locations/*}/buckets:createAsync", body: "bucket" }] }, "google.longrunning.operation_info": { responseType: "LogBucket", metadataType: "BucketMetadata" } }, I: CreateBucketRequest, O: Operation },
+    { name: "UpdateBucketAsync", options: { "google.api.http": { post: "/v2/{name=*/*/locations/*/buckets/*}:updateAsync", body: "bucket", additionalBindings: [{ post: "/v2/{name=projects/*/locations/*/buckets/*}:updateAsync", body: "bucket" }, { post: "/v2/{name=organizations/*/locations/*/buckets/*}:updateAsync", body: "bucket" }, { post: "/v2/{name=folders/*/locations/*/buckets/*}:updateAsync", body: "bucket" }, { post: "/v2/{name=billingAccounts/*/locations/*/buckets/*}:updateAsync", body: "bucket" }] }, "google.longrunning.operation_info": { responseType: "LogBucket", metadataType: "BucketMetadata" } }, I: UpdateBucketRequest, O: Operation },
     { name: "CreateBucket", options: { "google.api.http": { post: "/v2/{parent=*/*/locations/*}/buckets", body: "bucket", additionalBindings: [{ post: "/v2/{parent=projects/*/locations/*}/buckets", body: "bucket" }, { post: "/v2/{parent=organizations/*/locations/*}/buckets", body: "bucket" }, { post: "/v2/{parent=folders/*/locations/*}/buckets", body: "bucket" }, { post: "/v2/{parent=billingAccounts/*/locations/*}/buckets", body: "bucket" }] } }, I: CreateBucketRequest, O: LogBucket },
     { name: "UpdateBucket", options: { "google.api.http": { patch: "/v2/{name=*/*/locations/*/buckets/*}", body: "bucket", additionalBindings: [{ patch: "/v2/{name=projects/*/locations/*/buckets/*}", body: "bucket" }, { patch: "/v2/{name=organizations/*/locations/*/buckets/*}", body: "bucket" }, { patch: "/v2/{name=folders/*/locations/*/buckets/*}", body: "bucket" }, { patch: "/v2/{name=billingAccounts/*/locations/*/buckets/*}", body: "bucket" }] } }, I: UpdateBucketRequest, O: LogBucket },
     { name: "DeleteBucket", options: { "google.api.http": { delete: "/v2/{name=*/*/locations/*/buckets/*}", additionalBindings: [{ delete: "/v2/{name=projects/*/locations/*/buckets/*}" }, { delete: "/v2/{name=organizations/*/locations/*/buckets/*}" }, { delete: "/v2/{name=folders/*/locations/*/buckets/*}" }, { delete: "/v2/{name=billingAccounts/*/locations/*/buckets/*}" }] } }, I: DeleteBucketRequest, O: Empty },
     { name: "UndeleteBucket", options: { "google.api.http": { post: "/v2/{name=*/*/locations/*/buckets/*}:undelete", body: "*", additionalBindings: [{ post: "/v2/{name=projects/*/locations/*/buckets/*}:undelete", body: "*" }, { post: "/v2/{name=organizations/*/locations/*/buckets/*}:undelete", body: "*" }, { post: "/v2/{name=folders/*/locations/*/buckets/*}:undelete", body: "*" }, { post: "/v2/{name=billingAccounts/*/locations/*/buckets/*}:undelete", body: "*" }] } }, I: UndeleteBucketRequest, O: Empty },
     { name: "ListViews", options: { "google.api.http": { get: "/v2/{parent=*/*/locations/*/buckets/*}/views", additionalBindings: [{ get: "/v2/{parent=projects/*/locations/*/buckets/*}/views" }, { get: "/v2/{parent=organizations/*/locations/*/buckets/*}/views" }, { get: "/v2/{parent=folders/*/locations/*/buckets/*}/views" }, { get: "/v2/{parent=billingAccounts/*/locations/*/buckets/*}/views" }] }, "google.api.method_signature": ["parent"] }, I: ListViewsRequest, O: ListViewsResponse },
-    { name: "GetView", options: { "google.api.http": { get: "/v2/{name=*/*/locations/*/buckets/*/views/*}", additionalBindings: [{ get: "/v2/{name=projects/*/locations/*/buckets/*/views/*}" }, { get: "/v2/{name=organizations/*/locations/*/buckets/*/views/*}" }, { get: "/v2/{name=folders/*/locations/*/buckets/*/views/*}" }, { get: "/v2/{name=billingAccounts/*/buckets/*/views/*}" }] } }, I: GetViewRequest, O: LogView },
+    { name: "GetView", options: { "google.api.http": { get: "/v2/{name=*/*/locations/*/buckets/*/views/*}", additionalBindings: [{ get: "/v2/{name=projects/*/locations/*/buckets/*/views/*}" }, { get: "/v2/{name=organizations/*/locations/*/buckets/*/views/*}" }, { get: "/v2/{name=folders/*/locations/*/buckets/*/views/*}" }, { get: "/v2/{name=billingAccounts/*/locations/*/buckets/*/views/*}" }] } }, I: GetViewRequest, O: LogView },
     { name: "CreateView", options: { "google.api.http": { post: "/v2/{parent=*/*/locations/*/buckets/*}/views", body: "view", additionalBindings: [{ post: "/v2/{parent=projects/*/locations/*/buckets/*}/views", body: "view" }, { post: "/v2/{parent=organizations/*/locations/*/buckets/*}/views", body: "view" }, { post: "/v2/{parent=folders/*/locations/*/buckets/*}/views", body: "view" }, { post: "/v2/{parent=billingAccounts/*/locations/*/buckets/*}/views", body: "view" }] } }, I: CreateViewRequest, O: LogView },
     { name: "UpdateView", options: { "google.api.http": { patch: "/v2/{name=*/*/locations/*/buckets/*/views/*}", body: "view", additionalBindings: [{ patch: "/v2/{name=projects/*/locations/*/buckets/*/views/*}", body: "view" }, { patch: "/v2/{name=organizations/*/locations/*/buckets/*/views/*}", body: "view" }, { patch: "/v2/{name=folders/*/locations/*/buckets/*/views/*}", body: "view" }, { patch: "/v2/{name=billingAccounts/*/locations/*/buckets/*/views/*}", body: "view" }] } }, I: UpdateViewRequest, O: LogView },
     { name: "DeleteView", options: { "google.api.http": { delete: "/v2/{name=*/*/locations/*/buckets/*/views/*}", additionalBindings: [{ delete: "/v2/{name=projects/*/locations/*/buckets/*/views/*}" }, { delete: "/v2/{name=organizations/*/locations/*/buckets/*/views/*}" }, { delete: "/v2/{name=folders/*/locations/*/buckets/*/views/*}" }, { delete: "/v2/{name=billingAccounts/*/locations/*/buckets/*/views/*}" }] } }, I: DeleteViewRequest, O: Empty },
@@ -4080,6 +5189,10 @@ export const ConfigServiceV2 = new ServiceType("google.logging.v2.ConfigServiceV
     { name: "CreateSink", options: { "google.api.http": { post: "/v2/{parent=*/*}/sinks", body: "sink", additionalBindings: [{ post: "/v2/{parent=projects/*}/sinks", body: "sink" }, { post: "/v2/{parent=organizations/*}/sinks", body: "sink" }, { post: "/v2/{parent=folders/*}/sinks", body: "sink" }, { post: "/v2/{parent=billingAccounts/*}/sinks", body: "sink" }] }, "google.api.method_signature": ["parent,sink"] }, I: CreateSinkRequest, O: LogSink },
     { name: "UpdateSink", options: { "google.api.http": { put: "/v2/{sink_name=*/*/sinks/*}", body: "sink", additionalBindings: [{ put: "/v2/{sink_name=projects/*/sinks/*}", body: "sink" }, { put: "/v2/{sink_name=organizations/*/sinks/*}", body: "sink" }, { put: "/v2/{sink_name=folders/*/sinks/*}", body: "sink" }, { put: "/v2/{sink_name=billingAccounts/*/sinks/*}", body: "sink" }, { patch: "/v2/{sink_name=projects/*/sinks/*}", body: "sink" }, { patch: "/v2/{sink_name=organizations/*/sinks/*}", body: "sink" }, { patch: "/v2/{sink_name=folders/*/sinks/*}", body: "sink" }, { patch: "/v2/{sink_name=billingAccounts/*/sinks/*}", body: "sink" }] }, "google.api.method_signature": ["sink_name,sink,update_mask", "sink_name,sink"] }, I: UpdateSinkRequest, O: LogSink },
     { name: "DeleteSink", options: { "google.api.http": { delete: "/v2/{sink_name=*/*/sinks/*}", additionalBindings: [{ delete: "/v2/{sink_name=projects/*/sinks/*}" }, { delete: "/v2/{sink_name=organizations/*/sinks/*}" }, { delete: "/v2/{sink_name=folders/*/sinks/*}" }, { delete: "/v2/{sink_name=billingAccounts/*/sinks/*}" }] }, "google.api.method_signature": ["sink_name"] }, I: DeleteSinkRequest, O: Empty },
+    { name: "CreateLink", options: { "google.api.http": { post: "/v2/{parent=*/*/locations/*/buckets/*}/links", body: "link", additionalBindings: [{ post: "/v2/{parent=projects/*/locations/*/buckets/*}/links", body: "link" }, { post: "/v2/{parent=organizations/*/locations/*/buckets/*}/links", body: "link" }, { post: "/v2/{parent=folders/*/locations/*/buckets/*}/links", body: "link" }, { post: "/v2/{parent=billingAccounts/*/locations/*/buckets/*}/links", body: "link" }] }, "google.api.method_signature": ["parent,link,link_id"], "google.longrunning.operation_info": { responseType: "Link", metadataType: "LinkMetadata" } }, I: CreateLinkRequest, O: Operation },
+    { name: "DeleteLink", options: { "google.api.http": { delete: "/v2/{name=*/*/locations/*/buckets/*/links/*}", additionalBindings: [{ delete: "/v2/{name=projects/*/locations/*/buckets/*/links/*}" }, { delete: "/v2/{name=organizations/*/locations/*/buckets/*/links/*}" }, { delete: "/v2/{name=folders/*/locations/*/buckets/*/links/*}" }, { delete: "/v2/{name=billingAccounts/*/locations/*/buckets/*/links/*}" }] }, "google.api.method_signature": ["name"], "google.longrunning.operation_info": { responseType: "google.protobuf.Empty", metadataType: "LinkMetadata" } }, I: DeleteLinkRequest, O: Operation },
+    { name: "ListLinks", options: { "google.api.http": { get: "/v2/{parent=*/*/locations/*/buckets/*}/links", additionalBindings: [{ get: "/v2/{parent=projects/*/locations/*/buckets/*}/links" }, { get: "/v2/{parent=organizations/*/locations/*/buckets/*}/links" }, { get: "/v2/{parent=folders/*/locations/*/buckets/*}/links" }, { get: "/v2/{parent=billingAccounts/*/locations/*/buckets/*}/links" }] }, "google.api.method_signature": ["parent"] }, I: ListLinksRequest, O: ListLinksResponse },
+    { name: "GetLink", options: { "google.api.http": { get: "/v2/{name=*/*/locations/*/buckets/*/links/*}", additionalBindings: [{ get: "/v2/{name=projects/*/locations/*/buckets/*/links/*}" }, { get: "/v2/{name=organizations/*/locations/*/buckets/*/links/*}" }, { get: "/v2/{name=folders/*/locations/*/buckets/*/links/*}" }, { get: "/v2/{name=billingAccounts/*/locations/*/buckets/*/links/*}" }] }, "google.api.method_signature": ["name"] }, I: GetLinkRequest, O: Link },
     { name: "ListExclusions", options: { "google.api.http": { get: "/v2/{parent=*/*}/exclusions", additionalBindings: [{ get: "/v2/{parent=projects/*}/exclusions" }, { get: "/v2/{parent=organizations/*}/exclusions" }, { get: "/v2/{parent=folders/*}/exclusions" }, { get: "/v2/{parent=billingAccounts/*}/exclusions" }] }, "google.api.method_signature": ["parent"] }, I: ListExclusionsRequest, O: ListExclusionsResponse },
     { name: "GetExclusion", options: { "google.api.http": { get: "/v2/{name=*/*/exclusions/*}", additionalBindings: [{ get: "/v2/{name=projects/*/exclusions/*}" }, { get: "/v2/{name=organizations/*/exclusions/*}" }, { get: "/v2/{name=folders/*/exclusions/*}" }, { get: "/v2/{name=billingAccounts/*/exclusions/*}" }] }, "google.api.method_signature": ["name"] }, I: GetExclusionRequest, O: LogExclusion },
     { name: "CreateExclusion", options: { "google.api.http": { post: "/v2/{parent=*/*}/exclusions", body: "exclusion", additionalBindings: [{ post: "/v2/{parent=projects/*}/exclusions", body: "exclusion" }, { post: "/v2/{parent=organizations/*}/exclusions", body: "exclusion" }, { post: "/v2/{parent=folders/*}/exclusions", body: "exclusion" }, { post: "/v2/{parent=billingAccounts/*}/exclusions", body: "exclusion" }] }, "google.api.method_signature": ["parent,exclusion"] }, I: CreateExclusionRequest, O: LogExclusion },

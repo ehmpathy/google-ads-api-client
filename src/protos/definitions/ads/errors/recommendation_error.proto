@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.errors;
+package google.ads.googleads.v26.errors;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Errors";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/errors;errors";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Errors";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/errors;errors";
 option java_multiple_files = true;
 option java_outer_classname = "RecommendationErrorProto";
-option java_package = "com.google.ads.googleads.v11.errors";
+option java_package = "com.google.ads.googleads.v26.errors";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Errors";
-option ruby_package = "Google::Ads::GoogleAds::V11::Errors";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Errors";
+option ruby_package = "Google::Ads::GoogleAds::V26::Errors";
 
 // Proto file describing errors from applying a recommendation.
 
@@ -82,7 +82,91 @@ message RecommendationErrorEnum {
 
     // The recommendation apply request was malformed and invalid.
     INVALID_APPLY_REQUEST = 15;
+
+    // The type of recommendation requested to apply is not supported.
+    RECOMMENDATION_TYPE_APPLY_NOT_SUPPORTED = 17;
+
+    // The target multiplier specified is invalid.
+    INVALID_MULTIPLIER = 18;
+
+    // The passed in advertising_channel_type is not supported.
+    ADVERTISING_CHANNEL_TYPE_GENERATE_NOT_SUPPORTED = 19;
+
+    // The passed in recommendation_type is not supported.
+    RECOMMENDATION_TYPE_GENERATE_NOT_SUPPORTED = 20;
+
+    // One or more recommendation_types need to be passed into the generate
+    // recommendations request.
+    RECOMMENDATION_TYPES_CANNOT_BE_EMPTY = 21;
+
+    // Bidding info is required for the CAMPAIGN_BUDGET recommendation type.
+    CAMPAIGN_BUDGET_RECOMMENDATION_TYPE_REQUIRES_BIDDING_INFO = 22;
+
+    // Bidding strategy type is required for the CAMPAIGN_BUDGET
+    // recommendation type.
+    CAMPAIGN_BUDGET_RECOMMENDATION_TYPE_REQUIRES_BIDDING_STRATEGY_TYPE = 23;
+
+    // Asset group info is required for the campaign budget recommendation type.
+    CAMPAIGN_BUDGET_RECOMMENDATION_TYPE_REQUIRES_ASSET_GROUP_INFO = 24;
+
+    // Asset group info with final url is required for the CAMPAIGN_BUDGET
+    // recommendation type.
+    CAMPAIGN_BUDGET_RECOMMENDATION_TYPE_REQUIRES_ASSET_GROUP_INFO_WITH_FINAL_URL =
+        25;
+
+    // Country codes are required for the CAMPAIGN_BUDGET recommendation type
+    // for SEARCH channel.
+    CAMPAIGN_BUDGET_RECOMMENDATION_TYPE_REQUIRES_COUNTRY_CODES_FOR_SEARCH_CHANNEL =
+        26;
+
+    // Country code is invalid for the CAMPAIGN_BUDGET recommendation type for
+    // SEARCH channel.
+    CAMPAIGN_BUDGET_RECOMMENDATION_TYPE_INVALID_COUNTRY_CODE_FOR_SEARCH_CHANNEL =
+        27;
+
+    // Language codes are required for the CAMPAIGN_BUDGET recommendation type
+    // for SEARCH channel.
+    CAMPAIGN_BUDGET_RECOMMENDATION_TYPE_REQUIRES_LANGUAGE_CODES_FOR_SEARCH_CHANNEL =
+        28;
+
+    // Either positive or negative location ids are required for the
+    // CAMPAIGN_BUDGET recommendation type for SEARCH channel.
+    CAMPAIGN_BUDGET_RECOMMENDATION_TYPE_REQUIRES_EITHER_POSITIVE_OR_NEGATIVE_LOCATION_IDS_FOR_SEARCH_CHANNEL =
+        29;
+
+    // Ad group info is required for the CAMPAIGN_BUDGET recommendation type for
+    // SEARCH channel.
+    CAMPAIGN_BUDGET_RECOMMENDATION_TYPE_REQUIRES_AD_GROUP_INFO_FOR_SEARCH_CHANNEL =
+        30;
+
+    // Keywords are required for the CAMPAIGN_BUDGET recommendation type for
+    // SEARCH channel.
+    CAMPAIGN_BUDGET_RECOMMENDATION_TYPE_REQUIRES_KEYWORDS_FOR_SEARCH_CHANNEL =
+        31;
+
+    // Location is required for the CAMPAIGN_BUDGET recommendation type for
+    // bidding strategy type TARGET_IMPRESSION_SHARE.
+    CAMPAIGN_BUDGET_RECOMMENDATION_TYPE_WITH_CHANNEL_TYPE_SEARCH_AND_BIDDING_STRATEGY_TYPE_TARGET_IMPRESSION_SHARE_REQUIRES_LOCATION =
+        32;
+
+    // Target impression share micros are required for the CAMPAIGN_BUDGET
+    // recommendation type for bidding strategy type TARGET_IMPRESSION_SHARE.
+    CAMPAIGN_BUDGET_RECOMMENDATION_TYPE_WITH_CHANNEL_TYPE_SEARCH_AND_BIDDING_STRATEGY_TYPE_TARGET_IMPRESSION_SHARE_REQUIRES_TARGET_IMPRESSION_SHARE_MICROS =
+        33;
+
+    // Target impression share micros are required to be between 1 and 1000000
+    // for the CAMPAIGN_BUDGET recommendation type for bidding strategy type
+    // TARGET_IMPRESSION_SHARE.
+    CAMPAIGN_BUDGET_RECOMMENDATION_TYPE_TARGET_IMPRESSION_SHARE_MICROS_BETWEEN_1_AND_1000000 =
+        34;
+
+    // Target impression share info is required for the CAMPAIGN_BUDGET
+    // recommendation type for bidding strategy type TARGET_IMPRESSION_SHARE.
+    CAMPAIGN_BUDGET_RECOMMENDATION_TYPE_WITH_CHANNEL_TYPE_SEARCH_AND_BIDDING_STRATEGY_TYPE_TARGET_IMPRESSION_SHARE_REQUIRES_TARGET_IMPRESSION_SHARE_INFO =
+        35;
+
+    // Merchant Center Account ID is only supported for advertising_channel_type
+    // PERFORMANCE_MAX.
+    MERCHANT_CENTER_ACCOUNT_ID_NOT_SUPPORTED_ADVERTISING_CHANNEL_TYPE = 36;
   }
-
-
 }

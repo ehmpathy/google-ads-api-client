@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/enums/custom_interest_member_type.proto";
 import "ads/enums/custom_interest_status.proto";
@@ -22,14 +22,14 @@ import "ads/enums/custom_interest_type.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "CustomInterestProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // Proto file describing the Custom Interest resource.
 
@@ -56,7 +56,8 @@ message CustomInterest {
 
   // Status of this custom interest. Indicates whether the custom interest is
   // enabled or removed.
-  google.ads.googleads.v11.enums.CustomInterestStatusEnum.CustomInterestStatus status = 3;
+  google.ads.googleads.v26.enums.CustomInterestStatusEnum.CustomInterestStatus
+      status = 3;
 
   // Name of the custom interest. It should be unique across the same custom
   // affinity audience.
@@ -65,7 +66,8 @@ message CustomInterest {
 
   // Type of the custom interest, CUSTOM_AFFINITY or CUSTOM_INTENT.
   // By default the type is set to CUSTOM_AFFINITY.
-  google.ads.googleads.v11.enums.CustomInterestTypeEnum.CustomInterestType type = 5;
+  google.ads.googleads.v26.enums.CustomInterestTypeEnum.CustomInterestType
+      type = 5;
 
   // Description of this custom interest audience.
   optional string description = 10;
@@ -80,7 +82,8 @@ message CustomInterest {
 // It is immutable, that is, it can only be created or removed but not changed.
 message CustomInterestMember {
   // The type of custom interest member, KEYWORD or URL.
-  google.ads.googleads.v11.enums.CustomInterestMemberTypeEnum.CustomInterestMemberType member_type = 1;
+  google.ads.googleads.v26.enums.CustomInterestMemberTypeEnum
+      .CustomInterestMemberType member_type = 1;
 
   // Keyword text when member_type is KEYWORD or URL string when
   // member_type is URL.

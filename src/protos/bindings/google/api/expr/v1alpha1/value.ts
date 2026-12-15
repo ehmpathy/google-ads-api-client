@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/expr/v1alpha1/value.proto" (package "google.api.expr.v1alpha1", syntax proto3)
 // tslint:disable
 //
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -189,7 +189,7 @@ export interface MapValue {
     /**
      * The set of map entries.
      *
-     * CEL has fewer restrictions on keys, so a protobuf map represenation
+     * CEL has fewer restrictions on keys, so a protobuf map representation
      * cannot be used.
      *
      * @generated from protobuf field: repeated google.api.expr.v1alpha1.MapValue.Entry entries = 1;

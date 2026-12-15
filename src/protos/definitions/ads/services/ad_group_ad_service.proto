@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,26 +14,28 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.services;
+package google.ads.googleads.v26.services;
 
 import "ads/common/policy.proto";
+import "ads/enums/asset_field_type.proto";
 import "ads/enums/response_content_type.proto";
 import "ads/resources/ad_group_ad.proto";
 import "google/api/annotations.proto";
 import "google/api/client.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
+import "google/protobuf/empty.proto";
 import "google/protobuf/field_mask.proto";
 import "google/rpc/status.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Services";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/services;services";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Services";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/services;services";
 option java_multiple_files = true;
 option java_outer_classname = "AdGroupAdServiceProto";
-option java_package = "com.google.ads.googleads.v11.services";
+option java_package = "com.google.ads.googleads.v26.services";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Services";
-option ruby_package = "Google::Ads::GoogleAds::V11::Services";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Services";
+option ruby_package = "Google::Ads::GoogleAds::V26::Services";
 
 // Proto file describing the Ad Group Ad service.
 
@@ -88,22 +90,47 @@ service AdGroupAdService {
   //   [StringFormatError]()
   //   [StringLengthError]()
   //   [UrlFieldError]()
-  rpc MutateAdGroupAds(MutateAdGroupAdsRequest) returns (MutateAdGroupAdsResponse) {
+  rpc MutateAdGroupAds(MutateAdGroupAdsRequest)
+      returns (MutateAdGroupAdsResponse) {
     option (google.api.http) = {
-      post: "/v11/customers/{customer_id=*}/adGroupAds:mutate"
+      post: "/v26/customers/{customer_id=*}/adGroupAds:mutate"
       body: "*"
     };
     option (google.api.method_signature) = "customer_id,operations";
   }
+
+  // Remove text customization (formerly automatically created assets) from an
+  // ad.
+  //
+  // List of thrown errors:
+  //   [AdError]()
+  //   [AuthenticationError]()
+  //   [AuthorizationError]()
+  //   [AutomaticallyCreatedAssetRemovalError]()
+  //   [HeaderError]()
+  //   [InternalError]()
+  //   [MutateError]()
+  //   [QuotaError]()
+  //   [RequestError]()
+  rpc RemoveAutomaticallyCreatedAssets(RemoveAutomaticallyCreatedAssetsRequest)
+      returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v26/{ad_group_ad=customers/*/adGroupAds/*}:removeAutomaticallyCreatedAssets"
+      body: "*"
+    };
+    option (google.api.method_signature) = "ad_group_ad,assets_with_field_type";
+  }
 }
 
-// Request message for [AdGroupAdService.MutateAdGroupAds][google.ads.googleads.v11.services.AdGroupAdService.MutateAdGroupAds].
+// Request message for
+// [AdGroupAdService.MutateAdGroupAds][google.ads.googleads.v26.services.AdGroupAdService.MutateAdGroupAds].
 message MutateAdGroupAdsRequest {
   // Required. The ID of the customer whose ads are being modified.
   string customer_id = 1 [(google.api.field_behavior) = REQUIRED];
 
   // Required. The list of operations to perform on individual ads.
-  repeated AdGroupAdOperation operations = 2 [(google.api.field_behavior) = REQUIRED];
+  repeated AdGroupAdOperation operations = 2
+      [(google.api.field_behavior) = REQUIRED];
 
   // If true, successful operations will be carried out and invalid
   // operations will return errors. If false, all operations will be carried
@@ -117,7 +144,8 @@ message MutateAdGroupAdsRequest {
 
   // The response content type setting. Determines whether the mutable resource
   // or just the resource name should be returned post mutation.
-  google.ads.googleads.v11.enums.ResponseContentTypeEnum.ResponseContentType response_content_type = 5;
+  google.ads.googleads.v26.enums.ResponseContentTypeEnum.ResponseContentType
+      response_content_type = 5;
 }
 
 // A single operation (create, update, remove) on an ad group ad.
@@ -126,23 +154,24 @@ message AdGroupAdOperation {
   google.protobuf.FieldMask update_mask = 4;
 
   // Configuration for how policies are validated.
-  google.ads.googleads.v11.common.PolicyValidationParameter policy_validation_parameter = 5;
+  google.ads.googleads.v26.common.PolicyValidationParameter
+      policy_validation_parameter = 5;
 
   // The mutate operation.
   oneof operation {
     // Create operation: No resource name is expected for the new ad.
-    google.ads.googleads.v11.resources.AdGroupAd create = 1;
+    google.ads.googleads.v26.resources.AdGroupAd create = 1;
 
     // Update operation: The ad is expected to have a valid resource name.
-    google.ads.googleads.v11.resources.AdGroupAd update = 2;
+    google.ads.googleads.v26.resources.AdGroupAd update = 2;
 
     // Remove operation: A resource name for the removed ad is expected,
     // in this format:
     //
     // `customers/{customer_id}/adGroupAds/{ad_group_id}~{ad_id}`
     string remove = 3 [(google.api.resource_reference) = {
-                         type: "googleads.googleapis.com/AdGroupAd"
-                       }];
+      type: "googleads.googleapis.com/AdGroupAd"
+    }];
   }
 }
 
@@ -162,11 +191,41 @@ message MutateAdGroupAdsResponse {
 message MutateAdGroupAdResult {
   // The resource name returned for successful operations.
   string resource_name = 1 [(google.api.resource_reference) = {
-                              type: "googleads.googleapis.com/AdGroupAd"
-                            }];
+    type: "googleads.googleapis.com/AdGroupAd"
+  }];
 
   // The mutated ad group ad with only mutable fields after mutate. The field
   // will only be returned when response_content_type is set to
   // "MUTABLE_RESOURCE".
-  google.ads.googleads.v11.resources.AdGroupAd ad_group_ad = 2;
+  google.ads.googleads.v26.resources.AdGroupAd ad_group_ad = 2;
+}
+
+// Request message for
+// [AdGroupAdService.RemoveAutomaticallyCreatedAssets][google.ads.googleads.v26.services.AdGroupAdService.RemoveAutomaticallyCreatedAssets].
+message RemoveAutomaticallyCreatedAssetsRequest {
+  // Required. The resource name of the AdGroupAd from which to remove
+  // automatically created assets.
+  string ad_group_ad = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = {
+      type: "googleads.googleapis.com/AdGroupAd"
+    }
+  ];
+
+  // Required. List of assets with field type to be removed from the AdGroupAd.
+  repeated AssetsWithFieldType assets_with_field_type = 2
+      [(google.api.field_behavior) = REQUIRED];
+}
+
+// The combination of system asset and field type to remove.
+message AssetsWithFieldType {
+  // Required. The resource name of the asset to be removed.
+  string asset = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = { type: "googleads.googleapis.com/Asset" }
+  ];
+
+  // Required. The asset field type.
+  google.ads.googleads.v26.enums.AssetFieldTypeEnum.AssetFieldType
+      asset_field_type = 2 [(google.api.field_behavior) = REQUIRED];
 }

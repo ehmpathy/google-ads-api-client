@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.enums;
+package google.ads.googleads.v26.enums;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Enums";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/enums;enums";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Enums";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/enums;enums";
 option java_multiple_files = true;
 option java_outer_classname = "AssetSetTypeProto";
-option java_package = "com.google.ads.googleads.v11.enums";
+option java_package = "com.google.ads.googleads.v26.enums";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Enums";
-option ruby_package = "Google::Ads::GoogleAds::V11::Enums";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Enums";
+option ruby_package = "Google::Ads::GoogleAds::V26::Enums";
 
 // Proto file describing asset set type.
 
@@ -66,7 +66,27 @@ message AssetSetTypeEnum {
 
     // Dynamic jobs asset set.
     DYNAMIC_JOBS = 11;
+
+    // Location sync level asset set.
+    LOCATION_SYNC = 12;
+
+    // Business Profile location group asset set.
+    BUSINESS_PROFILE_DYNAMIC_LOCATION_GROUP = 13;
+
+    // Chain location group asset set which can be used for both owned
+    // locations and affiliate locations.
+    CHAIN_DYNAMIC_LOCATION_GROUP = 14;
+
+    // Static location group asset set which can be used for both owned
+    // locations and affiliate locations.
+    STATIC_LOCATION_GROUP = 15;
+
+    // Hotel Property asset set which is used to link a hotel property feed to
+    // Performance Max for travel goals campaigns.
+    HOTEL_PROPERTY = 16;
+
+    // Travel Feed asset set type. Can represent either a Hotel feed or a Things
+    // to Do (activities) feed.
+    TRAVEL_FEED = 17;
   }
-
-
 }

@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/servicecontrol/v1/service_controller.proto" (package "google.api.servicecontrol.v1", syntax proto3)
 // tslint:disable
 //
-// Copyright 2021 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -127,6 +127,14 @@ export interface CheckResponse_CheckInfo {
      * @generated from protobuf field: google.api.servicecontrol.v1.CheckResponse.ConsumerInfo consumer_info = 2;
      */
     consumerInfo?: CheckResponse_ConsumerInfo;
+    /**
+     * The unique id of the api key in the format of "apikey:<UID>".
+     * This field will be populated when the consumer passed to Service Control
+     * is an API key and all the API key related validations are successful.
+     *
+     * @generated from protobuf field: string api_key_uid = 5;
+     */
+    apiKeyUid: string;
 }
 /**
  * `ConsumerInfo` provides information about the consumer.
@@ -446,11 +454,12 @@ class CheckResponse_CheckInfo$Type extends MessageType<CheckResponse_CheckInfo> 
     constructor() {
         super("google.api.servicecontrol.v1.CheckResponse.CheckInfo", [
             { no: 1, name: "unused_arguments", kind: "scalar", repeat: 2 /*RepeatType.UNPACKED*/, T: 9 /*ScalarType.STRING*/ },
-            { no: 2, name: "consumer_info", kind: "message", T: () => CheckResponse_ConsumerInfo }
+            { no: 2, name: "consumer_info", kind: "message", T: () => CheckResponse_ConsumerInfo },
+            { no: 5, name: "api_key_uid", kind: "scalar", T: 9 /*ScalarType.STRING*/ }
         ]);
     }
     create(value?: PartialMessage<CheckResponse_CheckInfo>): CheckResponse_CheckInfo {
-        const message = { unusedArguments: [] };
+        const message = { unusedArguments: [], apiKeyUid: "" };
         globalThis.Object.defineProperty(message, MESSAGE_TYPE, { enumerable: false, value: this });
         if (value !== undefined)
             reflectionMergePartial<CheckResponse_CheckInfo>(this, message, value);
@@ -466,6 +475,9 @@ class CheckResponse_CheckInfo$Type extends MessageType<CheckResponse_CheckInfo> 
                     break;
                 case /* google.api.servicecontrol.v1.CheckResponse.ConsumerInfo consumer_info */ 2:
                     message.consumerInfo = CheckResponse_ConsumerInfo.internalBinaryRead(reader, reader.uint32(), options, message.consumerInfo);
+                    break;
+                case /* string api_key_uid */ 5:
+                    message.apiKeyUid = reader.string();
                     break;
                 default:
                     let u = options.readUnknownField;
@@ -485,6 +497,9 @@ class CheckResponse_CheckInfo$Type extends MessageType<CheckResponse_CheckInfo> 
         /* google.api.servicecontrol.v1.CheckResponse.ConsumerInfo consumer_info = 2; */
         if (message.consumerInfo)
             CheckResponse_ConsumerInfo.internalBinaryWrite(message.consumerInfo, writer.tag(2, WireType.LengthDelimited).fork(), options).join();
+        /* string api_key_uid = 5; */
+        if (message.apiKeyUid !== "")
+            writer.tag(5, WireType.LengthDelimited).string(message.apiKeyUid);
         let u = options.writeUnknownFields;
         if (u !== false)
             (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);

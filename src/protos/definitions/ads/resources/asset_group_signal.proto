@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,20 +14,21 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.resources;
+package google.ads.googleads.v26.resources;
 
 import "ads/common/criteria.proto";
+import "ads/enums/asset_group_signal_approval_status.proto";
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Resources";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/resources;resources";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Resources";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/resources;resources";
 option java_multiple_files = true;
 option java_outer_classname = "AssetGroupSignalProto";
-option java_package = "com.google.ads.googleads.v11.resources";
+option java_package = "com.google.ads.googleads.v26.resources";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Resources";
-option ruby_package = "Google::Ads::GoogleAds::V11::Resources";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Resources";
+option ruby_package = "Google::Ads::GoogleAds::V26::Resources";
 
 // AssetGroupSignal represents a signal in an asset group. The existence of a
 // signal tells the performance max campaign who's most likely to convert.
@@ -58,6 +59,55 @@ message AssetGroupSignal {
     }
   ];
 
-  // Immutable. The signal(audience criterion) to be used by the performance max campaign.
-  google.ads.googleads.v11.common.AudienceInfo audience = 3 [(google.api.field_behavior) = IMMUTABLE];
+  // Output only. Approval status is the output value for search theme signal
+  // after Google ads policy review. When using Audience signal, this field is
+  // not used and will be absent.
+  google.ads.googleads.v26.enums.AssetGroupSignalApprovalStatusEnum
+      .AssetGroupSignalApprovalStatus approval_status = 6
+      [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Output only. Computed for SearchTheme signals.
+  // When using Audience signal, this field is not used and will be absent.
+  repeated string disapproval_reasons = 7
+      [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // The signal of the asset group.
+  oneof signal {
+    // Immutable. The audience signal to be used by the performance max
+    // campaign.
+    google.ads.googleads.v26.common.AudienceInfo audience = 4
+        [(google.api.field_behavior) = IMMUTABLE];
+
+    // Immutable. The search_theme signal to be used by the performance max
+    // campaign.
+    // Mutate errors of search_theme criterion includes
+    // AssetGroupSignalError.UNSPECIFIED
+    // AssetGroupSignalError.UNKNOWN
+    // AssetGroupSignalError.TOO_MANY_WORDS
+    // AssetGroupSignalError.SEARCH_THEME_POLICY_VIOLATION
+    // FieldError.REQUIRED
+    // StringFormatError.ILLEGAL_CHARS
+    // StringLengthError.TOO_LONG
+    // ResourceCountLimitExceededError.RESOURCE_LIMIT
+    google.ads.googleads.v26.common.SearchThemeInfo search_theme = 5
+        [(google.api.field_behavior) = IMMUTABLE];
+
+    // Immutable. The local services signal to be used by the performance max
+    // campaign.
+    google.ads.googleads.v26.common.LocalServiceIdInfo local_services_id = 8
+        [(google.api.field_behavior) = IMMUTABLE];
+
+    // Immutable. The list of vertical ads item group rules used to select items
+    // from the attached vertical feed.
+    //
+    // This field links to a SharedSet of type
+    // VERTICAL_ADS_ITEM_GROUP_RULE_LIST. The rules within the linked SharedSet
+    // define which items from the TRAVEL_FEED AssetSet are eligible to be
+    // served. Items that do not match the rules will be excluded. This behavior
+    // is different from other signal types, which provide guidance to the
+    // optimization engine rather than determining item eligibility.
+    google.ads.googleads.v26.common.VerticalAdsItemGroupRuleListInfo
+        vertical_ads_item_group_rule_list = 9
+        [(google.api.field_behavior) = IMMUTABLE];
+  }
 }

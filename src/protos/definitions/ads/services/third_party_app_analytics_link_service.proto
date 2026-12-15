@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,20 +14,20 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.services;
+package google.ads.googleads.v26.services;
 
 import "google/api/annotations.proto";
 import "google/api/client.proto";
 import "google/api/resource.proto";
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Services";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/services;services";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Services";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/services;services";
 option java_multiple_files = true;
 option java_outer_classname = "ThirdPartyAppAnalyticsLinkServiceProto";
-option java_package = "com.google.ads.googleads.v11.services";
+option java_package = "com.google.ads.googleads.v26.services";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Services";
-option ruby_package = "Google::Ads::GoogleAds::V11::Services";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Services";
+option ruby_package = "Google::Ads::GoogleAds::V26::Services";
 
 // This service allows management of links between Google Ads and third party
 // app analytics.
@@ -45,25 +45,24 @@ service ThirdPartyAppAnalyticsLinkService {
   //   [InternalError]()
   //   [QuotaError]()
   //   [RequestError]()
-  rpc RegenerateShareableLinkId(RegenerateShareableLinkIdRequest) returns (RegenerateShareableLinkIdResponse) {
+  rpc RegenerateShareableLinkId(RegenerateShareableLinkIdRequest)
+      returns (RegenerateShareableLinkIdResponse) {
     option (google.api.http) = {
-      post: "/v11/{resource_name=customers/*/thirdPartyAppAnalyticsLinks/*}:regenerateShareableLinkId"
+      post: "/v26/{resource_name=customers/*/thirdPartyAppAnalyticsLinks/*}:regenerateShareableLinkId"
       body: "*"
     };
   }
 }
 
 // Request message for
-// [ThirdPartyAppAnalyticsLinkService.RegenerateShareableLinkId][google.ads.googleads.v11.services.ThirdPartyAppAnalyticsLinkService.RegenerateShareableLinkId].
+// [ThirdPartyAppAnalyticsLinkService.RegenerateShareableLinkId][google.ads.googleads.v26.services.ThirdPartyAppAnalyticsLinkService.RegenerateShareableLinkId].
 message RegenerateShareableLinkIdRequest {
   // Resource name of the third party app analytics link.
   string resource_name = 1 [(google.api.resource_reference) = {
-                              type: "googleads.googleapis.com/ThirdPartyAppAnalyticsLink"
-                            }];
+    type: "googleads.googleapis.com/ThirdPartyAppAnalyticsLink"
+  }];
 }
 
 // Response message for
-// [ThirdPartyAppAnalyticsLinkService.RegenerateShareableLinkId][google.ads.googleads.v11.services.ThirdPartyAppAnalyticsLinkService.RegenerateShareableLinkId].
-message RegenerateShareableLinkIdResponse {
-
-}
+// [ThirdPartyAppAnalyticsLinkService.RegenerateShareableLinkId][google.ads.googleads.v26.services.ThirdPartyAppAnalyticsLinkService.RegenerateShareableLinkId].
+message RegenerateShareableLinkIdResponse {}

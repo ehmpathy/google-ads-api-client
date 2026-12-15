@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.errors;
+package google.ads.googleads.v26.errors;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Errors";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/errors;errors";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Errors";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/errors;errors";
 option java_multiple_files = true;
 option java_outer_classname = "AdGroupErrorProto";
-option java_package = "com.google.ads.googleads.v11.errors";
+option java_package = "com.google.ads.googleads.v26.errors";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Errors";
-option ruby_package = "Google::Ads::GoogleAds::V11::Errors";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Errors";
+option ruby_package = "Google::Ads::GoogleAds::V26::Errors";
 
 // Proto file describing ad group errors.
 
@@ -83,7 +83,43 @@ message AdGroupErrorEnum {
     // The field type cannot be excluded because an active ad group-asset link
     // of this type exists.
     INVALID_EXCLUDED_PARENT_ASSET_FIELD_TYPE = 16;
+
+    // The asset set type is invalid for setting the
+    // excluded_parent_asset_set_types field.
+    INVALID_EXCLUDED_PARENT_ASSET_SET_TYPE = 17;
+
+    // Cannot add ad groups for the campaign type.
+    CANNOT_ADD_AD_GROUP_FOR_CAMPAIGN_TYPE = 18;
+
+    // Invalid status for the ad group.
+    INVALID_STATUS = 19;
+
+    // For video ads sequencing, AdGroup `step_id` has to use a `step_id`
+    // defined in `campaign.video_campaign_settings.video_ad_sequence`.
+    INVALID_STEP_ID_FOR_VIDEO_ADS_SEQUENCING = 20;
+
+    // For video ads sequencing, AdGroup type has to use a type defined in
+    // `campaign.video_campaign_settings.video_ad_sequence`.
+    INVALID_AD_GROUP_TYPE_FOR_VIDEO_ADS_SEQUENCING = 21;
+
+    // Only one AdGroup is allowed for each step ID in video ads sequencing.
+    DUPLICATE_STEP_ID = 22;
+
+    // At least one Vertical Ads format must be enabled for a campaign under
+    // Travel Ads in Search Campaigns.
+    INVALID_VERTICAL_ADS_FORMAT_SETTING = 23;
+
+    // AI max setting must be enabled to enable Vertical Ads formats for a
+    // campaign under Travel Ads in Search Campaigns.
+    VERTICAL_ADS_FORMAT_SETTING_NOT_SUPPORTED_FOR_CAMPAIGNS_WITHOUT_AI_MAX = 24;
+
+    // An enabled travel feed must be linked to enable Vertical Ads formats for
+    // a campaign under Travel Ads in Search Campaigns.
+    VERTICAL_ADS_FORMAT_SETTING_NOT_SUPPORTED_FOR_CAMPAIGNS_WITHOUT_ENABLED_TRAVEL_FEED =
+        25;
+
+    // Demand Gen campaigns require EU political advertising self-declaration
+    // if any ad group targets the EU.
+    MISSING_EU_POLITICAL_ADVERTISING_SELF_DECLARATION = 26;
   }
-
-
 }

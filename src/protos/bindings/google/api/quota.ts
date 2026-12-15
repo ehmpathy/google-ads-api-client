@@ -2,7 +2,7 @@
 // @generated from protobuf file "google/api/quota.proto" (package "google.api", syntax proto3)
 // tslint:disable
 //
-// Copyright 2015 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -49,10 +49,10 @@ import { MessageType } from "@protobuf-ts/runtime";
  *          STANDARD: 10000
  *
  *
- *      # The metric rules bind all methods to the read_calls metric,
- *      # except for the UpdateBook and DeleteBook methods. These two methods
- *      # are mapped to the write_calls metric, with the UpdateBook method
- *      # consuming at twice rate as the DeleteBook method.
+ *      (The metric rules bind all methods to the read_calls metric,
+ *       except for the UpdateBook and DeleteBook methods. These two methods
+ *       are mapped to the write_calls metric, with the UpdateBook method
+ *       consuming at twice rate as the DeleteBook method.)
  *      metric_rules:
  *      - selector: "*"
  *        metric_costs:
@@ -83,13 +83,13 @@ import { MessageType } from "@protobuf-ts/runtime";
  */
 export interface Quota {
     /**
-     * List of `QuotaLimit` definitions for the service.
+     * List of QuotaLimit definitions for the service.
      *
      * @generated from protobuf field: repeated google.api.QuotaLimit limits = 3;
      */
     limits: QuotaLimit[];
     /**
-     * List of `MetricRule` definitions, each one mapping a selected method to one
+     * List of MetricRule definitions, each one mapping a selected method to one
      * or more metrics.
      *
      * @generated from protobuf field: repeated google.api.MetricRule metric_rules = 4;
@@ -106,7 +106,8 @@ export interface MetricRule {
     /**
      * Selects the methods to which this rule applies.
      *
-     * Refer to [selector][google.api.DocumentationRule.selector] for syntax details.
+     * Refer to [selector][google.api.DocumentationRule.selector] for syntax
+     * details.
      *
      * @generated from protobuf field: string selector = 1;
      */
@@ -212,8 +213,8 @@ export interface QuotaLimit {
     metric: string;
     /**
      * Specify the unit of the quota limit. It uses the same syntax as
-     * [Metric.unit][]. The supported unit kinds are determined by the quota
-     * backend system.
+     * [MetricDescriptor.unit][google.api.MetricDescriptor.unit]. The supported
+     * unit kinds are determined by the quota backend system.
      *
      * Here are some examples:
      * * "1/min/{project}" for quota per minute per project.

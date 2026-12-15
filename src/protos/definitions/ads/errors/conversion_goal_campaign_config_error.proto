@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.errors;
+package google.ads.googleads.v26.errors;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Errors";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/errors;errors";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Errors";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/errors;errors";
 option java_multiple_files = true;
 option java_outer_classname = "ConversionGoalCampaignConfigErrorProto";
-option java_package = "com.google.ads.googleads.v11.errors";
+option java_package = "com.google.ads.googleads.v26.errors";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Errors";
-option ruby_package = "Google::Ads::GoogleAds::V11::Errors";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Errors";
+option ruby_package = "Google::Ads::GoogleAds::V26::Errors";
 
 // Proto file describing conversion goal campaign config errors.
 
@@ -47,7 +47,21 @@ message ConversionGoalCampaignConfigErrorEnum {
 
     // The campaign is not allowed to use unified goals.
     CAMPAIGN_CANNOT_USE_UNIFIED_GOALS = 4;
+
+    // The campaign is using campaign override goals but has no goals
+    // configured.
+    EMPTY_CONVERSION_GOALS = 5;
+
+    // STORE_SALE and STORE_VISIT conversion types cannot be both included in
+    // campaign level goal.
+    STORE_SALE_STORE_VISIT_CANNOT_BE_BOTH_INCLUDED = 6;
+
+    // Performance Max campaign is not allowed to use custom goal with store
+    // sales conversion type.
+    PERFORMANCE_MAX_CAMPAIGN_CANNOT_USE_CUSTOM_GOAL_WITH_STORE_SALES = 7;
+
+    // Local Services Performance Max campaign cannot disable campaign override
+    // goals.
+    CANNOT_DISABLE_CAMPAIGN_OVERRIDE_GOALS_FOR_LOCAL_SERVICES_CAMPAIGN = 8;
   }
-
-
 }

@@ -1,4 +1,4 @@
-// Copyright 2022 Google LLC
+// Copyright 2026 Google LLC
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -14,16 +14,16 @@
 
 syntax = "proto3";
 
-package google.ads.googleads.v11.errors;
+package google.ads.googleads.v26.errors;
 
-option csharp_namespace = "Google.Ads.GoogleAds.V11.Errors";
-option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v11/errors;errors";
+option csharp_namespace = "Google.Ads.GoogleAds.V26.Errors";
+option go_package = "google.golang.org/genproto/googleapis/ads/googleads/v26/errors;errors";
 option java_multiple_files = true;
 option java_outer_classname = "AccountBudgetProposalErrorProto";
-option java_package = "com.google.ads.googleads.v11.errors";
+option java_package = "com.google.ads.googleads.v26.errors";
 option objc_class_prefix = "GAA";
-option php_namespace = "Google\\Ads\\GoogleAds\\V11\\Errors";
-option ruby_package = "Google::Ads::GoogleAds::V11::Errors";
+option php_namespace = "Google\\Ads\\GoogleAds\\V26\\Errors";
+option ruby_package = "Google::Ads::GoogleAds::V26::Errors";
 
 // Proto file describing account budget proposal errors.
 
@@ -107,14 +107,20 @@ message AccountBudgetProposalErrorEnum {
     // Mutates are not allowed for the given billing setup.
     INVALID_BILLING_SETUP = 23;
 
-    // Budget creation failed as it overlaps with an pending budget proposal
+    // Budget creation failed as it overlaps with a pending budget proposal
     // or an approved budget.
     OVERLAPS_EXISTING_BUDGET = 24;
 
     // The control setting in user's payments profile doesn't allow budget
     // creation through API. Log in to Google Ads to create budget.
     CANNOT_CREATE_BUDGET_THROUGH_API = 25;
+
+    // Master service agreement has not been signed yet for the Payments
+    // Profile.
+    INVALID_MASTER_SERVICE_AGREEMENT = 26;
+
+    // Budget mutates are not allowed because the given billing setup is
+    // canceled.
+    CANCELED_BILLING_SETUP = 27;
   }
-
-
 }
