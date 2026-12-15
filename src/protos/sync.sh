@@ -44,7 +44,7 @@ if [ "$SKIP_DOWNLOAD" != "true" ]; then
 fi
 
 # copy out the protos for google ads api
-PATH_TO_EXTRACT_DEFS_TO=$SCRIPTDIR/definitions/
+PATH_TO_EXTRACT_DEFS_TO=$SCRIPTDIR/.generated/definitions/ # derived code lives in .generated/, which biome and the practices leave alone
 extract_protos_from_repo() {
   PATH_TO_GOOGLE_ADS_PROTOS=$TMP_REPO_DOWNLOAD_DIR/googleapis-master/google/ads/googleads/$VERSION_WE_CARE_ABOUT
   if [ ! -d "$PATH_TO_GOOGLE_ADS_PROTOS" ]; then
@@ -116,7 +116,7 @@ fix_protos_after_extraction() {
 if [ "$SKIP_EXTRACT" != "true" ]; then fix_protos_after_extraction; fi
 
 # build the typescript types from protos
-PATH_TO_GENERATE_TYPES_TO=$SCRIPTDIR/bindings/
+PATH_TO_GENERATE_TYPES_TO=$SCRIPTDIR/.generated/bindings/
 generate_typescript_from_protos() {
   rm -rf $PATH_TO_GENERATE_TYPES_TO # clear out the current types
   mkdir -p $PATH_TO_GENERATE_TYPES_TO
@@ -124,7 +124,7 @@ generate_typescript_from_protos() {
   CODEGEN_FAILURES_FILE=$(mktemp)
   find $PATH_TO_EXTRACT_DEFS_TO -type f -name '*.proto' |
       while read P; do \
-      npx protoc --ts_out $PATH_TO_GENERATE_TYPES_TO --proto_path $PATH_TO_EXTRACT_DEFS_TO $P \
+      npx protoc --ts_out $PATH_TO_GENERATE_TYPES_TO --ts_opt ts_nocheck --proto_path $PATH_TO_EXTRACT_DEFS_TO $P \
       || echo "${P#$PATH_TO_EXTRACT_DEFS_TO}" | sed 's#^/*##' >> $CODEGEN_FAILURES_FILE \
       ; done
   if [ -s "$CODEGEN_FAILURES_FILE" ]; then
@@ -153,11 +153,11 @@ build_export_index() {
       while read P; do
         FILE_PATH_WITHOUT_PREFIX=${P#"$PATH_TO_GENERATE_TYPES_TO/"}
         FILE_PATH_WITHOUT_SUFFIX=${FILE_PATH_WITHOUT_PREFIX%"$SUFFIX_TO_REMOVE"}
-        echo "export * from './bindings/$FILE_PATH_WITHOUT_SUFFIX';" >> $PATH_TO_EXPORT_INDEX
+        echo "export * from './.generated/bindings/$FILE_PATH_WITHOUT_SUFFIX';" >> $PATH_TO_EXPORT_INDEX
       done
 
   # v26 adds a second `Metrics` (services/benchmarks_service), so keep the one common/metrics exported before, to end tsc TS2308
-  echo "export { Metrics } from './bindings/ads/common/metrics';" >> $PATH_TO_EXPORT_INDEX
+  echo "export { Metrics } from './.generated/bindings/ads/common/metrics';" >> $PATH_TO_EXPORT_INDEX
 
   echo '📦️ exposed typescript bindings in export index'
 }
