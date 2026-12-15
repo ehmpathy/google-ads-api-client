@@ -1,13 +1,13 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`extractGoogleAdsApiError given: [case1] a grpc error with the failure trailer for the bound version when: [t0] the failure is extracted then: an int64 in the failure renders as a string, with no bigint replacer owed 1`] = `
 "Google Ads Api has reported the following failure:
 {
-  \\"errors\\": [
+  "errors": [
     {
-      \\"message\\": \\"a value past the safe integer range\\",
-      \\"trigger\\": {
-        \\"int64Value\\": \\"9007199254740993\\"
+      "message": "a value past the safe integer range",
+      "trigger": {
+        "int64Value": "9007199254740993"
       }
     }
   ]
@@ -17,15 +17,15 @@ exports[`extractGoogleAdsApiError given: [case1] a grpc error with the failure t
 exports[`extractGoogleAdsApiError given: [case1] a grpc error with the failure trailer for the bound version when: [t0] the failure is extracted then: the message names the enum, not its number 1`] = `
 "Google Ads Api has reported the following failure:
 {
-  \\"errors\\": [
+  "errors": [
     {
-      \\"errorCode\\": {
-        \\"authorizationError\\": \\"CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION\\"
+      "errorCode": {
+        "authorizationError": "CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION"
       },
-      \\"message\\": \\"The cloud project is approved for test accounts only.\\"
+      "message": "The cloud project is approved for test accounts only."
     }
   ],
-  \\"requestId\\": \\"Rq7Kx2Vb0mQe4TnZ\\"
+  "requestId": "Rq7Kx2Vb0mQe4TnZ"
 }"
 `;
 

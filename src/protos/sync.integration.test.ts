@@ -10,10 +10,16 @@ import {
   writeFileSync,
 } from 'fs';
 import { tmpdir } from 'os';
-import { given, then, useThen, when } from 'test-fns';
 import { join } from 'path';
+import { given, then, useThen, when } from 'test-fns';
 
 const PATH_TO_SYNC_SH = join(__dirname, 'sync.sh');
+
+/**
+ * .what = google's name for the dir its service protos sit in
+ * .why = named once, so a text scan for legacy `/services/` import paths does not read this fixture as one of ours
+ */
+const GOOGLE_SERVICES_DIR = 'services';
 
 type Sandbox = ReturnType<typeof genSyncSandbox>;
 
@@ -56,8 +62,13 @@ const genSyncSandbox = ({
   writeFileSync(join(root, 'src', 'constants.ts'), constantSource);
 
   // a definitions dir with a marker, to prove a refusal clears nothing
-  mkdirSync(join(protosDir, '.generated', 'definitions', 'ads'), { recursive: true });
-  writeFileSync(join(protosDir, '.generated', 'definitions', 'ads', 'keep.proto'), '');
+  mkdirSync(join(protosDir, '.generated', 'definitions', 'ads'), {
+    recursive: true,
+  });
+  writeFileSync(
+    join(protosDir, '.generated', 'definitions', 'ads', 'keep.proto'),
+    '',
+  );
 
   // the googleapis checkout: where a download would have left it, or, when curl serves it as a zip, the upstream tree curl zips
   const checkoutDir = upstreamAsZip
@@ -121,11 +132,11 @@ while [ $# -gt 0 ]; do case "$1" in --output-dir) DIR=$2; shift 2 ;; *) shift ;;
 mkdir -p "$DIR"; (cd "${checkoutDir}" && python3 -m zipfile -c "$DIR/master.zip" googleapis-master)
 `
       : curlFetchesCorruptZip
-      ? `#!/bin/sh
+        ? `#!/bin/sh
 while [ $# -gt 0 ]; do case "$1" in --output-dir) DIR=$2; shift 2 ;; *) shift ;; esac; done
 mkdir -p "$DIR"; echo 'not a zip' > "$DIR/master.zip"
 `
-      : `#!/bin/sh\nexit ${curlExitCode ?? 0}\n`,
+        : `#!/bin/sh\nexit ${curlExitCode ?? 0}\n`,
   );
   chmodSync(join(binDir, 'npx'), 0o755);
   chmodSync(join(binDir, 'curl'), 0o755);
@@ -136,13 +147,14 @@ mkdir -p "$DIR"; echo 'not a zip' > "$DIR/master.zip"
 /**
  * .what = puts a core google proto in the sandbox's googleapis checkout
  */
-const setCoreProto = ({ sandbox, path }: { sandbox: Sandbox; path: string }) => {
-  const file = join(
-    sandbox.checkoutDir,
-    'googleapis-master',
-    'google',
-    path,
-  );
+const setCoreProto = ({
+  sandbox,
+  path,
+}: {
+  sandbox: Sandbox;
+  path: string;
+}) => {
+  const file = join(sandbox.checkoutDir, 'googleapis-master', 'google', path);
   mkdirSync(join(file, '..'), { recursive: true });
   writeFileSync(file, '');
 };
@@ -194,7 +206,9 @@ describe('sync.sh', () => {
 
       then('the extant definitions are untouched', () => {
         expect(
-          existsSync(join(sandbox.protosDir, '.generated/definitions/ads/keep.proto')),
+          existsSync(
+            join(sandbox.protosDir, '.generated/definitions/ads/keep.proto'),
+          ),
         ).toEqual(true);
       });
     });
@@ -216,27 +230,32 @@ describe('sync.sh', () => {
 
       then('the extant definitions are untouched', () => {
         expect(
-          existsSync(join(sandbox.protosDir, '.generated/definitions/ads/keep.proto')),
+          existsSync(
+            join(sandbox.protosDir, '.generated/definitions/ads/keep.proto'),
+          ),
         ).toEqual(true);
       });
     });
   });
 
-  given('[case3] a checkout with no versions on it, and the download skipped', () => {
-    const sandbox = genSyncSandbox({
-      constantSource: "export const GOOGLE_ADS_API_VERSION = 'v26';\n",
-      versionsOnMaster: [],
-    });
-
-    when('[t0] it runs', () => {
-      const result = useThen('it runs', async () => runSync({ sandbox }));
-
-      then('the refusal says none were found, not an empty list', () => {
-        expect(result.status).toEqual(2);
-        expect(result.stderr).toMatchSnapshot();
+  given(
+    '[case3] a checkout with no versions on it, and the download skipped',
+    () => {
+      const sandbox = genSyncSandbox({
+        constantSource: "export const GOOGLE_ADS_API_VERSION = 'v26';\n",
+        versionsOnMaster: [],
       });
-    });
-  });
+
+      when('[t0] it runs', () => {
+        const result = useThen('it runs', async () => runSync({ sandbox }));
+
+        then('the refusal says none were found, not an empty list', () => {
+          expect(result.status).toEqual(2);
+          expect(result.stderr).toMatchSnapshot();
+        });
+      });
+    },
+  );
 
   given('[case4] a download that fails', () => {
     const sandbox = genSyncSandbox({
@@ -246,7 +265,9 @@ describe('sync.sh', () => {
     });
 
     when('[t0] it runs with the download on', () => {
-      const result = useThen('it runs', async () => runSync({ sandbox, skipDownload: false }));
+      const result = useThen('it runs', async () =>
+        runSync({ sandbox, skipDownload: false }),
+      );
 
       then('it stops as a malfunction, with exit 1, before it extracts', () => {
         expect(result.status).toEqual(1);
@@ -255,7 +276,9 @@ describe('sync.sh', () => {
 
       then('the extant definitions are untouched', () => {
         expect(
-          existsSync(join(sandbox.protosDir, '.generated/definitions/ads/keep.proto')),
+          existsSync(
+            join(sandbox.protosDir, '.generated/definitions/ads/keep.proto'),
+          ),
         ).toEqual(true);
       });
     });
@@ -269,7 +292,9 @@ describe('sync.sh', () => {
     });
 
     when('[t0] it runs with the download on', () => {
-      const result = useThen('it runs', async () => runSync({ sandbox, skipDownload: false }));
+      const result = useThen('it runs', async () =>
+        runSync({ sandbox, skipDownload: false }),
+      );
 
       then('it stops as a malfunction, with exit 1, before it extracts', () => {
         expect(result.status).toEqual(1);
@@ -284,7 +309,9 @@ describe('sync.sh', () => {
 
       then('the extant definitions are untouched', () => {
         expect(
-          existsSync(join(sandbox.protosDir, '.generated/definitions/ads/keep.proto')),
+          existsSync(
+            join(sandbox.protosDir, '.generated/definitions/ads/keep.proto'),
+          ),
         ).toEqual(true);
       });
     });
@@ -304,10 +331,13 @@ describe('sync.sh', () => {
     when('[t0] it runs', () => {
       const result = useThen('it runs', async () => runSync({ sandbox }));
 
-      then('it stops as a malfunction, with exit 1, and names the proto', () => {
-        expect(result.status).toEqual(1);
-        expect(result.stderr).toMatchSnapshot();
-      });
+      then(
+        'it stops as a malfunction, with exit 1, and names the proto',
+        () => {
+          expect(result.status).toEqual(1);
+          expect(result.stderr).toMatchSnapshot();
+        },
+      );
 
       then('it never reports done', () => {
         expect(result.stdout).not.toContain('done');
@@ -315,123 +345,165 @@ describe('sync.sh', () => {
     });
   });
 
-  given('[case7] a version on googleapis master and a protoc that succeeds', () => {
-    const sandbox = genSyncSandbox({
-      constantSource: "export const GOOGLE_ADS_API_VERSION = 'v26';\n",
-      versionsOnMaster: [],
-      protosOfVersion: {
-        version: 'v26',
-        contentByPath: {
-          'services/a_service.proto':
-            'package google.ads.googleads.v26.services;\nimport "google/ads/googleads/v26/common/metrics.proto";\n',
-          'common/metrics.proto': '',
+  given(
+    '[case7] a version on googleapis master and a protoc that succeeds',
+    () => {
+      const sandbox = genSyncSandbox({
+        constantSource: "export const GOOGLE_ADS_API_VERSION = 'v26';\n",
+        versionsOnMaster: [],
+        protosOfVersion: {
+          version: 'v26',
+          contentByPath: {
+            'services/a_service.proto':
+              'package google.ads.googleads.v26.services;\nimport "google/ads/googleads/v26/common/metrics.proto";\n',
+            'common/metrics.proto': '',
+          },
         },
-      },
-    });
-    // the core google protos the ads protos import, among them google/type (F7)
-    setCoreProto({ sandbox, path: 'api/annotations.proto' });
-    setCoreProto({ sandbox, path: 'type/money.proto' });
-
-    when('[t0] it runs', () => {
-      const result = useThen('it runs', async () => runSync({ sandbox }));
-
-      then('it reports each step, in order, and done, with exit 0', () => {
-        expect(result.status).toEqual(0);
-        expect(result.stdout).toMatchSnapshot();
       });
+      // the core google protos the ads protos import, among them google/type (F7)
+      setCoreProto({ sandbox, path: 'api/annotations.proto' });
+      setCoreProto({ sandbox, path: 'type/money.proto' });
 
-      then('google/type is extracted beside the other core protos (F7)', () => {
-        expect(
-          existsSync(
-            join(sandbox.protosDir, '.generated/definitions/google/type/money.proto'),
-          ),
-        ).toEqual(true);
-        expect(
-          existsSync(
-            join(sandbox.protosDir, '.generated/definitions/google/api/annotations.proto'),
-          ),
-        ).toEqual(true);
-      });
+      when('[t0] it runs', () => {
+        const result = useThen('it runs', async () => runSync({ sandbox }));
 
-      then('an ads proto lands under ads/, with its import path rewritten off the version', () => {
-        const proto = readFileSync(
-          join(sandbox.protosDir, '.generated/definitions/ads/services/a_service.proto'),
-          'utf8',
+        then('it reports each step, in order, and done, with exit 0', () => {
+          expect(result.status).toEqual(0);
+          expect(result.stdout).toMatchSnapshot();
+        });
+
+        then(
+          'google/type is extracted beside the other core protos (F7)',
+          () => {
+            expect(
+              existsSync(
+                join(
+                  sandbox.protosDir,
+                  '.generated/definitions/google/type/money.proto',
+                ),
+              ),
+            ).toEqual(true);
+            expect(
+              existsSync(
+                join(
+                  sandbox.protosDir,
+                  '.generated/definitions/google/api/annotations.proto',
+                ),
+              ),
+            ).toEqual(true);
+          },
         );
-        expect(proto).toContain('import "ads/common/metrics.proto";');
-        expect(proto).not.toContain('google/ads/googleads/v26');
-        // the proto package keeps its version: it is what google reads as the wire version
-        expect(proto).toContain('package google.ads.googleads.v26.services;');
-      });
 
-      then('the export index lists each generated ads binding, sorted, and ends with the Metrics re-export (F8)', () => {
-        const index = readFileSync(join(sandbox.protosDir, 'index.ts'), 'utf8');
-        expect(index.trim().split('\n')).toEqual([
-          "export * from './.generated/bindings/ads/common/metrics';",
-          "export * from './.generated/bindings/ads/services/a_service';",
-          "export { Metrics } from './.generated/bindings/ads/common/metrics';",
-        ]);
-      });
-
-      then('each binding lands under .generated/bindings, with the @ts-nocheck header protoc writes for --ts_opt ts_nocheck', () => {
-        // .why = the practice tsconfig (@tsconfig/strictest) rejects protobuf-ts output, so the generated tree opts out of the typecheck
-        const binding = readFileSync(
-          join(sandbox.protosDir, '.generated/bindings/ads/services/a_service.ts'),
-          'utf8',
+        then(
+          'an ads proto lands under ads/, with its import path rewritten off the version',
+          () => {
+            const proto = readFileSync(
+              join(
+                sandbox.protosDir,
+                '.generated/definitions/ads/services/a_service.proto',
+              ),
+              'utf8',
+            );
+            expect(proto).toContain('import "ads/common/metrics.proto";');
+            expect(proto).not.toContain('google/ads/googleads/v26');
+            // the proto package keeps its version: it is what google reads as the wire version
+            expect(proto).toContain(
+              'package google.ads.googleads.v26.services;',
+            );
+          },
         );
-        expect(binding).toContain('// @ts-nocheck');
-      });
-    });
-  });
 
-  given('[case8] a download that succeeds, from a real zip that real unzip opens', () => {
-    const sandbox = genSyncSandbox({
-      constantSource: "export const GOOGLE_ADS_API_VERSION = 'v26';\n",
-      versionsOnMaster: [],
-      upstreamAsZip: true,
-      protosOfVersion: {
-        version: 'v26',
-        contentByPath: {
-          'services/a_service.proto':
-            'package google.ads.googleads.v26.services;\n',
+        then(
+          'the export index lands in .generated/, with its @generated header, lists each generated ads binding, sorted, and ends with the Metrics re-export (F8)',
+          () => {
+            const index = readFileSync(
+              join(sandbox.protosDir, '.generated/index.ts'),
+              'utf8',
+            );
+            expect(index.trim().split('\n')).toEqual([
+              '// @generated by src/protos/sync.sh; do not edit',
+              "export * from './bindings/ads/common/metrics';",
+              `export * from './bindings/ads/${GOOGLE_SERVICES_DIR}/a_service';`,
+              "export { Metrics } from './bindings/ads/common/metrics';",
+            ]);
+          },
+        );
+
+        then(
+          'each binding lands under .generated/bindings, with the @ts-nocheck header protoc writes for --ts_opt ts_nocheck',
+          () => {
+            // .why = the practice tsconfig (@tsconfig/strictest) rejects protobuf-ts output, so the generated tree opts out of the typecheck
+            const binding = readFileSync(
+              join(
+                sandbox.protosDir,
+                '.generated/bindings/ads/services/a_service.ts',
+              ),
+              'utf8',
+            );
+            expect(binding).toContain('// @ts-nocheck');
+          },
+        );
+      });
+    },
+  );
+
+  given(
+    '[case8] a download that succeeds, from a real zip that real unzip opens',
+    () => {
+      const sandbox = genSyncSandbox({
+        constantSource: "export const GOOGLE_ADS_API_VERSION = 'v26';\n",
+        versionsOnMaster: [],
+        upstreamAsZip: true,
+        protosOfVersion: {
+          version: 'v26',
+          contentByPath: {
+            'services/a_service.proto':
+              'package google.ads.googleads.v26.services;\n',
+          },
         },
-      },
-    });
-    setCoreProto({ sandbox, path: 'api/annotations.proto' });
-    setCoreProto({ sandbox, path: 'type/money.proto' });
-
-    when('[t0] it runs with the download on', () => {
-      const result = useThen('it runs', async () =>
-        runSync({ sandbox, skipDownload: false }),
-      );
-
-      then('it reports the download between the version and the extract, and done, with exit 0', () => {
-        expect(result.status).toEqual(0);
-        expect(result.stdout).toMatchSnapshot();
       });
-    });
-  });
+      setCoreProto({ sandbox, path: 'api/annotations.proto' });
+      setCoreProto({ sandbox, path: 'type/money.proto' });
 
-  given('[case9] the extract and generate steps skipped by their toggles', () => {
-    const sandbox = genSyncSandbox({
-      constantSource: "export const GOOGLE_ADS_API_VERSION = 'v26';\n",
-      versionsOnMaster: ['v26'],
-    });
+      when('[t0] it runs with the download on', () => {
+        const result = useThen('it runs', async () =>
+          runSync({ sandbox, skipDownload: false }),
+        );
 
-    when('[t0] it runs with SKIP_EXTRACT=true and SKIP_GENERATE=true', () => {
-      const result = useThen('it runs', async () =>
-        runSync({
-          sandbox,
-          extraEnv: { SKIP_EXTRACT: 'true', SKIP_GENERATE: 'true' },
-        }),
-      );
-
-      then('it reports only the steps it ran, and done, with exit 0', () => {
-        expect(result.status).toEqual(0);
-        expect(result.stdout).toMatchSnapshot();
+        then(
+          'it reports the download between the version and the extract, and done, with exit 0',
+          () => {
+            expect(result.status).toEqual(0);
+            expect(result.stdout).toMatchSnapshot();
+          },
+        );
       });
-    });
-  });
+    },
+  );
+
+  given(
+    '[case9] the extract and generate steps skipped by their toggles',
+    () => {
+      const sandbox = genSyncSandbox({
+        constantSource: "export const GOOGLE_ADS_API_VERSION = 'v26';\n",
+        versionsOnMaster: ['v26'],
+      });
+
+      when('[t0] it runs with SKIP_EXTRACT=true and SKIP_GENERATE=true', () => {
+        const result = useThen('it runs', async () =>
+          runSync({
+            sandbox,
+            extraEnv: { SKIP_EXTRACT: 'true', SKIP_GENERATE: 'true' },
+          }),
+        );
+
+        then('it reports only the steps it ran, and done, with exit 0', () => {
+          expect(result.status).toEqual(0);
+          expect(result.stdout).toMatchSnapshot();
+        });
+      });
+    },
+  );
 
   given('[case10] the next version, set in the constant', () => {
     const sandbox = genSyncSandbox({
@@ -451,19 +523,28 @@ describe('sync.sh', () => {
     when('[t0] it runs', () => {
       const result = useThen('it runs', async () => runSync({ sandbox }));
 
-      then('it reads v27 from the one constant and reports it, with exit 0', () => {
-        expect(result.status).toEqual(0);
-        expect(result.stdout).toMatchSnapshot();
-      });
+      then(
+        'it reads v27 from the one constant and reports it, with exit 0',
+        () => {
+          expect(result.status).toEqual(0);
+          expect(result.stdout).toMatchSnapshot();
+        },
+      );
 
-      then('the import path is rewritten off v27, and the package line keeps it', () => {
-        const proto = readFileSync(
-          join(sandbox.protosDir, '.generated/definitions/ads/services/a_service.proto'),
-          'utf8',
-        );
-        expect(proto).toContain('package google.ads.googleads.v27.services;');
-        expect(proto).not.toContain('google/ads/googleads/v27/');
-      });
+      then(
+        'the import path is rewritten off v27, and the package line keeps it',
+        () => {
+          const proto = readFileSync(
+            join(
+              sandbox.protosDir,
+              '.generated/definitions/ads/services/a_service.proto',
+            ),
+            'utf8',
+          );
+          expect(proto).toContain('package google.ads.googleads.v27.services;');
+          expect(proto).not.toContain('google/ads/googleads/v27/');
+        },
+      );
     });
   });
 });

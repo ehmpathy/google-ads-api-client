@@ -34,7 +34,9 @@ describe('staleVersion', () => {
         '[t0] each is scanned for a google ads api version other than the bound one',
         () => {
           const paths = [
-            ...getAllFilePaths({ dir: join(__dirname, 'protos/bindings') }),
+            ...getAllFilePaths({
+              dir: join(__dirname, 'protos/.generated/bindings'),
+            }),
             join(__dirname, '../readme.md'),
             join(__dirname, 'index.integration.test.ts'),
           ];
