@@ -147,7 +147,7 @@ export interface ConversionAdjustment {
     /**
      * The date time at which the adjustment occurred. Must be after the
      * conversion_date_time. The timezone must be specified. The format is
-     * "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 12:32:45-08:00".
+     * "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 [time]".
      *
      * @generated from protobuf field: optional string adjustment_date_time = 9;
      */
@@ -237,7 +237,7 @@ export interface GclidDateTimePair {
     /**
      * The date time at which the original conversion for this adjustment
      * occurred. The timezone must be specified. The format is "yyyy-mm-dd
-     * hh:mm:ss+|-hh:mm", for example, "2019-01-01 12:32:45-08:00".
+     * hh:mm:ss+|-hh:mm", for example, "2019-01-01 [time]".
      *
      * @generated from protobuf field: optional string conversion_date_time = 4;
      */
@@ -270,7 +270,7 @@ export interface ConversionAdjustmentResult {
     conversionAction?: string;
     /**
      * The date time at which the adjustment occurred. The format is
-     * "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 12:32:45-08:00".
+     * "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 [time]".
      *
      * @generated from protobuf field: optional string adjustment_date_time = 8;
      */

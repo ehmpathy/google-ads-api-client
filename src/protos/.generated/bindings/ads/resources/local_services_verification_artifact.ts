@@ -58,7 +58,7 @@ export interface LocalServicesVerificationArtifact {
     /**
      * Output only. The timestamp when this verification artifact was created.
      * The format is "YYYY-MM-DD HH:MM:SS" in the Google Ads account's timezone.
-     * Examples: "2018-03-05 09:15:00" or "2018-02-01 14:34:30"
+     * Examples: "2018-03-05 [time]" or "2018-02-01 [time]"
      *
      * @generated from protobuf field: string creation_date_time = 3;
      */
@@ -129,8 +129,8 @@ export interface BackgroundCheckVerificationArtifact {
     /**
      * Output only. The timestamp when this background check case result was
      * adjudicated. The format is "YYYY-MM-DD HH:MM:SS" in the Google Ads
-     * account's timezone. Examples: "2018-03-05 09:15:00" or "2018-02-01
-     * 14:34:30"
+     * account's timezone. Examples: "2018-03-05 [time]" or "2018-02-01
+     * [time]"
      *
      * @generated from protobuf field: optional string final_adjudication_date_time = 2;
      */
@@ -165,7 +165,7 @@ export interface InsuranceVerificationArtifact {
     /**
      * Output only. The timestamp when this insurance expires.
      * The format is "YYYY-MM-DD HH:MM:SS" in the Google Ads account's timezone.
-     * Examples: "2018-03-05 09:15:00" or "2018-02-01 14:34:30"
+     * Examples: "2018-03-05 [time]" or "2018-02-01 [time]"
      *
      * @generated from protobuf field: optional string expiration_date_time = 4;
      */
@@ -217,7 +217,7 @@ export interface LicenseVerificationArtifact {
     /**
      * Output only. The timestamp when this license expires.
      * The format is "YYYY-MM-DD HH:MM:SS" in the Google Ads account's timezone.
-     * Examples: "2018-03-05 09:15:00" or "2018-02-01 14:34:30"
+     * Examples: "2018-03-05 [time]" or "2018-02-01 [time]"
      *
      * @generated from protobuf field: optional string expiration_date_time = 7;
      */

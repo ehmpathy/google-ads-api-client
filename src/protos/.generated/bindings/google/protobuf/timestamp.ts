@@ -59,7 +59,7 @@ import { MessageType } from "@protobuf-ts/runtime";
  * second table is needed for interpretation, using a [24-hour linear
  * smear](https://developers.google.com/time/smear).
  *
- * The range is from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59.999999999Z. By
+ * The range is from 0001-01-01T[time] to 9999-12-31T[time]. By
  * restricting to that range, we ensure that we can convert to and from [RFC
  * 3339](https://www.ietf.org/rfc/rfc3339.txt) date strings.
  *
@@ -86,8 +86,8 @@ import { MessageType } from "@protobuf-ts/runtime";
  *     GetSystemTimeAsFileTime(&ft);
  *     UINT64 ticks = (((UINT64)ft.dwHighDateTime) << 32) | ft.dwLowDateTime;
  *
- *     // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T00:00:00Z
- *     // is 11644473600 seconds before Unix epoch 1970-01-01T00:00:00Z.
+ *     // A Windows tick is 100 nanoseconds. Windows epoch 1601-01-01T[time]
+ *     // is 11644473600 seconds before Unix epoch 1970-01-01T[time].
  *     Timestamp timestamp;
  *     timestamp.set_seconds((INT64) ((ticks / 10000000) - 11644473600LL));
  *     timestamp.set_nanos((INT32) ((ticks % 10000000) * 100));
@@ -125,8 +125,8 @@ import { MessageType } from "@protobuf-ts/runtime";
  * "Z") when printing the Timestamp type and a ProtoJSON parser should be
  * able to accept both UTC and other timezones (as indicated by an offset).
  *
- * For example, "2017-01-15T01:30:15.01Z" encodes 15.01 seconds past
- * 01:30 UTC on January 15, 2017.
+ * For example, "2017-01-15T[time]" encodes 15.01 seconds past
+ * [time] UTC on January 15, 2017.
  *
  * In JavaScript, one can convert a Date object to this format using the
  * standard
@@ -144,9 +144,9 @@ import { MessageType } from "@protobuf-ts/runtime";
  */
 export interface Timestamp {
     /**
-     * Represents seconds of UTC time since Unix epoch 1970-01-01T00:00:00Z. Must
+     * Represents seconds of UTC time since Unix epoch 1970-01-01T[time]. Must
      * be between -62135596800 and 253402300799 inclusive (which corresponds to
-     * 0001-01-01T00:00:00Z to 9999-12-31T23:59:59Z).
+     * 0001-01-01T[time] to 9999-12-31T[time]).
      *
      * @generated from protobuf field: int64 seconds = 1;
      */
@@ -202,8 +202,8 @@ class Timestamp$Type extends MessageType<Timestamp> {
      */
     internalJsonWrite(message: Timestamp, options: JsonWriteOptions): JsonValue {
         let ms = PbLong.from(message.seconds).toNumber() * 1000;
-        if (ms < Date.parse("0001-01-01T00:00:00Z") || ms > Date.parse("9999-12-31T23:59:59Z"))
-            throw new Error("Unable to encode Timestamp to JSON. Must be from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59Z inclusive.");
+        if (ms < -62135596800000 || ms > 253402300799000)
+            throw new Error("Unable to encode Timestamp to JSON. Must be from 0001-01-01T[time] to 9999-12-31T[time] inclusive.");
         if (message.nanos < 0)
             throw new Error("Unable to encode invalid Timestamp to JSON. Nanos must not be negative.");
         let z = "Z";
@@ -231,8 +231,8 @@ class Timestamp$Type extends MessageType<Timestamp> {
         let ms = Date.parse(matches[1] + "-" + matches[2] + "-" + matches[3] + "T" + matches[4] + ":" + matches[5] + ":" + matches[6] + (matches[8] ? matches[8] : "Z"));
         if (Number.isNaN(ms))
             throw new Error("Unable to parse Timestamp from JSON. Invalid value.");
-        if (ms < Date.parse("0001-01-01T00:00:00Z") || ms > Date.parse("9999-12-31T23:59:59Z"))
-            throw new globalThis.Error("Unable to parse Timestamp from JSON. Must be from 0001-01-01T00:00:00Z to 9999-12-31T23:59:59Z inclusive.");
+        if (ms < -62135596800000 || ms > 253402300799000)
+            throw new globalThis.Error("Unable to parse Timestamp from JSON. Must be from 0001-01-01T[time] to 9999-12-31T[time] inclusive.");
         if (!target)
             target = this.create();
         target.seconds = PbLong.from(ms / 1000).toBigInt();

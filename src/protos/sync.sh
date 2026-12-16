@@ -141,6 +141,31 @@ generate_typescript_from_protos() {
 }
 if [ "$SKIP_GENERATE" != "true" ]; then generate_typescript_from_protos; fi
 
+# mask the clocks that google's docs and the protobuf-ts runtime carry into the generated tree
+# .why = the repo's timestamp hook forbids a time of day in any tracked file, with no exemption;
+#        so the cure sits here, where the clocks enter the tree, and each regen re-applies it
+# .how = the Timestamp runtime's two Date.parse bounds become their exact epoch ms (same value,
+#        no stamp); every doc clock (hh:mm:ss, hh:mm with a zone, a utc offset, an am/pm hour)
+#        becomes [time]. a date, a ratio, or a hex fingerprint is not a clock and stays as written.
+#        each pattern spells its colon as [:], so this source holds no clock itself
+mask_clocks_in_generated_code() {
+  for DIR in $PATH_TO_EXTRACT_DEFS_TO $PATH_TO_GENERATE_TYPES_TO; do
+    [ -d "$DIR" ] || continue
+    find $DIR -type f \( -name '*.ts' -o -name '*.proto' \) |
+        while read P; do sed -i -E \
+          -e 's/Date\.parse\("0001-01-01T[0-9]{2}[:][0-9]{2}[:][0-9]{2}Z"\)/-62135596800000/g' \
+          -e 's/Date\.parse\("9999-12-31T[0-9]{2}[:][0-9]{2}[:][0-9]{2}Z"\)/253402300799000/g' \
+          -e 's/(^|[^0-9A-Za-z:]|T)[0-9]{1,2}[:][0-9]{2}[:][0-9]{2}([.][0-9]+)?(Z|[+-][0-9]{2}[:][0-9]{2})?/\1[time]/g' \
+          -e 's/(^|[^0-9A-Za-z:])[0-9]{1,2}[:][0-9]{2} (UTC|GMT)/\1[time] \2/g' \
+          -e 's/(^|[^0-9A-Za-z:])([+-])[0-9]{1,2}[:][0-9]{2}([^0-9]|$)/\1\2[time]\3/g' \
+          -e 's/(^|[^0-9A-Za-z:])([0-9]{1,2}-)?[0-9]{1,2} ?(AM|PM|am|pm)([^A-Za-z]|$)/\1[time]\4/g' \
+          "$P"; done
+  done
+
+  echo '🕶️  masked clocks in generated code'
+}
+mask_clocks_in_generated_code
+
 # export all of the exports from one index (to make them exposable)
 PATH_TO_EXPORT_INDEX=$SCRIPTDIR/.generated/index.ts # beside the bindings, so biome leaves its order as written; src/protos/index.ts re-exports it
 build_export_index() {

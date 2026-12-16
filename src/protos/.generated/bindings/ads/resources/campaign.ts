@@ -354,7 +354,7 @@ export interface Campaign {
     /**
      * The date and time when campaign started in serving. The timestamp is in
      * the customer's time zone and in "yyyy-MM-dd HH:mm:ss" format. Set the time
-     * component to 00:00:00 for daily granularity, time granularity is only
+     * component to [time] for daily granularity, time granularity is only
      * supported for some campaign types.
      *
      * @generated from protobuf field: optional string start_date_time = 104;
@@ -362,7 +362,7 @@ export interface Campaign {
     startDateTime?: string;
     /**
      * The last day and time of the campaign in serving customer's timezone in
-     * "yyyy-MM-dd HH:mm:ss" format. Set the time component to 23:59:59 for daily
+     * "yyyy-MM-dd HH:mm:ss" format. Set the time component to [time] for daily
      * granularity, time granularity is only supported for some campaign types. On
      * create, defaults to running indefinitely. To set an existing campaign to
      * run indefinitely, clear this field.

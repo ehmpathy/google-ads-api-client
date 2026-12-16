@@ -24,4 +24,9 @@ workaround was attempted. the pr ships with `test:lint:cycles` red until the dir
 three yaml lines, either way.
 
 ## verdict
-(awaits the director)
+the director ruled (seed S6): a check that walks node_modules is the defect, not this repo. read, 2026-12-15:
+
+- **the config does not skip node_modules, by design.** `.dpdmrc.yaml:18` reads `exclude: []`, byte-equal (sans comments) to the 0.51.4 template `lint/best-practice/.dpdmrc.yaml:18`, whose comment states it walks node_modules on purpose. so no repo-side config cures it, and an exclude entry is the wrong cure
+- **the live tree `declapract-typescript-ehmpathy.beav.fix-dep-cycle-check-scope` cures it** (PR ehmpathy/declapract-typescript-ehmpathy#861, OPEN). it keeps the walk and changes the gate: `src/practices/lint/best-practice/package.json:14` runs dpdm with `--no-circular --output .temp/dpdm.cycles.json`, then `node .dpdm/grade.cycles.cjs --report .temp/dpdm.cycles.json`, which fails only on a cycle with a file in the repo own source
+- **proof on this repo:** that dpdm call plus that grader, run read-only from the fix tree → `src: 0 cycles`, all 35 F9 cycles under `deps, not graded` (grpc-js 2, protobufjs 31, google-auth-library 2), exit 0
+- **so:** no change in this pr. once #861 releases, this repo bumps to it and `test:lint:cycles` goes green on the next apply

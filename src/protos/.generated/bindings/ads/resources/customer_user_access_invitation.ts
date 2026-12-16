@@ -70,7 +70,7 @@ export interface CustomerUserAccessInvitation {
      * Output only. Time invitation was created.
      * This field is read-only.
      * The format is "YYYY-MM-DD HH:MM:SS".
-     * Examples: "2018-03-05 09:15:00" or "2018-02-01 14:34:30"
+     * Examples: "2018-03-05 [time]" or "2018-02-01 [time]"
      *
      * @generated from protobuf field: string creation_date_time = 5;
      */

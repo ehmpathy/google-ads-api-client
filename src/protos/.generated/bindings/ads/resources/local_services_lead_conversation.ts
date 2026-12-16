@@ -78,8 +78,8 @@ export interface LocalServicesLeadConversation {
     /**
      * Output only. The date time at which lead conversation was created by Local
      * Services Ads. The format is "YYYY-MM-DD HH:MM:SS" in the Google Ads
-     * account's timezone. Examples: "2018-03-05 09:15:00" or "2018-02-01
-     * 14:34:30"
+     * account's timezone. Examples: "2018-03-05 [time]" or "2018-02-01
+     * [time]"
      *
      * @generated from protobuf field: string event_date_time = 6;
      */

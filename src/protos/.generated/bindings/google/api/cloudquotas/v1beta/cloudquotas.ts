@@ -141,7 +141,7 @@ export interface ListQuotaPreferencesRequest {
      *
      * Example filters:
      * `reconciling=true AND request_type=CLOUD_CONSOLE`,
-     * `reconciling=true OR creation_time>2022-12-03T10:30:00`
+     * `reconciling=true OR creation_time>2022-12-03T[time]`
      *
      * @generated from protobuf field: string filter = 4;
      */

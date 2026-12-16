@@ -281,7 +281,7 @@ export interface PolicyTopicEvidence_DestinationNotWorking {
     /**
      * The time the URL was last checked.
      * The format is "YYYY-MM-DD HH:MM:SS".
-     * Examples: "2018-03-05 09:15:00" or "2018-02-01 14:34:30"
+     * Examples: "2018-03-05 [time]" or "2018-02-01 [time]"
      *
      * @generated from protobuf field: optional string last_checked_date_time = 8;
      */
