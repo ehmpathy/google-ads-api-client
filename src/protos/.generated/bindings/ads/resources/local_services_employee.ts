@@ -53,7 +53,7 @@ export interface LocalServicesEmployee {
     /**
      * Output only. Timestamp of employee creation.
      * The format is "YYYY-MM-DD HH:MM:SS" in the Google Ads account's timezone.
-     * Examples: "2018-03-05 09:15:00" or "2018-02-01 14:34:30"
+     * Examples: "2018-03-05 [time]" or "2018-02-01 [time]"
      *
      * @generated from protobuf field: string creation_date_time = 3;
      */

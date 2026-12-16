@@ -330,7 +330,7 @@ export enum ExtensionSettingErrorEnum_ExtensionSettingError {
      */
     DATE_TIME_MUST_BE_IN_ACCOUNT_TIME_ZONE = 47,
     /**
-     * Overlapping feed item schedule times (for example, 7-10AM and 8-11AM) are
+     * Overlapping feed item schedule times (for example, [time] and [time]) are
      * not allowed.
      *
      * @generated from protobuf enum value: OVERLAPPING_SCHEDULES_NOT_ALLOWED = 48;

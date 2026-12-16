@@ -248,7 +248,7 @@ export interface ClickConversion {
     /**
      * The date time at which the conversion occurred. Must be after
      * the click time. The timezone must be specified. The format is
-     * "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 12:32:45-08:00".
+     * "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 [time]".
      *
      * @generated from protobuf field: optional string conversion_date_time = 11;
      */
@@ -380,7 +380,7 @@ export interface CallConversion {
     /**
      * The date time at which the call occurred. The timezone must be specified.
      * The format is "yyyy-mm-dd hh:mm:ss+|-hh:mm",
-     * for example, "2019-01-01 12:32:45-08:00".
+     * for example, "2019-01-01 [time]".
      *
      * @generated from protobuf field: optional string call_start_date_time = 8;
      */
@@ -398,7 +398,7 @@ export interface CallConversion {
     /**
      * The date time at which the conversion occurred. Must be after the call
      * time. The timezone must be specified. The format is
-     * "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 12:32:45-08:00".
+     * "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 [time]".
      *
      * @generated from protobuf field: optional string conversion_date_time = 10;
      */
@@ -481,7 +481,7 @@ export interface ClickConversionResult {
     conversionAction?: string;
     /**
      * The date time at which the conversion occurred. The format is
-     * "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 12:32:45-08:00".
+     * "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 [time]".
      *
      * @generated from protobuf field: optional string conversion_date_time = 6;
      */
@@ -510,7 +510,7 @@ export interface CallConversionResult {
     callerId?: string;
     /**
      * The date time at which the call occurred. The format is
-     * "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 12:32:45-08:00".
+     * "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 [time]".
      *
      * @generated from protobuf field: optional string call_start_date_time = 6;
      */
@@ -523,7 +523,7 @@ export interface CallConversionResult {
     conversionAction?: string;
     /**
      * The date time at which the conversion occurred. The format is
-     * "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 12:32:45-08:00".
+     * "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 [time]".
      *
      * @generated from protobuf field: optional string conversion_date_time = 8;
      */

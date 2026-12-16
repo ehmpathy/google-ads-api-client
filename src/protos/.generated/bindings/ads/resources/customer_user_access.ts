@@ -68,7 +68,7 @@ export interface CustomerUserAccess {
      * Output only. The customer user access creation time.
      * Read only field
      * The format is "YYYY-MM-DD HH:MM:SS".
-     * Examples: "2018-03-05 09:15:00" or "2018-02-01 14:34:30"
+     * Examples: "2018-03-05 [time]" or "2018-02-01 [time]"
      *
      * @generated from protobuf field: optional string access_creation_date_time = 6;
      */

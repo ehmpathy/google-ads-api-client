@@ -44,17 +44,17 @@ message BatchJob {
   // metadata returned in batch job Long Running Operations.
   message BatchJobMetadata {
     // Output only. The time when this batch job was created.
-    // Formatted as yyyy-mm-dd hh:mm:ss. Example: "2018-03-05 09:15:00"
+    // Formatted as yyyy-mm-dd hh:mm:ss. Example: "2018-03-05 [time]"
     optional string creation_date_time = 8
         [(google.api.field_behavior) = OUTPUT_ONLY];
 
     // Output only. The time when this batch job started running.
-    // Formatted as yyyy-mm-dd hh:mm:ss. Example: "2018-03-05 09:15:30"
+    // Formatted as yyyy-mm-dd hh:mm:ss. Example: "2018-03-05 [time]"
     optional string start_date_time = 7
         [(google.api.field_behavior) = OUTPUT_ONLY];
 
     // Output only. The time when this batch job was completed.
-    // Formatted as yyyy-MM-dd HH:mm:ss. Example: "2018-03-05 09:16:00"
+    // Formatted as yyyy-MM-dd HH:mm:ss. Example: "2018-03-05 [time]"
     optional string completion_date_time = 9
         [(google.api.field_behavior) = OUTPUT_ONLY];
 

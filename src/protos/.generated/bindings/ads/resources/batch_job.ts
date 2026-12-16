@@ -90,21 +90,21 @@ export interface BatchJob {
 export interface BatchJob_BatchJobMetadata {
     /**
      * Output only. The time when this batch job was created.
-     * Formatted as yyyy-mm-dd hh:mm:ss. Example: "2018-03-05 09:15:00"
+     * Formatted as yyyy-mm-dd hh:mm:ss. Example: "2018-03-05 [time]"
      *
      * @generated from protobuf field: optional string creation_date_time = 8;
      */
     creationDateTime?: string;
     /**
      * Output only. The time when this batch job started running.
-     * Formatted as yyyy-mm-dd hh:mm:ss. Example: "2018-03-05 09:15:30"
+     * Formatted as yyyy-mm-dd hh:mm:ss. Example: "2018-03-05 [time]"
      *
      * @generated from protobuf field: optional string start_date_time = 7;
      */
     startDateTime?: string;
     /**
      * Output only. The time when this batch job was completed.
-     * Formatted as yyyy-MM-dd HH:mm:ss. Example: "2018-03-05 09:16:00"
+     * Formatted as yyyy-MM-dd HH:mm:ss. Example: "2018-03-05 [time]"
      *
      * @generated from protobuf field: optional string completion_date_time = 9;
      */

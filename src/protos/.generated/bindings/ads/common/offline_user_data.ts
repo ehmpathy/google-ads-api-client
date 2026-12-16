@@ -183,7 +183,7 @@ export interface TransactionAttribute {
      * The format is "YYYY-MM-DD HH:MM:SS[+/-HH:MM]", where [+/-HH:MM] is an
      * optional timezone offset from UTC. If the offset is absent, the API will
      * use the account's timezone as default.
-     * Examples: "2018-03-05 09:15:00" or "2018-02-01 14:34:30+03:00"
+     * Examples: "2018-03-05 [time]" or "2018-02-01 [time]"
      *
      * @generated from protobuf field: optional string transaction_date_time = 8;
      */
@@ -552,7 +552,7 @@ export interface StoreSalesThirdPartyMetadata {
     /**
      * Time the advertiser uploaded the data to the partner. Required.
      * The format is "YYYY-MM-DD HH:MM:SS".
-     * Examples: "2018-03-05 09:15:00" or "2018-02-01 14:34:30"
+     * Examples: "2018-03-05 [time]" or "2018-02-01 [time]"
      *
      * @generated from protobuf field: optional string advertiser_upload_date_time = 7;
      */

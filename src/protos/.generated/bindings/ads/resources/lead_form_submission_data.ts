@@ -96,7 +96,7 @@ export interface LeadFormSubmissionData {
     /**
      * Output only. The date and time at which the lead form was submitted. The
      * format is "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01
-     * 12:32:45-08:00".
+     * [time]".
      *
      * @generated from protobuf field: string submission_date_time = 9;
      */

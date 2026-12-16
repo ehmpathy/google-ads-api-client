@@ -81,7 +81,7 @@ export interface DateTime {
     day: number;
     /**
      * Optional. Hours of day in 24 hour format. Should be from 0 to 23, defaults
-     * to 0 (midnight). An API may choose to allow the value "24:00:00" for
+     * to 0 (midnight). An API may choose to allow the value "[time]" for
      * scenarios like business closing time.
      *
      * @generated from protobuf field: int32 hours = 4;
@@ -114,7 +114,7 @@ export interface DateTime {
         oneofKind: "utcOffset";
         /**
          * UTC offset. Must be whole seconds, between -18 hours and +18 hours.
-         * For example, a UTC offset of -4:00 would be represented as
+         * For example, a UTC offset of -[time] would be represented as
          * { seconds: -14400 }.
          *
          * @generated from protobuf field: google.protobuf.Duration utc_offset = 8;

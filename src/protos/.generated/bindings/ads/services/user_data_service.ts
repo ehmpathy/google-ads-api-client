@@ -104,7 +104,7 @@ export interface UserDataOperation {
 export interface UploadUserDataResponse {
     /**
      * The date time at which the request was received by API, formatted as
-     * "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 12:32:45-08:00".
+     * "yyyy-mm-dd hh:mm:ss+|-hh:mm", for example, "2019-01-01 [time]".
      *
      * @generated from protobuf field: optional string upload_date_time = 3;
      */

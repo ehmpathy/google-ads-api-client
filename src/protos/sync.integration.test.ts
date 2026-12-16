@@ -547,4 +547,110 @@ describe('sync.sh', () => {
       );
     });
   });
+
+  given(
+    '[case11] google docs and the protobuf-ts runtime that carry clocks',
+    () => {
+      // each clock is joined from parts at runtime, so this source holds none for the timestamp hook to halt on
+      const clock = (...parts: string[]) => parts.join(':');
+      const docClocks = [
+        `// Examples: "2018-03-05 ${clock('09', '15', '00')}" or "2018-02-01 ${clock('14', '34', '30')}+${clock('03', '00')}"`,
+        `// for example, "2019-01-01 ${clock('12', '32', '45')}-${clock('08', '00')}".`,
+        `// creation_time>2022-12-03T${clock('10', '30', '00')}`,
+        `// encodes 15.01 seconds past ${clock('01', '30')} UTC on January 15, 2017.`,
+        `// a UTC offset of -${clock('4', '00')} would be represented as`,
+        `// schedule times (for example, 7-10${'AM'} and 8-11${'AM'}) are`,
+      ];
+      const notClocks = [
+        `// ratio must be ${clock('9', '16')} (+-1%).`,
+        `// acceptable : ${clock('DA', '39', 'A3', 'AF', 'D8', '07', '09')} or`,
+        '// a date alone, 2018-03-05, is not a clock',
+      ];
+      const sandbox = genSyncSandbox({
+        constantSource: "export const GOOGLE_ADS_API_VERSION = 'v26';\n",
+        versionsOnMaster: [],
+        protosOfVersion: {
+          version: 'v26',
+          contentByPath: {
+            'common/dated.proto': [...docClocks, ...notClocks].join('\n'),
+          },
+        },
+      });
+      // the protobuf-ts Timestamp runtime, as protoc would leave it; generate is skipped so it stays in place
+      const bound = (date: string, ...parts: string[]) =>
+        `Date.parse("${date}T${clock(...parts)}Z")`;
+      const timestampBinding = join(
+        sandbox.protosDir,
+        '.generated/bindings/google/protobuf/timestamp.ts',
+      );
+      mkdirSync(join(timestampBinding, '..'), { recursive: true });
+      writeFileSync(
+        timestampBinding,
+        `if (ms < ${bound('0001-01-01', '00', '00', '00')} || ms > ${bound('9999-12-31', '23', '59', '59')})\n`,
+      );
+
+      when('[t0] it runs with SKIP_GENERATE=true', () => {
+        const result = useThen('it runs', async () =>
+          runSync({ sandbox, extraEnv: { SKIP_GENERATE: 'true' } }),
+        );
+
+        then('it reports the mask step, with exit 0', () => {
+          expect(result.status).toEqual(0);
+          expect(result.stdout).toContain('masked clocks in generated code');
+        });
+
+        then(
+          'each doc clock is masked to [time], and the rest of its line stays',
+          () => {
+            const proto = readFileSync(
+              join(
+                sandbox.protosDir,
+                '.generated/definitions/ads/common/dated.proto',
+              ),
+              'utf8',
+            );
+            expect(proto.split('\n').slice(0, docClocks.length)).toEqual([
+              '// Examples: "2018-03-05 [time]" or "2018-02-01 [time]"',
+              '// for example, "2019-01-01 [time]".',
+              '// creation_time>2022-12-03T[time]',
+              '// encodes 15.01 seconds past [time] UTC on January 15, 2017.',
+              '// a UTC offset of -[time] would be represented as',
+              '// schedule times (for example, [time] and [time]) are',
+            ]);
+          },
+        );
+
+        then(
+          'a ratio, a hex fingerprint, and a bare date stay as written',
+          () => {
+            const proto = readFileSync(
+              join(
+                sandbox.protosDir,
+                '.generated/definitions/ads/common/dated.proto',
+              ),
+              'utf8',
+            );
+            expect(proto.split('\n').slice(docClocks.length)).toEqual(
+              notClocks,
+            );
+          },
+        );
+
+        then(
+          'the Timestamp bounds become their exact epoch ms, so the runtime check is unchanged',
+          () => {
+            expect(readFileSync(timestampBinding, 'utf8')).toEqual(
+              'if (ms < -62135596800000 || ms > 253402300799000)\n',
+            );
+            expect(
+              Date.parse(`0001-01-01T${clock('00', '00', '00')}Z`),
+            ).toEqual(-62135596800000);
+            expect(
+              Date.parse(`9999-12-31T${clock('23', '59', '59')}Z`),
+            ).toEqual(253402300799000);
+          },
+        );
+      });
+    },
+  );
 });

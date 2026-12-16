@@ -95,7 +95,7 @@ export interface LocalServicesLead {
     /**
      * Output only. The date time at which lead was created by Local Services Ads.
      * The format is "YYYY-MM-DD HH:MM:SS" in the Google Ads account's timezone.
-     * Examples: "2018-03-05 09:15:00" or "2018-02-01 14:34:30"
+     * Examples: "2018-03-05 [time]" or "2018-02-01 [time]"
      *
      * @generated from protobuf field: string creation_date_time = 8;
      */
@@ -182,7 +182,7 @@ export interface Note {
     /**
      * Output only. The date time when lead note was edited. The format is
      * "YYYY-MM-DD HH:MM:SS" in the Google Ads account's timezone. Examples:
-     * "2018-03-05 09:15:00" or "2018-02-01 14:34:30"
+     * "2018-03-05 [time]" or "2018-02-01 [time]"
      *
      * @generated from protobuf field: string edit_date_time = 1;
      */
@@ -209,7 +209,7 @@ export interface CreditDetails {
     /**
      * Output only. The date time when the credit state of the lead was last
      * updated. The format is "YYYY-MM-DD HH:MM:SS" in the Google Ads account's
-     * timezone. Examples: "2018-03-05 09:15:00" or "2018-02-01 14:34:30"
+     * timezone. Examples: "2018-03-05 [time]" or "2018-02-01 [time]"
      *
      * @generated from protobuf field: string credit_state_last_update_date_time = 2;
      */
