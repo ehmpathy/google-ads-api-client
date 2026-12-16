@@ -17,7 +17,7 @@ import {
  * .why = a name that survives a regen can still lose a field; these are typed, so `npm run test:types` reds before merge, not in the consumer after publish
  *
  * ref:
- * - the leaves, in `svc-ads-online-search`: `simple-google-ads-api-client/{accounts,conversions}/*.ts`
+ * - the leaves, in a consumer app (e.g., a surf school that syncs its ad conversions): `{accounts,conversions}/*.ts`
  */
 describe('the consumer leaves', () => {
   given('[case1] the request createAccount builds', () => {

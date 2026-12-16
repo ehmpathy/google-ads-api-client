@@ -1,0 +1,2075 @@
+# declapract plan @ declapract-typescript-ehmpathy 0.51.4, scratch copy of main + declapract.use.yml (2026-12-15)
+# filtered: .agent/.actors rows (local brain cache, not repo content) and NO_CHANGE rows removed
+🔎 reading configs and declarations...
+🔬️ evaluating project...
+  ✓ evaluated practice:git
+    > took 1.53 seconds
+  ✓ evaluated practice:package-json-order
+    > took 1.54 seconds
+  ✓ evaluated practice:nonpublished-modules
+    > took 1.55 seconds
+  ✓ evaluated practice:bottleneck
+    > took 1.6 seconds
+  ✓ evaluated practice:node-package
+    > took 1.69 seconds
+  ✓ evaluated practice:directory-structure-src
+    > took 3.73 seconds
+  ✓ evaluated practice:cicd-package
+    > took 4.05 seconds
+  ✓ evaluated practice:cicd-common
+    > took 4.05 seconds
+  ✓ evaluated practice:cache
+    > took 4.6 seconds
+  ✓ evaluated practice:provision-github
+    > took 4.77 seconds
+  ✓ evaluated practice:husky
+    > took 4.77 seconds
+  ✓ evaluated practice:node
+    > took 4.76 seconds
+  ✓ evaluated practice:domain
+    > took 4.82 seconds
+  ✓ evaluated practice:pnpm
+    > took 5.06 seconds
+  ✓ evaluated practice:typescript-node
+    > took 5.16 seconds
+  ✓ evaluated practice:rhachet
+    > took 8.45 seconds
+  ✓ evaluated practice:lint
+    > took 8.46 seconds
+  ✓ evaluated practice:typescript-any
+    > took 8.57 seconds
+  ✓ evaluated practice:tests-node
+    > took 8.6 seconds
+  ✓ evaluated practice:conventional-commits
+    > took 8.64 seconds
+  ✓ evaluated practice:format
+    > took 8.63 seconds
+  ✓ evaluated practice:errors
+    > took 8.67 seconds
+  ✓ evaluated practice:tests-any
+    > took 8.97 seconds
+📖 displaying results...
+  * [FIX_AUTOMATIC] .agent/repo=.this/role=any/boot.yml
+    ✕ practice:rhachet.best-practice (fix:appliable)
+      expect(received).toEqual(expected) // deep equality
+
+      Expected: "# boot.yml — which briefs load into context at each boot
+      #   say = full content, every boot (costs tokens)
+      #   ref = path only, read on demand
+      #   not = never booted
+      #
+      # no `say` key = say all, minus `ref` and `not`. a non-empty `say` = say only what it
+      # matches, ref all else. `say: []` = ref all. skills curate the same way, via `skills:`.
+      # to curate a large corpus, add a `say:` allowlist, e.g. `- briefs/rule.*.md`.
+      #
+      # an upgrade keeps your own entries and budget; it only adds the `not` globs below.·
+      # budget = the token cap on the say payload; a boot over it halts.
+      # to fix a halt: demote a say glob to ref, use a .min brief, or raise the cap.
+      # plain `5000`, never `5_000`: yaml 1.2 reads an underscore integer as a string.
+      budget:
+        tokens: 5000·
+      # each term's say file names its .reason path, so its variants never boot
+      briefs:
+        not:
+          - briefs/domain.terms/term=*._.choice.reason.md
+          - briefs/domain.terms/term=*._.choice.example=*.md
+      "
+      Received: null 
+
+  * [FIX_AUTOMATIC] .github/actions/guard/action.yml
+    ✕ practice:cicd-common.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .github/actions/please-release/action.yml
+    ✕ practice:cicd-common.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .github/actions/report-slow-tests/action.yml
+    ✕ practice:cicd-common.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .github/actions/report-slow-tests/report-slow-tests.sh
+    ✕ practice:cicd-common.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .github/actions/test-shards-setup/action.yml
+    ✕ practice:cicd-common.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .github/workflows/.declastruct.yml
+    ✕ practice:cicd-common.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .github/workflows/.install.yml
+    ✕ practice:cicd-common.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .github/workflows/.publish-npm.yml
+    ✕ practice:cicd-package.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .github/workflows/.test.yml
+    ✕ practice:cicd-common.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .github/workflows/ci_on_commit.yml
+    ✕ practice:cicd-common.bad-practice.old-names (fix:appliable)
+  * [FIX_AUTOMATIC] .github/workflows/pr-release-on-main.yml
+    ✕ practice:cicd-common.bad-practice.old-names (fix:appliable)
+  * [FIX_AUTOMATIC] .github/workflows/provision.yml
+    ✕ practice:cicd-package.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .github/workflows/publish_on_tag.yml
+    ✕ practice:cicd-package.bad-practice.old-names (fix:appliable)
+  * [FIX_AUTOMATIC] .github/workflows/publish.yml
+    ✕ practice:cicd-package.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .github/workflows/release.yml
+    ✕ practice:cicd-common.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .github/workflows/review.yml
+    ✕ practice:cicd-common.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .github/workflows/test.yml
+    ✕ practice:cicd-common.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .husky/check.commit.sh
+    ✕ practice:husky.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .husky/check.lockfile.sh
+    ✕ practice:husky.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .husky/check.nvm.sh
+    ✕ practice:husky.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .husky/check.secrets.sh
+    ✕ practice:husky.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .husky/check.timestamps.lock.sh
+    ✕ practice:husky.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .husky/check.timestamps.sh
+    ✕ practice:husky.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .husky/check.yalc.sh
+    ✕ practice:husky.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .husky/commit-msg
+    ✕ practice:husky.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .husky/post-checkout
+    ✕ practice:husky.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .husky/post-merge
+    ✕ practice:husky.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .husky/post-rewrite
+    ✕ practice:husky.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] .husky/pre-commit
+    ✕ practice:husky.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] provision/github.repo/resources.ts
+    ✕ practice:provision-github.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] src/.test/assets/database/useTestdbPortOverride.ts
+    ✕ practice:tests-node.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] src/.test/useWakeOfLivedb.ts
+    ✕ practice:tests-any.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] src/.test/useWakeOfTestdb.ts
+    ✕ practice:tests-node.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_MANUAL] src/contract/**/*.ts
+    ✕ practice:directory-structure-src.best-practice 
+      expected at least one contract under src/contract/; author the entrypoint this service exposes (an api, sdk, cli, or cmd) 
+
+  * [FIX_MANUAL] src/domain.objects/**/*.ts
+    ✕ practice:directory-structure-src.best-practice 
+      expected at least one domain object under src/domain.objects/; declare the nouns this service operates on 
+
+  * [FIX_MANUAL] src/domain.objects/index.ts
+    ✕ practice:domain.best-practice 
+      expected src/domain.objects/index.ts; create it as the entry for the domain objects this service declares 
+
+  * [FIX_MANUAL] src/domain.operations/**/*.ts
+    ✕ practice:directory-structure-src.best-practice 
+      expected at least one domain operation under src/domain.operations/; declare the operations this service performs 
+
+  * [FIX_AUTOMATIC] src/errors/GoogleAdsApiError.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/infra/useKeyrack.prep.ts
+    ✕ practice:tests-node.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/actions/book_campaigns.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/actions/generate_shareable_previews.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/actions/quote_campaigns.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/ad_asset.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/ad_type_infos.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/additional_application_info.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/asset_policy.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/asset_set_types.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/asset_types.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/asset_usage.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/audience_insights_attribute.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/audiences.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/bidding.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/budget_network_common.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/campaign_goal_settings.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/consent.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/criteria.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/criterion_category_availability.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/customizer_value.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/dates.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/effective_automatic_goal.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/experiment_types.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/extensions.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/final_app_url.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/frequency_cap.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/keyword_plan_common.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/local_services.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/metric_goal.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/metrics.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/offline_user_data.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/policy_summary.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/policy.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/segments.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/synthetic_content_info.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/tag_snippet.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/targeting_setting.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/third_party_integration_partners.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/common/user_lists.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/errors/errors.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/accessible_bidding_strategy.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/account_budget_proposal.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/account_budget.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/account_link.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/ad_group_ad_asset_combination_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/ad_group_ad_asset_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/ad_group_ad.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/ad_group_asset_set.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/ad_group_asset.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/ad_group_bid_modifier.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/ad_group_criterion_customizer.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/ad_group_criterion_simulation.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/ad_group_criterion.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/ad_group_customizer.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/ad_group_simulation.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/ad_group.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/ad.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/android_privacy_shared_key_google_ad_group.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/android_privacy_shared_key_google_campaign.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/android_privacy_shared_key_google_network_type.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/app_top_combination_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/applied_incentive.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/asset_field_type_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/asset_group_asset.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/asset_group_listing_group_filter.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/asset_group_signal.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/asset_group_top_combination_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/asset_group.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/asset_set_asset.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/asset_set_type_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/asset_set.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/asset.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/audience.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/batch_job.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/bidding_data_exclusion.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/bidding_seasonality_adjustment.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/bidding_strategy_simulation.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/bidding_strategy.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/billing_setup.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/call_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/campaign_aggregate_asset_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/campaign_asset_set.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/campaign_asset.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/campaign_bid_modifier.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/campaign_budget.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/campaign_conversion_goal.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/campaign_criterion.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/campaign_customizer.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/campaign_draft.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/campaign_goal_config.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/campaign_group.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/campaign_shared_set.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/campaign_simulation.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/campaign.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/change_event.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/change_status.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/channel_aggregate_asset_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/click_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/combined_audience.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/conversion_action.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/conversion_custom_variable.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/conversion_goal_campaign_config.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/conversion_value_rule_set.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/conversion_value_rule.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/custom_audience.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/custom_conversion_goal.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/custom_interest.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/customer_asset_set.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/customer_asset.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/customer_budget_network_setting.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/customer_client_link.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/customer_client.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/customer_conversion_goal.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/customer_customizer.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/customer_manager_link.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/customer_negative_criterion.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/customer_sk_ad_network_conversion_value_schema.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/customer_user_access_invitation.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/customer_user_access.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/customer.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/customizer_attribute.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/data_link.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/detail_content_suitability_placement_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/detail_placement_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/detailed_demographic.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/distance_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/experiment_arm.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/experiment.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/final_url_expansion_asset_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/geo_target_constant.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/geographic_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/goal.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/google_ads_field.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/group_content_suitability_placement_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/group_placement_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/hotel_reconciliation.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/invoice.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/keyword_plan_ad_group_keyword.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/keyword_plan_campaign_keyword.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/keyword_plan_campaign.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/keyword_plan.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/label.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/lead_form_submission_data.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/life_event.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/lift_measurement_age_range.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/lift_measurement_config.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/lift_measurement_device.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/lift_measurement_flight.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/lift_measurement_gender.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/local_services_employee.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/local_services_lead_conversation.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/local_services_lead.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/local_services_verification_artifact.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/media_file.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/mobile_device_constant.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/multi_party_auth_review.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/offline_conversion_upload_client_summary.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/offline_conversion_upload_conversion_action_summary.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/offline_user_data_job.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/operating_system_version_constant.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/performance_max_placement_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/product_category_constant.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/product_link_invitation.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/product_link.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/recommendation_subscription.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/recommendation.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/remarketing_action.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/search_lift_keyword_bundle.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/search_term_view.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/shared_criterion.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/shared_set.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/shopping_product.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/user_interest.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/user_list_customer_type.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/user_list.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/video_enhancement.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/resources/youtube_video_upload.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/account_budget_proposal_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/account_budget_proposal_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/account_link_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/account_link_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_ad_label_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_ad_label_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_ad_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_ad_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_asset_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_asset_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_asset_set_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_asset_set_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_bid_modifier_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_bid_modifier_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_criterion_customizer_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_criterion_customizer_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_criterion_label_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_criterion_label_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_criterion_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_criterion_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_customizer_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_customizer_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_label_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_label_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_group_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_parameter_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_parameter_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/ad_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/asset_generation_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/asset_generation_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/asset_group_asset_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/asset_group_asset_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/asset_group_listing_group_filter_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/asset_group_listing_group_filter_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/asset_group_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/asset_group_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/asset_group_signal_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/asset_group_signal_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/asset_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/asset_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/asset_set_asset_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/asset_set_asset_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/asset_set_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/asset_set_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/audience_insights_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/audience_insights_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/audience_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/audience_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/automatically_created_asset_removal_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/automatically_created_asset_removal_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/batch_job_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/batch_job_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/benchmarks_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/benchmarks_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/bidding_data_exclusion_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/bidding_data_exclusion_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/bidding_seasonality_adjustment_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/bidding_seasonality_adjustment_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/bidding_strategy_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/bidding_strategy_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/billing_setup_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/billing_setup_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/brand_suggestion_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/brand_suggestion_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_asset_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_asset_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_asset_set_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_asset_set_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_bid_modifier_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_bid_modifier_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_budget_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_budget_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_conversion_goal_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_conversion_goal_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_criterion_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_criterion_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_customizer_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_customizer_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_draft_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_draft_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_goal_config_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_goal_config_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_group_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_group_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_label_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_label_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_shared_set_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/campaign_shared_set_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/content_creator_insights_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/content_creator_insights_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/conversion_action_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/conversion_action_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/conversion_adjustment_upload_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/conversion_adjustment_upload_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/conversion_custom_variable_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/conversion_custom_variable_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/conversion_goal_campaign_config_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/conversion_goal_campaign_config_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/conversion_upload_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/conversion_upload_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/conversion_value_rule_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/conversion_value_rule_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/conversion_value_rule_set_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/conversion_value_rule_set_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/custom_audience_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/custom_audience_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/custom_conversion_goal_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/custom_conversion_goal_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/custom_interest_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/custom_interest_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_asset_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_asset_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_asset_set_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_asset_set_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_budget_network_setting_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_budget_network_setting_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_client_link_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_client_link_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_conversion_goal_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_conversion_goal_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_customizer_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_customizer_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_label_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_label_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_manager_link_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_manager_link_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_negative_criterion_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_negative_criterion_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_sk_ad_network_conversion_value_schema_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_sk_ad_network_conversion_value_schema_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_user_access_invitation_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_user_access_invitation_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_user_access_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customer_user_access_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customizer_attribute_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/customizer_attribute_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/data_link_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/data_link_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/experiment_arm_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/experiment_arm_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/experiment_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/experiment_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/geo_target_constant_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/geo_target_constant_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/goal_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/goal_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/google_ads_field_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/google_ads_field_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/google_ads_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/google_ads_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/identity_verification_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/identity_verification_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/incentive_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/incentive_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/invoice_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/invoice_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/keyword_plan_ad_group_keyword_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/keyword_plan_ad_group_keyword_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/keyword_plan_ad_group_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/keyword_plan_ad_group_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/keyword_plan_campaign_keyword_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/keyword_plan_campaign_keyword_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/keyword_plan_campaign_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/keyword_plan_campaign_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/keyword_plan_idea_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/keyword_plan_idea_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/keyword_plan_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/keyword_plan_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/keyword_theme_constant_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/keyword_theme_constant_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/label_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/label_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/local_services_eligibility_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/local_services_eligibility_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/local_services_lead_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/local_services_lead_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/multi_party_auth_review_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/multi_party_auth_review_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/offline_user_data_job_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/offline_user_data_job_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/payments_account_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/payments_account_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/product_link_invitation_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/product_link_invitation_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/product_link_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/product_link_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/reach_plan_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/reach_plan_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/recommendation_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/recommendation_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/recommendation_subscription_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/recommendation_subscription_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/remarketing_action_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/remarketing_action_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/reservation_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/reservation_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/shareable_preview_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/shareable_preview_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/shared_criterion_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/shared_criterion_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/shared_set_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/shared_set_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/smart_campaign_setting_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/smart_campaign_setting_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/smart_campaign_suggest_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/smart_campaign_suggest_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/third_party_app_analytics_link_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/third_party_app_analytics_link_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/travel_asset_suggestion_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/travel_asset_suggestion_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/user_data_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/user_data_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/user_list_customer_type_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/user_list_customer_type_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/user_list_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/user_list_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/youtube_video_upload_service.client.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/ads/services/youtube_video_upload_service.ts
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/apikeys/v2/apikeys.client.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/apikeys/v2/apikeys.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/apikeys/v2/resources.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/cloudquotas/v1/cloudquotas.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/cloudquotas/v1/quota_adjuster_settings.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/cloudquotas/v1/resources.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/cloudquotas/v1beta/cloudquotas.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/cloudquotas/v1beta/quota_adjuster_settings.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/cloudquotas/v1beta/resources.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/expr/conformance/v1alpha1/conformance_service.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/expr/v1alpha1/checked.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/expr/v1alpha1/eval.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/expr/v1alpha1/syntax.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/expr/v1alpha1/value.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/expr/v1beta1/eval.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/expr/v1beta1/expr.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/expr/v1beta1/value.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/servicecontrol/v1/check_error.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/servicecontrol/v1/distribution.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/servicecontrol/v1/http_request.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/servicecontrol/v1/log_entry.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/servicecontrol/v1/metric_value.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/servicecontrol/v1/operation.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/servicecontrol/v1/quota_controller.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/servicecontrol/v1/service_controller.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/servicecontrol/v2/service_controller.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/servicemanagement/v1/resources.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/servicemanagement/v1/servicemanager.client.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/servicemanagement/v1/servicemanager.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/serviceusage/v1/resources.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/serviceusage/v1/serviceusage.client.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/serviceusage/v1/serviceusage.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/serviceusage/v1beta1/resources.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/serviceusage/v1beta1/serviceusage.client.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/serviceusage/v1beta1/serviceusage.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/client.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/distribution.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/httpbody.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/metric.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/monitored_resource.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/service.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/api/source_info.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/logging/type/http_request.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/logging/v2/log_entry.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/logging/v2/logging_config.client.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/logging/v2/logging_config.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/logging/v2/logging_metrics.client.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/logging/v2/logging_metrics.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/logging/v2/logging.client.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/logging/v2/logging.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/longrunning/operations.client.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/longrunning/operations.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/rpc/context/attribute_context.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/rpc/context/audit_context.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/rpc/error_details.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/rpc/status.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/type/color.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/type/datetime.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/bindings/google/type/interval.ts
+    ✕ practice:typescript-any.bad-practice.relative-imports (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/account_budget_proposal_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/account_link_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/ad_group_ad_label_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/ad_group_ad_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/ad_group_asset_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/ad_group_asset_set_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/ad_group_bid_modifier_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/ad_group_criterion_customizer_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/ad_group_criterion_label_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/ad_group_criterion_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/ad_group_customizer_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/ad_group_label_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/ad_group_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/ad_parameter_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/ad_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/asset_generation_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/asset_group_asset_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/asset_group_listing_group_filter_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/asset_group_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/asset_group_signal_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/asset_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/asset_set_asset_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/asset_set_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/audience_insights_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/audience_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/automatically_created_asset_removal_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/batch_job_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/benchmarks_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/bidding_data_exclusion_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/bidding_seasonality_adjustment_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/bidding_strategy_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/billing_setup_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/brand_suggestion_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/campaign_asset_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/campaign_asset_set_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/campaign_bid_modifier_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/campaign_budget_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/campaign_conversion_goal_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/campaign_criterion_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/campaign_customizer_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/campaign_draft_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/campaign_goal_config_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/campaign_group_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/campaign_label_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/campaign_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/campaign_shared_set_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/content_creator_insights_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/conversion_action_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/conversion_adjustment_upload_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/conversion_custom_variable_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/conversion_goal_campaign_config_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/conversion_upload_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/conversion_value_rule_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/conversion_value_rule_set_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/custom_audience_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/custom_conversion_goal_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/custom_interest_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/customer_asset_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/customer_asset_set_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/customer_budget_network_setting_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/customer_client_link_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/customer_conversion_goal_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/customer_customizer_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/customer_label_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/customer_manager_link_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/customer_negative_criterion_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/customer_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/customer_sk_ad_network_conversion_value_schema_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/customer_user_access_invitation_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/customer_user_access_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/customizer_attribute_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/data_link_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/experiment_arm_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/experiment_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/geo_target_constant_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/goal_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/google_ads_field_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/google_ads_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/identity_verification_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/incentive_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/invoice_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/keyword_plan_ad_group_keyword_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/keyword_plan_ad_group_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/keyword_plan_campaign_keyword_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/keyword_plan_campaign_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/keyword_plan_idea_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/keyword_plan_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/keyword_theme_constant_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/label_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/local_services_eligibility_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/local_services_lead_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/multi_party_auth_review_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/offline_user_data_job_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/payments_account_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/product_link_invitation_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/product_link_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/reach_plan_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/recommendation_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/recommendation_subscription_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/remarketing_action_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/reservation_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/shareable_preview_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/shared_criterion_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/shared_set_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/smart_campaign_setting_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/smart_campaign_suggest_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/third_party_app_analytics_link_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/travel_asset_suggestion_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/user_data_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/user_list_customer_type_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/user_list_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/definitions/ads/services/youtube_video_upload_service.proto
+    ✕ practice:directory-structure-src.bad-practice.services-dir (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/index.ts
+    ✕ practice:directory-structure-src.bad-practice.old-import-paths (fix:appliable)
+  * [FIX_AUTOMATIC] src/protos/sync.integration.test.ts
+    ✕ practice:directory-structure-src.bad-practice.old-import-paths (fix:appliable)
+  * [FIX_AUTOMATIC] .depcheckrc.yml
+    ✕ practice:lint.best-practice (fix:appliable)
+      ✋ ConstraintError: .depcheckrc.yml is absent
+
+      {
+        "relativeFilePath": ".depcheckrc.yml"
+      } 
+
+  * [FIX_AUTOMATIC] .dpdmrc.yaml
+    ✕ practice:lint.best-practice (fix:appliable)
+      ✋ ConstraintError: .dpdmrc.yaml is absent
+
+      {
+        "relativeFilePath": ".dpdmrc.yaml"
+      } 
+
+  * [FIX_AUTOMATIC] .eslintrc.js
+    ✕ practice:lint.bad-practice.eslint (fix:appliable)
+  * [FIX_AUTOMATIC] .gitattributes
+    ✕ practice:git.best-practice (fix:appliable)
+      expect(received).toEqual(expected) // deep equality
+
+      Expected: "# [git] exclude package locks from git diff; https://stackoverflow.com/a/72834452/3068233
+      pnpm-lock.yaml -diff
+      package-lock.json -diff·
+      # [git] auto-resolve lock file conflicts by taking theirs; run install after merge
+      pnpm-lock.yaml merge=theirs
+      package-lock.json merge=theirs
+      "
+      Received: null 
+
+    ✕ practice:rhachet.best-practice (fix:appliable)
+      expect(received).toEqual(expected) // deep equality
+
+      Expected: "# [rhachet] collapse route robocode in pr diffs; yields and radio stay open
+      .route/** linguist-generated
+      .route/**/*.yield.* -linguist-generated
+      .route/**/.radio/** -linguist-generated
+      .behavior/** linguist-generated
+      .behavior/**/*.yield.* -linguist-generated
+      .behavior/**/.radio/** -linguist-generated
+      "
+      Received: null 
+
+    ✕ practice:tests-any.best-practice (fix:appliable)
+      expect(received).toEqual(expected) // deep equality
+
+      Expected: "# [tests-any] collapse test source in pr diffs; snapshots stay open
+      *.test.ts linguist-generated
+      *.test.tsx linguist-generated
+      "
+      Received: null 
+
+  * [FIX_AUTOMATIC] .gitignore
+    ✕ practice:git.best-practice (fix:appliable)
+      expect(received).toEqual(expected) // deep equality
+
+      - Expected  - 20
+      + Received  +  5
+
+      - *.bak.*
+      - *.local.json
+      - *.log
+      - *.tsbuildinfo
+      - .agent/.cache/
+      - .artifact
+      - .cache/
+      - .env
+      - .log/slowtest/
+      - .serverless
+      - .temp
+      - .terraform
+      - .terraform.lock
+      - .vscode
+      - .yalc
+      - coverage
+      - dist
+      - node_modules
+      - !.test*/**/node_modules
+      - !.test*/**/node_modules/**
+      + dist
+      + node_modules
+      + coverage
+      + .serverless
+      + .env
+        ↵ 
+
+    ✕ practice:rhachet.best-practice (fix:appliable)
+      expect(received).toEqual(expected) // deep equality
+
+      - Expected  - 9
+      + Received  + 4
+
+      - **/.claude/scheduled_tasks*
+      - .agent/.cache/
+      - .agent/.notes/
+      - .env
+      - .serverless
+      + dist
+      + node_modules
+        coverage
+      - dist
+      - node_modules
+      - !.test*/**/node_modules
+      + .serverless
+      - !.test*/**/node_modules/**
+      + .env
+        ↵ 
+
+  * [FIX_AUTOMATIC] .npmrc
+    ✕ practice:node.best-practice (fix:appliable)
+      ✋ ConstraintError: .npmrc does not carry the declared node/expo lines; run `declapract apply` to findsert them
+
+      {
+        "relativeFilePath": ".npmrc"
+      } 
+
+  * [FIX_AUTOMATIC] .prettierignore
+    ✕ practice:format.bad-practice.prettier (fix:appliable)
+  * [FIX_AUTOMATIC] biome.jsonc
+    ✕ practice:lint.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] changelog.md
+    ✕ practice:cicd-common.bad-practice.has-changelog-file (fix:appliable)
+  * [FIX_AUTOMATIC] commitlint.config.js
+    ✕ practice:conventional-commits.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] jest.acceptance.config.ts
+    ✕ practice:tests-node.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] jest.acceptance.env.ts
+    ✕ practice:tests-node.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] jest.acceptance.prepare.ts
+    ✕ practice:tests-node.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] jest.config.js
+    ✕ practice:tests-any.bad-practice.javascript-config-files (fix:appliable)
+  * [FIX_AUTOMATIC] jest.config.ts
+    ✕ practice:tests-node.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] jest.integration.config.js
+    ✕ practice:tests-any.bad-practice.javascript-config-files (fix:appliable)
+  * [FIX_AUTOMATIC] jest.integration.config.ts
+    ✕ practice:tests-node.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] jest.integration.env.db.ts
+    ✕ practice:tests-node.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] jest.integration.env.js
+    ✕ practice:tests-any.bad-practice.javascript-config-files (fix:appliable)
+  * [FIX_AUTOMATIC] jest.integration.env.ts
+    ✕ practice:tests-node.best-practice (fix:appliable)
+      ✋ ConstraintError: jest.integration.env.ts differs from the declared template (plus its usecase inserts)
+
+      {
+        "relativeFilePath": "jest.integration.env.ts"
+      } 
+
+  * [FIX_AUTOMATIC] jest.integration.prepare.ts
+    ✕ practice:tests-node.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] jest.unit.config.js
+    ✕ practice:tests-any.bad-practice.javascript-config-files (fix:appliable)
+  * [FIX_AUTOMATIC] jest.unit.config.ts
+    ✕ practice:tests-node.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] jest.unit.env.ts
+    ✕ practice:tests-node.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] license.md
+    ✕ practice:node-package.best-practice (fix:appliable)
+      - Expected file to exist
+      + Received file does not exist 
+
+  * [FIX_AUTOMATIC] package.json
+    ✕ practice:provision-github.bad-practice.implicit-package-privacy (fix:appliable)
+    ✕ practice:provision-github.best-practice (fix:appliable)
+      - Expected toContain
+      + Received relevantKeys
+
+        {
+      -   "devDependencies": {
+      -     "declastruct": "a version greater than or equal to '1.9.2'",
+      -     "declastruct-github": "a version greater than or equal to '1.8.0'",
+      -     "sdk-logs": "a version greater than or equal to '0.9.2'"
+      -   }
+      +   "devDependencies": {}
+        } 
+
+    ✕ practice:conventional-commits.best-practice (fix:appliable)
+      - Expected toContain
+      + Received relevantKeys
+
+        {
+      -   "scripts": {
+      -     "commit:with-cli": "npx cz",
+      -     "test:commits": "BASE=$(git merge-base origin/main HEAD 2>/dev/null) || { echo \"✋ ConstraintError: test:commits found no merge base with origin/main\" >&2; echo \"   ├─ why: the range starts at the merge base of HEAD and origin/main\" >&2; echo \"   └─ fix\" >&2; echo \"      ├─ fetch it: git fetch origin main\" >&2; echo \"      └─ or, where this repo's base is not main, point test:commits at that base\" >&2; exit 2; }; COUNT=$(git rev-list --count \"$BASE\"..HEAD) && echo \"test:commits: $COUNT commit$([ \"$COUNT\" = 1 ] || echo s), from $(git rev-parse --short \"$BASE\") (merge base with origin/main) to $(git rev-parse --short HEAD) (HEAD)\" && commitlint --from \"$BASE\" --to HEAD --verbose"
+      -   },
+      +   "scripts": {},
+          "devDependencies": {
+      -     "@commitlint/cli": "a version greater than or equal to '19.5.0'",
+      -     "@commitlint/config-conventional": "a version greater than or equal to '19.5.0'",
+      -     "cz-conventional-changelog": "a version greater than or equal to '3.3.0'",
+      -     "husky": "a version greater than or equal to '7.0.2'"
+      -   },
+      -   "config": {
+      -     "commitizen": {
+      -       "path": "./node_modules/cz-conventional-changelog"
+      -     }
+      +     "husky": "1.3.1"
+          }
+        } 
+
+    ✕ practice:husky.best-practice (fix:appliable)
+      - Expected toContain
+      + Received relevantKeys
+
+        {
+      -   "scripts": {
+      -     "prepare:husky": "husky install && chmod ug+x .husky/*"
+      -   },
+      +   "scripts": {},
+          "devDependencies": {
+      -     "husky": "a version greater than or equal to '8.0.3'",
+      -     "yalc": "1.0.0-pre.53"
+      +     "husky": "1.3.1"
+          }
+        } 
+
+    ✕ practice:domain.best-practice (fix:appliable)
+      - Expected toContain
+      + Received relevantKeys
+
+        {
+      -   "dependencies": {
+      -     "domain-objects": "a version greater than or equal to '0.34.0'",
+      -     "type-fns": "a version greater than or equal to '1.21.4'"
+      -   }
+      +   "dependencies": {}
+        } 
+
+    ✕ practice:errors.best-practice (fix:appliable)
+      - Expected toContain
+      + Received relevantKeys
+
+        {
+      -   "dependencies": {
+      -     "helpful-errors": "a version greater than or equal to '1.7.5'"
+      -   }
+      +   "dependencies": {}
+        } 
+
+    ✕ practice:format.best-practice (fix:appliable)
+      - Expected toContain
+      + Received relevantKeys
+
+        {
+          "scripts": {
+      -     "fix:format": "npm run fix:format:biome",
+      -     "test:format": "npm run test:format:biome"
+      +     "test:format": "prettier --parser typescript --check 'src/**/*.ts' --config ./prettier.config.js"
+          }
+        } 
+
+    ✕ practice:lint.bad-practice.eslint (fix:appliable)
+    ✕ practice:lint.best-practice (fix:appliable)
+      - Expected toContain
+      + Received relevantKeys
+
+        {
+      -   "devDependencies": {
+      -     "depcheck": "1.4.3",
+      -     "dpdm": "4.0.1",
+      -     "@biomejs/biome": "2.3.8",
+      -     "yaml": "2.9.1"
+      -   },
+      +   "devDependencies": {},
+          "scripts": {
+      -     "fix:format:biome": "biome check --write",
+      -     "fix:lint": "biome check --write",
+      -     "test:format:biome": "biome format",
+      -     "test:lint:biome": "biome check --diagnostic-level=error",
+      -     "test:lint:biome:all": "biome check",
+      -     "test:lint:cycles": "EXCL=$(node -p \"(require('yaml').parse(require('fs').readFileSync('.dpdmrc.yaml','utf8'))?.exclude ?? []).join('|')\") && dpdm --no-warning --no-tree --transform --exit-code circular:1 --exclude \"$EXCL\" 'src/**/!(*.test|*.prep).ts'",
+      -     "test:lint:deps": "depcheck -c ./.depcheckrc.yml",
+      -     "test:lint:practs": "git grep --no-color -I -nE '@declapract[:]review' -- . ':(exclude,glob)**/CHANGELOG.md' ; s=$?; [ $s -eq 1 ] && exit 0; [ $s -eq 0 ] && { echo '✋ ConstraintError: a declapract review marker remains in the lines above. an upgrade leaves a marker where it cannot decide for you, so each one is an open ask that would ship unanswered. answer each ask in the code, then delete its marker.' >&2; exit 2; }; echo \"💥 MalfunctionError: git grep failed with exit $s. read the git error above, then fix what it names.\" >&2; exit 1",
+      -     "test:lint": "npm run test:lint:biome && npm run test:lint:cycles && npm run test:lint:deps && npm run test:lint:practs"
+      +     "test:lint": "eslint -c ./.eslintrc.js src/**/*.ts"
+          }
+        } 
+
+    ✕ practice:node.best-practice (fix:appliable)
+      - Expected toContain
+      + Received relevantKeys
+
+        {
+          "name": "google-ads-api-client",
+      -   "author": "ehmpathy",
+      +   "author": "UladKasach @uladkasach",
+          "version": "2.0.0",
+          "repository": "ehmpathy/google-ads-api-client",
+          "homepage": "https://github.com/ehmpathy/google-ads-api-client",
+          "bugs": "https://github.com/ehmpathy/google-ads-api-client/issues",
+          "scripts": {
+      -     "fix": "npm run fix:format && npm run fix:lint",
+      -     "prepare": "if [ -e .git ] && [ -z \"${CI:-}\" ]; then npm run prepare:husky && npm run prepare:rhachet; fi",
+      -     "prepush": "npm run test && npm run build",
+      -     "preversion": "npm run prepush",
+      +     "preversion": "npm run prepublish && npm run test",
+            "postversion": "git push origin HEAD --tags --no-verify"
+          }
+        } 
+
+    ✕ practice:package-json-order.best-practice (fix:appliable)
+      expect(received).toEqual(expected) // deep equality
+
+      - Expected  - 11
+      + Received  + 11
+
+        {
+          "name": "google-ads-api-client",
+      -   "author": "UladKasach @uladkasach",
+      +   "version": "2.0.0",
+          "description": "A friendly and exhaustive client to the google-ads-api, code generated directly from google's published protobuf schema.",
+      -   "version": "2.0.0",
+      +   "author": "UladKasach @uladkasach",
+          "license": "MIT",
+          "repository": "ehmpathy/google-ads-api-client",
+          "homepage": "https://github.com/ehmpathy/google-ads-api-client",
+          "keywords": [
+            "google-ads-api",
+            "google",
+            "ads",
+            "api",
+            "client",
+            "protobuf",
+            "grpc"
+          ],
+          "bugs": "https://github.com/ehmpathy/google-ads-api-client/issues",
+          "main": "dist/index.js",
+          "engines": {
+            "node": ">=12"
+          },
+          "files": [
+            "/dist"
+          ],
+          "scripts": {
+            "build:clean": "rm -rf ./dist",
+            "build:ts": "tsc -p ./tsconfig.build.json",
+            "build": "npm run build:clean && npm run build:ts",
+            "test:types": "tsc --noEmit",
+            "test:format": "prettier --parser typescript --check 'src/**/*.ts' --config ./prettier.config.js",
+            "test:lint": "eslint -c ./.eslintrc.js src/**/*.ts",
+            "test:unit": "jest --forceExit --verbose --passWithNoTests",
+            "test:hermetic": "jest -c ./jest.integration.config.js --forceExit --verbose --testPathIgnorePatterns '/node_modules/' '/dist/' 'src/index.integration'",
+            "test:integration": "jest -c ./jest.integration.config.js --forceExit --verbose --passWithNoTests",
+            "test": "npm run test:types && npm run test:lint && npm run test:unit && npm run test:hermetic",
+            "prepublish": "npm run build",
+            "preversion": "npm run prepublish && npm run test",
+            "postversion": "git push origin HEAD --tags --no-verify"
+          },
+      -   "dependencies": {
+      -     "@grpc/grpc-js": "1.7.1",
+      -     "@protobuf-ts/grpc-transport": "2.8.1",
+      -     "@protobuf-ts/runtime": "2.8.1",
+      -     "google-auth-library": "8.5.2"
+      -   },
+          "devDependencies": {
+            "@protobuf-ts/plugin": "2.8.1",
+            "@types/dotenv": "^8.2.0",
+            "@types/jest": "27.0.1",
+            "@types/joi": "14.3.4",
+            "@types/lodash.pick": "4.4.6",
+            "@types/uuid": "3.4.5",
+            "@typescript-eslint/eslint-plugin": "2.19.0",
+            "@typescript-eslint/parser": "2.19.0",
+            "core-js": "3.15.2",
+      -     "declapract": "0.13.27",
+      -     "declapract-typescript-ehmpathy": "0.51.4",
+            "dotenv": "^8.1.0",
+            "eslint": "6.1.0",
+            "eslint-config-airbnb-base": "14.0.0",
+            "eslint-config-airbnb-typescript": "7.0.0",
+            "eslint-config-prettier": "6.10.0",
+            "eslint-plugin-import": "2.20.1",
+            "eslint-plugin-prettier": "3.1.2",
+            "husky": "1.3.1",
+            "jest": "27.0.6",
+            "prettier": "2.0.4",
+            "rhachet": "^1.55.2",
+            "rhachet-brains-openrouter": "^0.2.0",
+            "rhachet-roles-bhrain": "^0.45.0",
+            "rhachet-roles-bhuild": "^0.26.0",
+            "rhachet-roles-ehmpathy": "^1.46.2",
+            "test-fns": "1.17.1",
+            "ts-jest": "27.0.5",
+            "typescript": "4.9.5",
+      -     "uuid": "3.3.3"
+      +     "uuid": "3.3.3",
+      +     "declapract": "0.13.27",
+      +     "declapract-typescript-ehmpathy": "0.51.4"
+      +   },
+      +   "dependencies": {
+      +     "@grpc/grpc-js": "1.7.1",
+      +     "@protobuf-ts/grpc-transport": "2.8.1",
+      +     "@protobuf-ts/runtime": "2.8.1",
+      +     "google-auth-library": "8.5.2"
+          }
+        } 
+
+    ✕ practice:rhachet.best-practice (fix:appliable)
+      - Expected toContain
+      + Received relevantKeys
+
+        {
+          "devDependencies": {
+      -     "rhachet": "a version greater than or equal to '1.52.0'",
+      -     "rhachet-brains-anthropic": "a version greater than or equal to '0.4.3'",
+      -     "rhachet-brains-fireworksai": "a version greater than or equal to '0.2.3'",
+      -     "rhachet-brains-openrouter": "a version greater than or equal to '0.1.3'",
+      -     "rhachet-brains-xai": "a version greater than or equal to '0.3.3'",
+      -     "rhachet-roles-bhrain": "a version greater than or equal to '0.40.0'",
+      -     "rhachet-roles-bhrowser": "a version greater than or equal to '0.1.0'",
+      -     "rhachet-roles-bhuild": "a version greater than or equal to '0.23.2'",
+      -     "rhachet-roles-ehmpathy": "a version greater than or equal to '1.39.5'",
+      -     "rhachet-roles-ghlitch": "a version greater than or equal to '0.3.0'",
+      -     "rhachet-roles-rhachet": "a version greater than or equal to '0.1.7'"
+      +     "rhachet": "^1.55.2",
+      +     "rhachet-brains-openrouter": "^0.2.0",
+      +     "rhachet-roles-bhrain": "^0.45.0",
+      +     "rhachet-roles-bhuild": "^0.26.0",
+      +     "rhachet-roles-ehmpathy": "^1.46.2"
+          },
+      -   "scripts": {
+      -     "prepare:rhachet": "rhachet init --keys --hooks --roles mechanic behaver driver reviewer librarian ergonomist architect dispatcher learner achiever telepath operator observer deployer playwright enroller",
+      -     "upgrade:rhachet": "rhachet upgrade"
+      -   }
+      +   "scripts": {}
+        } 
+
+    ✕ practice:tests-any.best-practice (fix:appliable)
+      - Expected toContain
+      + Received relevantKeys
+
+        {
+          "devDependencies": {
+      -     "@jest/globals": "a version greater than or equal to '30.2.0'",
+      -     "@types/jest": "a version greater than or equal to '30.0.0'",
+      -     "jest": "a version greater than or equal to '30.2.0'",
+      -     "esbuild-register": "a version greater than or equal to '3.6.0'",
+      -     "test-fns": "1.17.1",
+      -     "tsx": "a version greater than or equal to '4.20.6'"
+      +     "@types/jest": "27.0.1",
+      +     "jest": "27.0.6",
+      +     "test-fns": "1.17.1"
+          },
+          "scripts": {
+      -     "build:ifstale": "set -eu && if [ -f dist/.build.stamp ] && [ -z \"$(find src assets package.json pnpm-lock.yaml tsconfig.json tsconfig.build.json app.json app.config.ts -newer dist/.build.stamp -type f ! -name '*.test.ts' ! -name '*.test.tsx' ! -name '*.snap' -print -quit 2>/dev/null)\" ]; then echo '👌 dist is fresh, build skipped'; else npm run build && touch dist/.build.stamp; fi",
+      -     "test:unit": "set -eu && jest -c ./jest.unit.config.ts --forceExit --verbose --passWithNoTests $([ -n \"${CI:-}\" ] && echo '--ci') $([ \"${THOROUGH:-}\" != \"true\" ] && echo '--changedSince=origin/main') $([ \"${RESNAP:-}\" = \"true\" ] && echo '--updateSnapshot')",
+      -     "test:integration": "set -eu && jest -c ./jest.integration.config.ts --forceExit --verbose --passWithNoTests $([ -n \"${CI:-}\" ] && echo '--ci') $([ \"${THOROUGH:-}\" != \"true\" ] && echo '--changedSince=origin/main') $([ \"${RESNAP:-}\" = \"true\" ] && echo '--updateSnapshot')",
+      -     "test:acceptance:locally": "set -eu && npm run build:ifstale && LOCALLY=true jest -c ./jest.acceptance.config.ts --forceExit --verbose --runInBand --passWithNoTests $([ \"${RESNAP:-}\" = \"true\" ] && echo '--updateSnapshot')",
+      -     "test": "set -eu && npm run test:commits && npm run test:types && npm run test:format && npm run test:lint && npm run test:unit && npm run test:integration && npm run test:acceptance:locally",
+      -     "test:acceptance": "set -eu && npm run build && jest -c ./jest.acceptance.config.ts --forceExit --verbose --runInBand --passWithNoTests $([ -n \"${CI:-}\" ] && echo '--ci') $([ \"${RESNAP:-}\" = \"true\" ] && echo '--updateSnapshot')"
+      +     "test:unit": "jest --forceExit --verbose --passWithNoTests",
+      +     "test:integration": "jest -c ./jest.integration.config.js --forceExit --verbose --passWithNoTests",
+      +     "test": "npm run test:types && npm run test:lint && npm run test:unit && npm run test:hermetic"
+          }
+        } 
+
+    ✕ practice:typescript-any.best-practice (fix:appliable)
+      - Expected toContain
+      + Received relevantKeys
+
+        {
+          "devDependencies": {
+      -     "typescript": "a version greater than or equal to '5.4.5'"
+      +     "typescript": "4.9.5"
+          },
+          "scripts": {
+      -     "test:types": "tsc -p ./tsconfig.json --noEmit"
+      +     "test:types": "tsc --noEmit"
+          }
+        } 
+
+    ✕ practice:pnpm.best-practice (fix:appliable)
+      - Expected toContain
+      + Received relevantKeys
+
+      - {
+      -   "packageManager": "pnpm@10.34.5",
+      -   "pnpm": {
+      -     "allowUnusedPatches": true,
+      -     "ignorePatchFailures": true
+      -   }
+      - }
+      + {} 
+
+    ✕ practice:tests-node.bad-practice.deprecated-test-deps (fix:appliable)
+    ✕ practice:tests-node.best-practice (fix:appliable)
+      - Expected toContain
+      + Received relevantKeys
+
+        {
+      -   "devDependencies": {
+      -     "@swc/core": "a version greater than or equal to '1.15.3'",
+      -     "@swc/jest": "a version greater than or equal to '0.2.39'"
+      -   }
+      +   "devDependencies": {}
+        } 
+
+    ✕ practice:typescript-node.best-practice (fix:appliable)
+      - Expected toContain
+      + Received relevantKeys
+
+        {
+          "devDependencies": {
+      -     "tsc-alias": "a version greater than or equal to '1.8.10'",
+      -     "@tsconfig/node20": "a version greater than or equal to '20.1.5'",
+      -     "@tsconfig/strictest": "a version greater than or equal to '2.0.5'",
+      -     "@types/node": "a version greater than or equal to '22.15.21'",
+      -     "typescript": "a version greater than or equal to '7.0.2'"
+      +     "typescript": "4.9.5"
+          },
+          "scripts": {
+      -     "build:clean:tsc": "(chmod -R u+w dist 2>/dev/null || true) && rm -rf dist/",
+      -     "build:clean:bun": "rm -f ./bin/*.bc",
+      -     "build:clean": "npm run build:clean:tsc && npm run build:clean:bun",
+      -     "build:compile:tsc": "tsc -p ./tsconfig.build.json && tsc-alias -p ./tsconfig.build.json",
+      -     "build:compile": "npm run build:compile:tsc && npm run build:compile:bun --if-present",
+      -     "build": "npm run build:clean && npm run build:compile && npm run build:complete --if-present"
+      +     "build:clean": "rm -rf ./dist",
+      +     "build": "npm run build:clean && npm run build:ts"
+          }
+        } 
+
+  * [FIX_AUTOMATIC] prettier.config.js
+    ✕ practice:format.bad-practice.prettier (fix:appliable)
+  * [FIX_AUTOMATIC] tsconfig.build.json
+    ✕ practice:typescript-node.best-practice (fix:appliable)
+      - Expected toEqual
+      + Received
+
+        {
+      -   "extends": "./tsconfig.json",
+          "compilerOptions": {
+      +     "strict": true,
+      +     // load only the type packages this repo uses; the rhachet devDependencies pull in others (@types/offscreencanvas) that do not compile on typescript 4.4.3
+      +     "types": ["node"],
+      +     "module": "commonjs",
+      +     "esModuleInterop": true,
+      +     "declaration": true,
+      +     "target": "es2020",
+      +     "noImplicitAny": true,
+      +     "moduleResolution": "node",
+      +     "sourceMap": true,
+      +     "outDir": "dist",
+            "rootDir": "src",
+      -     "incremental": false,
+      -     "paths": {
+      -       "@/src/*": ["./src/*"] // the `@/` alias, narrowed to a target inside rootDir, so tsc-alias rewrites it in dist
+      -     }
+      +     "lib": [
+      +       "es2020",
+      +     ]
+          },
+          "include": [
+      -     "src/**/*.ts",
+      -     "nontyped_modules/**/*.d.ts"
+      +     "src/**/*.ts"
+          ],
+          "exclude": [
+      -     "**/*.test.ts", // all explicitly .test files are dev only assets too
+      -     "**/*.test.js",
+      -     "**/.test/**/*",
+      -     "**/*.prep.ts", // prep-time files are dev only assets too
+      -     "**/.scratch/**/*",
+      -     "**/__test*__/**/*" // legacy dunder test dirs; new test assets live under .test
+      -   ]
+      +     "src/**/*.test.ts",
+      +     "src/**/*.test.integration.ts",
+      +     "**/__test_utils__/**/*.ts"
+      +   ],
+      +   "atom": {
+      +     "rewriteTsconfig": false
+      +   }
+        }
+ 
+
+  * [FIX_AUTOMATIC] tsconfig.json
+    ✕ practice:node-package.best-practice (fix:appliable)
+      - Expected toContain
+      + Received relevantKeys
+
+        {
+      -   "compilerOptions": {
+      -     "declaration": true
+      -   }
+      +   "compilerOptions": {}
+        } 
+
+    ✕ practice:typescript-any.bad-practice.legacy-tsconfig-lib (fix:appliable)
+    ✕ practice:typescript-node.best-practice (fix:appliable)
+      - Expected toContain
+      + Received relevantKeys
+
+        {
+      -   "extends": [
+      -     "@tsconfig/strictest/tsconfig.json",
+      -     "@tsconfig/node20/tsconfig.json"
+      -   ],
+          "compilerOptions": {
+      -     "paths": {
+      -       "@/*": [
+      -         "./*"
+      -       ]
+      -     },
+            "types": {
+              "0": "node",
+              "1": "jest"
+            },
+      -     "noPropertyAccessFromIndexSignature": false,
+      -     "noUnusedLocals": false,
+      -     "noUnusedParameters": false,
+      -     "exactOptionalPropertyTypes": false,
+      -     "noImplicitOverride": false,
+      -     "resolveJsonModule": true,
+            "sourceMap": true,
+            "outDir": "dist",
+            "target": "es2020",
+      -     "incremental": true,
+      -     "module": "node16",
+      -     "moduleResolution": "node16"
+      +     "module": "commonjs",
+      +     "moduleResolution": "node"
+          },
+      -   "include": [
+      -     "**/*.ts"
+      -   ],
+          "exclude": {
+      -     "0": ".agent/.cache",
+      -     "1": "dist",
+      -     "2": "coverage",
+      -     "3": "node_modules"
+      +     "0": "dist",
+      +     "1": "coverage",
+      +     "2": "node_modules"
+          }
+        } 
+
