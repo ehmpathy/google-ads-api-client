@@ -45,7 +45,7 @@ export const getResources = async (): Promise<DomainEntity<any>[]> => {
   // declare the repo
   const repo = DeclaredGithubRepo.as({
     owner: 'ehmpathy',
-    name: 'google-ads-api-client',
+    name: 'sdk-google-ads',
     description: pkg.description ?? null,
     visibility: pkg.private === false ? 'public' : 'private', // fail closed: public only via an explicit `"private": false`
     homepage: pkg.homepage ?? null,

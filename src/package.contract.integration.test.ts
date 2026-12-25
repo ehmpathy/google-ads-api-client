@@ -1,6 +1,5 @@
-import { readdirSync, readFileSync } from 'fs';
+import { existsSync, readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
-
 import { given, then, when } from 'test-fns';
 
 const root = join(__dirname, '..');
@@ -37,7 +36,7 @@ const getRepoSlugsInReadme = (input: { readme: string }): string[] =>
 const getBadgeWorkflowsInReadme = (input: { readme: string }): string[] =>
   getCaptures({
     text: input.readme,
-    pattern: /workflows\/([a-z_]+)\/badge\.svg/g,
+    pattern: /workflows\/([a-z_-]+)(?:\.ya?ml)?\/badge\.svg/g,
   });
 
 /**
@@ -62,7 +61,6 @@ const oldName = ['google', 'ads', 'api', 'client'].join('-');
 
 describe('the package name', () => {
   const manifest = JSON.parse(read('package.json'));
-  const lock = JSON.parse(read('package-lock.json'));
   const readme = read('readme.md');
 
   given('[case1] the manifest', () => {
@@ -95,18 +93,13 @@ describe('the package name', () => {
   });
 
   given('[case2] the lockfile', () => {
-    when('[t0] its two root names are read', () => {
-      then('the top name equals the manifest name', () => {
-        expect(lock.name).toEqual(manifest.name);
+    when('[t0] the lockfiles at the root are read', () => {
+      then('the lockfile is pnpm-lock.yaml, which carries no root name', () => {
+        expect(existsSync(join(root, 'pnpm-lock.yaml'))).toEqual(true);
+        expect(read('pnpm-lock.yaml')).not.toContain(oldName);
       });
-      then('the root package name equals the manifest name', () => {
-        expect(lock.packages[''].name).toEqual(manifest.name);
-      });
-      then('the lockfile names read as one reviewable contract', () => {
-        expect({
-          name: lock.name,
-          packagesRootName: lock.packages[''].name,
-        }).toMatchSnapshot();
+      then('no package-lock.json lingers to carry a stale name', () => {
+        expect(existsSync(join(root, 'package-lock.json'))).toEqual(false);
       });
     });
   });

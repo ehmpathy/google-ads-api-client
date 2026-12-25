@@ -3,7 +3,7 @@
   "author": "ehmpathy",
   "description": "A friendly and exhaustive client to the google-ads-api, code generated directly from google's published protobuf schema.",
   "private": false,
-  "version": "2.0.0",
+  "version": "2.0.1",
   "license": "MIT",
   "repository": "ehmpathy/sdk-google-ads",
   "homepage": "https://github.com/ehmpathy/sdk-google-ads",

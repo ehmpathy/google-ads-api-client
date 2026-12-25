@@ -1,5 +1,5 @@
 /**
- * .what = the sdk contract of google-ads-api-client
+ * .what = the sdk contract of sdk-google-ads
  * .why = one entry point for every name the package exposes; src/index.ts re-exports it unchanged
  */
 
