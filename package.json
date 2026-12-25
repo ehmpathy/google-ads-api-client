@@ -1,11 +1,11 @@
 {
-  "name": "google-ads-api-client",
+  "name": "sdk-google-ads",
   "version": "2.0.0",
   "description": "A friendly and exhaustive client to the google-ads-api, code generated directly from google's published protobuf schema.",
   "author": "UladKasach @uladkasach",
   "license": "MIT",
-  "repository": "ehmpathy/google-ads-api-client",
-  "homepage": "https://github.com/ehmpathy/google-ads-api-client",
+  "repository": "ehmpathy/sdk-google-ads",
+  "homepage": "https://github.com/ehmpathy/sdk-google-ads",
   "keywords": [
     "google-ads-api",
     "google",
@@ -15,7 +15,7 @@
     "protobuf",
     "grpc"
   ],
-  "bugs": "https://github.com/ehmpathy/google-ads-api-client/issues",
+  "bugs": "https://github.com/ehmpathy/sdk-google-ads/issues",
   "main": "dist/index.js",
   "engines": {
     "node": ">=12"

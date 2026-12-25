@@ -1,0 +1,52 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`the package name given: [case1] the manifest when: [t0] its name and urls are read then: the name and urls read as one reviewable contract 1`] = `
+Object {
+  "bugs": "https://github.com/ehmpathy/sdk-google-ads/issues",
+  "homepage": "https://github.com/ehmpathy/sdk-google-ads",
+  "name": "sdk-google-ads",
+  "repository": "ehmpathy/sdk-google-ads",
+}
+`;
+
+exports[`the package name given: [case2] the lockfile when: [t0] its two root names are read then: the lockfile names read as one reviewable contract 1`] = `
+Object {
+  "name": "sdk-google-ads",
+  "packagesRootName": "sdk-google-ads",
+}
+`;
+
+exports[`the package name given: [case3] the readme when: [t0] its install line, specifiers, and links are read then: the readme surfaces read as one reviewable contract 1`] = `
+Object {
+  "badges": Array [
+    "ci_on_commit",
+    "deploy_on_tag",
+  ],
+  "oldNameLines": Array [
+    "> renamed from \`<old name>\` at 2.0.0. the old name stays at 1.1.3 (google ads api v11) and receives no further releases; see [migrating from 1.x to 2.0.0](#migrating-from-1x-to-200).",
+    "- **the package is renamed**: \`npm install sdk-google-ads\`, then \`npm uninstall <old name>\`, then replace each \`'<old name>'\` import specifier with \`'sdk-google-ads'\`. install first, so a failed install (npm answers E404 until \`sdk-google-ads\` is published) leaves you the old package. \`tsc\` names each one you miss (TS2307). no exported name changes for the rename",
+  ],
+  "slugs": Array [
+    "sdk-google-ads",
+  ],
+  "specifiers": Array [
+    "sdk-google-ads",
+  ],
+}
+`;
+
+exports[`the package name given: [case4] a readme that went wrong when: [t0] the helpers read it then: they surface the wrong specifier, the wrong slug, and the stray line 1`] = `
+Object {
+  "oldNameLines": Array [
+    "> renamed from \`<old name>\` at 2.0.0",
+    "a stray mention of <old name> in prose",
+    "- **the package is renamed**: \`npm uninstall <old name>\`, then \`npm install sdk-google-ads\`",
+  ],
+  "slugs": Array [
+    "some-other-name",
+  ],
+  "specifiers": Array [
+    "some-other-name",
+  ],
+}
+`;
