@@ -1,0 +1,8 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`the packed package given: [case1] the repo at its root when: [t0] \`npm pack --dry-run --json\` runs then: the packed names read as one reviewable contract 1`] = `
+Object {
+  "filename": "sdk-google-ads-<version>.tgz",
+  "name": "sdk-google-ads",
+}
+`;

@@ -1,7 +1,9 @@
-# google-ads-api-client
+# sdk-google-ads
 
-![ci_on_commit](https://github.com/ehmpathy/google-ads-api-client/workflows/ci_on_commit/badge.svg)
-![deploy_on_tag](https://github.com/ehmpathy/google-ads-api-client/workflows/deploy_on_tag/badge.svg)
+![ci_on_commit](https://github.com/ehmpathy/sdk-google-ads/workflows/ci_on_commit/badge.svg)
+![deploy_on_tag](https://github.com/ehmpathy/sdk-google-ads/workflows/deploy_on_tag/badge.svg)
+
+> renamed from `google-ads-api-client` at 2.0.0. the old name stays at 1.1.3 (google ads api v11) and receives no further releases; see [migrating from 1.x to 2.0.0](#migrating-from-1x-to-200).
 
 A friendly and exhaustive client to the [google-ads-api](https://developers.google.com/google-ads/api/docs/start), code generated directly from google's published `protobuf` schema.
 
@@ -23,7 +25,7 @@ the benefits:
 
 install
 ```sh
-npm install --save google-ads-api-client
+npm install --save sdk-google-ads
 ```
 
 # examples
@@ -38,7 +40,7 @@ import {
   CustomerServiceClient,
   isGrpcError,
   extractGoogleAdsApiError,
-} from 'google-ads-api-client';
+} from 'sdk-google-ads';
 
 
 /**
@@ -88,7 +90,7 @@ try {
 ref:
 - https://developers.google.com/google-ads/api/docs/targeting/location-targeting
 
-a fragment: it reuses the `transport` above, imports `GeoTargetConstantServiceClient` and `SuggestGeoTargetConstantsRequest` from `google-ads-api-client`, and takes your own `names`.
+a fragment: it reuses the `transport` above, imports `GeoTargetConstantServiceClient` and `SuggestGeoTargetConstantsRequest` from `sdk-google-ads`, and takes your own `names`.
 
 ```ts
   const client = new GeoTargetConstantServiceClient(transport);
@@ -119,7 +121,7 @@ per google
 ref:
 - https://developers.google.com/google-ads/api/docs/keyword-planning/generate-keyword-ideas
 
-a fragment: it reuses the `transport` above, imports `KeywordPlanIdeaServiceClient`, `GenerateKeywordIdeasRequest` and the two `KeywordPlan*Enum_*` enums from `google-ads-api-client`, and takes your own `config`, `page`, `seed` and `locationResourceNames`.
+a fragment: it reuses the `transport` above, imports `KeywordPlanIdeaServiceClient`, `GenerateKeywordIdeasRequest` and the two `KeywordPlan*Enum_*` enums from `sdk-google-ads`, and takes your own `config`, `page`, `seed` and `locationResourceNames`.
 
 ```ts
   const client = new KeywordPlanIdeaServiceClient(transport);
@@ -185,6 +187,7 @@ its refusals tell a constraint you fix from a malfunction: exit 2 = fix the cons
 
 2.0.0 is generated from google ads api v26; 1.x was v11, which google no longer serves.
 
+- **the package is renamed**: `npm install sdk-google-ads`, then `npm uninstall google-ads-api-client`, then replace each `'google-ads-api-client'` import specifier with `'sdk-google-ads'`. install first, so a failed install (npm answers E404 until `sdk-google-ads` is published) leaves you the old package. `tsc` names each one you miss (TS2307). no exported name changes for the rename
 - **336 of the 2,299 names that 1.1.3 exported are gone or renamed at v26** (32 of them service clients, e.g. `CampaignFeedServiceClient`, `AdGroupFeedServiceClient`; 1,065 names are new), so a caller of one fails to compile. google removed the feed and extension-setting services, among others. the rest keep their names: the generated names carry no version. one name is shared at v26: `Metrics` is the one from `common/metrics`, as at 1.1.3; v26's new `Metrics` in `services/benchmarks_service` is reachable by its deep path only
 - **`GoogleAdsApiError.message` is rendered by `GoogleAdsFailure.toJson`, a behavior change apart from the regen**: google's enums by name (`CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION`, not `32`) and int64s as strings. (the old text was `JSON.stringify` of the raw message). a caller that parses or snapshots the message needs the new text; `.failure` is unchanged
 - **`CouldNotExtractGoogleAdsApiError` names a foreign trailer**: if the error carries a failure for another version, the message says which, and which version this client decodes; and its text now leads with the source error's own message (`7 PERMISSION_DENIED`), which the old text dropped
