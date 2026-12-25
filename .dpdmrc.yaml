@@ -15,4 +15,14 @@
 #
 # an entry of `node_modules` (or dpdm's own `/node_modules/` default) disables the check across
 # every consumer repo, and the declapract check rejects it.
-exclude: []
+#
+# the entries below are a commander exception to the prod-dependency rule above, narrow and per
+# package, until declapract-typescript-ehmpathy#861 ships a grader that fails only on own-source
+# cycles. each holds only cycles wholly inside that package, none in this repo's src.
+exclude:
+  # protobufjs: 31 require cycles inside its own src (reached via @grpc/proto-loader); upstream, not ours
+  - 'node_modules/protobufjs/'
+  # @grpc/grpc-js: 2 require cycles inside its own build; upstream, not ours
+  - 'node_modules/@grpc/grpc-js/'
+  # google-auth-library: 2 require cycles inside its own build; upstream, not ours
+  - 'node_modules/google-auth-library/'

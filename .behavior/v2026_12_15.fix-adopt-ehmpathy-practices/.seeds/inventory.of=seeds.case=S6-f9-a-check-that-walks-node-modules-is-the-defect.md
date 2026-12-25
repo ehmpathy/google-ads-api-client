@@ -9,4 +9,4 @@ F9 cycles: the 35 cycles sit inside protobufjs, grpc-js, and google-auth-library
 - the driver reports which cures it, with the line
 
 ## .landed
-- F9 verdict
+- F9 verdict; overruled by the commander: narrow per-package excludes until #861 ships
