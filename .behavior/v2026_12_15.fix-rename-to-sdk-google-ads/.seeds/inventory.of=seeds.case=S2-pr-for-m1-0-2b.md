@@ -1,4 +1,4 @@
-# S2 — the pr for M8.1.1B
+# S2 — the pr for M1.0.2B (first numbered M8.1.1B; see S3)
 
 ## .said
 
@@ -7,7 +7,7 @@
 ## .settled
 
 - F1 (2.0.0) and F2 (deprecate the old name) are ruled yes
-- the pr title carries `[M8.1.1B]`; the pr closes #13
+- the pr title carries `[M1.0.2B]` (renumbered from `[M8.1.1B]`, S3); the pr closes #13
 - the commander's list names NPM_TOKEN scope as its own step, in order
 - commits are granted; the director gets the pr link and head sha by text
 
