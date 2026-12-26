@@ -6,6 +6,7 @@ import {
   rmSync,
   writeFileSync,
 } from 'fs';
+import { ConstraintError } from 'helpful-errors';
 import { tmpdir } from 'os';
 import { join, relative } from 'path';
 import { given, then, when } from 'test-fns';
@@ -60,9 +61,9 @@ const assertGeneratedPristine = (input: { root: string }) => {
   const files = [...new Set(violations.map((v) => v.path))];
   const reasons = [...new Set(violations.map((v) => v.reason))];
   const shown = files.slice(0, 3);
-  throw new Error(
+  throw new ConstraintError(
     [
-      `✋ ConstraintError: a practice or a hand rewrote generated code under src/protos/.generated`,
+      `a practice or a hand rewrote generated code under src/protos/.generated`,
       `   ├─ found: ${files.length} files, for ${reasons.join('; ')}`,
       ...shown.map(
         (file, index) =>
@@ -130,6 +131,7 @@ describe('generated.pristine', () => {
               return thrown as Error;
             }
           })();
+          expect(error).toBeInstanceOf(ConstraintError);
           expect(error?.message).toContain('found: 3 files');
           expect(error?.message).toContain("an import via '@/src/'");
           expect(error?.message).toContain('a domain.operations dir');

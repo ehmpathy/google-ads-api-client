@@ -87,7 +87,7 @@
     "@types/node": "22.15.21",
     "cz-conventional-changelog": "3.3.0",
     "declapract": "0.13.27",
-    "declapract-typescript-ehmpathy": "0.51.4",
+    "declapract-typescript-ehmpathy": "0.51.6",
     "declastruct": "1.9.2",
     "declastruct-github": "1.8.0",
     "depcheck": "1.4.3",
