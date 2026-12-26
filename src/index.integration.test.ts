@@ -33,7 +33,7 @@ const config = {
 
 /**
  * .what = this suite opts out in ci; the reason is declared in src/.test/optOutOfCi.ts
- * .why = it needs live google ads api credentials, which ci does not hold
+ * .why = it needs live google ads api credentials, which ci does not have
  */
 const describeUnlessOptedOutOfCi = isInCi() ? describe.skip : describe;
 

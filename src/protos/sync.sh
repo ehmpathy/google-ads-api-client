@@ -147,8 +147,9 @@ if [ "$SKIP_GENERATE" != "true" ]; then generate_typescript_from_protos; fi
 # .how = the Timestamp runtime's two Date.parse bounds become their exact epoch ms (same value,
 #        no stamp); every doc clock (hh:mm:ss, hh:mm with a zone, a utc offset, an am/pm hour)
 #        becomes [time]. a date, a ratio, or a hex fingerprint is not a clock and stays as written.
-#        each pattern spells its colon as [:], so this source holds no clock itself
+#        each pattern spells its colon as [:], so this source carries no clock itself
 mask_clocks_in_generated_code() {
+  MASK_FAILURES_FILE=$(mktemp)
   for DIR in $PATH_TO_EXTRACT_DEFS_TO $PATH_TO_GENERATE_TYPES_TO; do
     [ -d "$DIR" ] || continue
     find $DIR -type f \( -name '*.ts' -o -name '*.proto' \) |
@@ -159,8 +160,17 @@ mask_clocks_in_generated_code() {
           -e 's/(^|[^0-9A-Za-z:])[0-9]{1,2}[:][0-9]{2} UTC/\1[time] UTC/g' \
           -e 's/(^|[^0-9A-Za-z:])([+-])[0-9]{1,2}[:][0-9]{2}([^0-9]|$)/\1\2[time]\3/g' \
           -e 's/(^|[^0-9A-Za-z:])([0-9]{1,2}-)?[0-9]{1,2} ?(AM|PM|am|pm)([^A-Za-z]|$)/\1[time]\4/g' \
-          "$P"; done
+          "$P" || echo "$P" >> $MASK_FAILURES_FILE; done
   done
+  if [ -s "$MASK_FAILURES_FILE" ]; then
+    echo "💥 MalfunctionError: could not mask clocks in $(wc -l < $MASK_FAILURES_FILE | tr -d ' ') generated files" >&2
+    sed 's/^/   ├─ /' $MASK_FAILURES_FILE >&2
+    echo '   ├─ why: an unmasked clock halts the timestamp hook at the next commit' >&2
+    echo '   └─ fix: make those files writable, then rerun with SKIP_DOWNLOAD=true SKIP_EXTRACT=true SKIP_GENERATE=true' >&2
+    rm -f $MASK_FAILURES_FILE
+    exit 1
+  fi
+  rm -f $MASK_FAILURES_FILE
 
   echo '🕶️  masked clocks in generated code'
 }

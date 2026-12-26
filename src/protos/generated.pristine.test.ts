@@ -43,7 +43,7 @@ const getAllPristineViolations = (input: { root: string }) =>
       const contents = readFileSync(path, 'utf8');
       if (!contents.startsWith('// @generated'))
         reasons.push('no `// @generated` header first');
-      // the export index holds only re-exports, so it stays typechecked; each binding opts out
+      // the export index has only re-exports, so it stays typechecked; each binding opts out
       if (rel.startsWith('bindings/') && !contents.includes('// @ts-nocheck'))
         reasons.push('no `// @ts-nocheck` header');
       if (/from\s+['"]@\/src\//.test(contents))

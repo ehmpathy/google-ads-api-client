@@ -551,7 +551,7 @@ describe('sync.sh', () => {
   given(
     '[case11] google docs and the protobuf-ts runtime that carry clocks',
     () => {
-      // each clock is joined from parts at runtime, so this source holds none for the timestamp hook to halt on
+      // each clock is joined from parts at runtime, so this source carries none for the timestamp hook to halt on
       const clock = (...parts: string[]) => parts.join(':');
       const docClocks = [
         `// Examples: "2018-03-05 ${clock('09', '15', '00')}" or "2018-02-01 ${clock('14', '34', '30')}+${clock('03', '00')}"`,
@@ -653,4 +653,40 @@ describe('sync.sh', () => {
       });
     },
   );
+  given('[case12] a generated file that the mask cannot write', () => {
+    const sandbox = genSyncSandbox({
+      constantSource: "export const GOOGLE_ADS_API_VERSION = 'v26';\n",
+      versionsOnMaster: [],
+    });
+    const lockedDir = join(sandbox.protosDir, '.generated/definitions/ads');
+    const locked = join(lockedDir, 'locked.proto');
+    writeFileSync(locked, '// a doc line\n');
+    chmodSync(locked, 0o444);
+    chmodSync(lockedDir, 0o555);
+    afterAll(() => chmodSync(lockedDir, 0o755));
+    // a root user writes through a read-only mode, so the failure cannot be staged; the case runs as the ci user
+    const runAsRoot = process.getuid?.() === 0;
+
+    when('[t0] it runs with SKIP_EXTRACT=true and SKIP_GENERATE=true', () => {
+      const result = useThen('it runs', async () =>
+        runSync({
+          sandbox,
+          extraEnv: { SKIP_EXTRACT: 'true', SKIP_GENERATE: 'true' },
+        }),
+      );
+
+      (runAsRoot ? then.skip : then)(
+        'it stops as a malfunction, with exit 1, and names the file and the fix',
+        () => {
+          expect(result.status).toEqual(1);
+          expect(result.stderr).toContain(
+            'MalfunctionError: could not mask clocks in 2 generated files',
+          );
+          expect(result.stderr).toContain('locked.proto');
+          expect(result.stderr).toContain('keep.proto');
+          expect(result.stderr).toContain('fix: make those files writable');
+        },
+      );
+    });
+  });
 });
