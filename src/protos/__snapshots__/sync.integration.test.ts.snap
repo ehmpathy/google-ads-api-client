@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`sync.sh given: [case1] a constant that is not in the shape sync.sh reads when: [t0] it runs then: it refuses as a constraint, with exit 2, on stderr 1`] = `
 "✋ ConstraintError: could not read GOOGLE_ADS_API_VERSION from src/constants.ts
@@ -44,6 +44,7 @@ exports[`sync.sh given: [case7] a version on googleapis master and a protoc that
 🚚 extracted protos
 🔧 fixed extracted protos
 🏗️  generated typescript bindings for protos
+🕶️  masked clocks in generated code
 📦️ exposed typescript bindings in export index
 🎉 done
 "
@@ -56,6 +57,7 @@ exports[`sync.sh given: [case8] a download that succeeds, from a real zip that r
 🚚 extracted protos
 🔧 fixed extracted protos
 🏗️  generated typescript bindings for protos
+🕶️  masked clocks in generated code
 📦️ exposed typescript bindings in export index
 🎉 done
 "
@@ -64,6 +66,7 @@ exports[`sync.sh given: [case8] a download that succeeds, from a real zip that r
 exports[`sync.sh given: [case9] the extract and generate steps skipped by their toggles when: [t0] it runs with SKIP_EXTRACT=true and SKIP_GENERATE=true then: it reports only the steps it ran, and done, with exit 0 1`] = `
 "⏳ starting to sync typescript bindings with published protos schema
 🔖 version: v26 (from src/constants.ts)
+🕶️  masked clocks in generated code
 📦️ exposed typescript bindings in export index
 🎉 done
 "
@@ -75,6 +78,7 @@ exports[`sync.sh given: [case10] the next version, set in the constant when: [t0
 🚚 extracted protos
 🔧 fixed extracted protos
 🏗️  generated typescript bindings for protos
+🕶️  masked clocks in generated code
 📦️ exposed typescript bindings in export index
 🎉 done
 "

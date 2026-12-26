@@ -1,0 +1,19 @@
+{
+  "key": "921437306d6f84c4",
+  "kind": "create",
+  "repo": {
+    "owner": "ehmpathy",
+    "name": "declapract-typescript-ehmpathy"
+  },
+  "exid": null,
+  "title": "husky: the timestamp hook must coexist with @generated codegen",
+  "description": "# the timestamp hook must coexist with vendored codegen\n\nkind: reseed · owner: ehmpathy/declapract-typescript-ehmpathy (husky practice) · caught 2026-12-16\n\n## .the cue that fired\n\nthe squash commit of google-ads-api-client#11 halted in `.husky/check.timestamps.sh` on 87 lines,\nall under `src/protos/.generated/`: google's `.proto` doc examples (\"[date] [time]\") and\nprotobuf-ts's Timestamp runtime (`Date.parse(\"[min iso stamp]\")`), plus an aspect ratio written h:w.\n\n## .the gap, precisely\n\nthe hook forbids every exemption, and its lock halts any local edit. codegen output that ships\ngoogle's own docs and a runtime date bound cannot be masked: a mask breaks the runtime and the\nrepo's pristine guard. so any commit that stages the generated tree cannot pass the hook.\n\n## .the shape of the fix\n\na practice-level answer, decided upstream: either the hook reads `@generated`-headed files as\nout of scope (they are derived, not authored, so they leak no author's clock), or the practice\ndocuments the sanctioned path for a regen commit.\n\n## .why it is not done in this round\n\nthe hook and its lock are practice-owned; a local exemption is forbidden by the hook itself.",
+  "status": null,
+  "via": "gh.issues",
+  "auth": "as-human",
+  "idem": null,
+  "heldSeq": 2,
+  "recordStatus": "DELIVERED",
+  "reason": null,
+  "deliveredExid": "1057"
+}

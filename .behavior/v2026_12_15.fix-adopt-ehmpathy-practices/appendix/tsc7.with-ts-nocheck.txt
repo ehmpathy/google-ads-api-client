@@ -1,0 +1,7 @@
+# the same, with '// @ts-nocheck' atop each generated binding and the runtime deduped, files: [src/index.ts]
+# TS2307 google-auth-library is a scratch artifact (not installed in the scratch tools)
+src/auth/getAuthenticatedGoogleAdsApiGrpcTransport.ts(3,35): error TS2307: Cannot find module 'google-auth-library' or its corresponding type declarations.
+src/errors/GoogleAdsApiError.ts(34,22): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+src/errors/GoogleAdsApiError.ts(35,20): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
