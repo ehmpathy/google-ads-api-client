@@ -17,11 +17,22 @@ const getAllTestFiles = (dir: string): string[] =>
     return entry.name.endsWith('.test.ts') ? [relative(ROOT, path)] : [];
   });
 
+/**
+ * .what = the two ways a test file reaches a google ads api credential: a direct env read, or the reader in optOutOfCi.ts
+ * .why = each is built from parts, so this file's own text does not match its own scan
+ */
+const CREDENTIAL_READS = new RegExp(
+  [
+    ['process', 'env', 'GOOGLE_ADS_API_'].join('\\.'),
+    ['getLive', 'GoogleAdsApi', 'Credentials'].join(''),
+  ].join('|'),
+);
+
 describe('optOutOfCi', () => {
   given('[case1] the declared opt-outs and the test files in src/', () => {
     const declared: string[] = OPT_OUT_OF_CI.liveGoogleAdsApi.suites.slice();
     const credentialBound = getAllTestFiles(join(ROOT, 'src')).filter((path) =>
-      /process\.env\.GOOGLE_ADS_API_/.test(readFileSync(join(ROOT, path), 'utf8')),
+      CREDENTIAL_READS.test(readFileSync(join(ROOT, path), 'utf8')),
     );
 
     when('[t0] they are compared', () => {

@@ -11,6 +11,8 @@ import { tmpdir } from 'os';
 import { join, relative } from 'path';
 import { given, then, when } from 'test-fns';
 
+import * as generated from './.generated';
+
 /**
  * .what = the generated tree, which only sync.sh may write
  * .why = a practice (or a hand) that rewrites generated code is reverted by the next regen, so the repo flips in and out of conformance
@@ -142,6 +144,14 @@ describe('generated.pristine', () => {
           expect(error?.message).toMatchSnapshot();
         },
       );
+    });
+  });
+  given('[case3] the generated index', () => {
+    // .why = this import is also the edge that lets jest's changed-since run select this guard when `.generated/` changes
+    when('[t0] it is imported', () => {
+      then('it exports the bindings', () => {
+        expect(Object.keys(generated).length).toBeGreaterThan(1000);
+      });
     });
   });
 });

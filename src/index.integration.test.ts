@@ -2,7 +2,7 @@
 import * as dotenv from 'dotenv';
 import { given, then, useThen, when } from 'test-fns';
 
-import { isInCi, OPT_OUT_OF_CI } from './.test/optOutOfCi';
+import { getLiveGoogleAdsApiCredentials, isInCi } from './.test/optOutOfCi';
 import {
   extractGoogleAdsApiError,
   getAuthenticatedGoogleAdsApiGrpcTransport,
@@ -18,15 +18,13 @@ import {
 
 dotenv.config();
 
+// in ci the suite is opted out, so the keys are not read; locally, an absent key fails here and names itself
 const config = {
   google: {
     ads: {
-      api: {
-        clientId: process.env.GOOGLE_ADS_API_CLIENT_ID!,
-        clientSecret: process.env.GOOGLE_ADS_API_CLIENT_SECRET!,
-        refreshToken: process.env.GOOGLE_ADS_API_REFRESH_TOKEN!,
-        developerToken: process.env.GOOGLE_ADS_API_DEVELOPER_TOKEN!,
-      },
+      api: isInCi()
+        ? ({} as ReturnType<typeof getLiveGoogleAdsApiCredentials>)
+        : getLiveGoogleAdsApiCredentials(),
     },
   },
 };
@@ -38,7 +36,7 @@ const config = {
 const describeUnlessOptedOutOfCi = isInCi() ? describe.skip : describe;
 
 describeUnlessOptedOutOfCi(
-  `index (opts out in ci: ${OPT_OUT_OF_CI.liveGoogleAdsApi.reason.slice(0, 60)}...)`,
+  'index (opts out in ci; the reason is in src/.test/optOutOfCi.ts)',
   () => {
     it('should be possible to list customers', async () => {
       /**

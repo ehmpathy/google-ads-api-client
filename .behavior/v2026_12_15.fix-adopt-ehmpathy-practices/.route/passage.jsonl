@@ -68,3 +68,11 @@
 {"stone":"5.1.execution.from_vision","status":"arrived","reason":"entered guard reviews"}
 {"stone":"5.1.execution.from_vision","status":"blocked","blocker":"review.self","reason":"review.self required: role-standards-coverage"}
 {"stone":"5.1.execution.from_vision","status":"promised","reason":"promised review.self: role-standards-coverage"}
+{"stone":"5.1.execution.from_vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"5.1.execution.from_vision","status":"poured","level":1}
+{"stone":"5.1.execution.from_vision","status":"poured","level":3}
+{"stone":"5.1.execution.from_vision","status":"blocked","blocker":"review.peer.constraint","reason":"reviewer constraint"}
+{"stone":"5.1.execution.from_vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"5.1.execution.from_vision","status":"blocked","blocker":"review.peer.unabsorbed","reason":"peer review awaits feedbackAbsorption: arch-hazards-behavior, arch-hazards-maintenance, arch-opport-decomposition, arch-smell-scopeleaks, behavior-intent-coverage, enroll-impl-arch-defects, enroll-impl-behavior-intent, ergo-friction-hazards, mech-decode-friction, mech-failhides"}
+{"stone":"5.1.execution.from_vision","status":"arrived","reason":"entered guard reviews"}
+{"stone":"5.1.execution.from_vision","status":"blocked","blocker":"review.peer.unabsorbed","reason":"peer review awaits feedbackAbsorption: arch-hazards-behavior, arch-hazards-maintenance, arch-opport-decomposition, arch-smell-scopeleaks, behavior-intent-coverage, enroll-impl-arch-defects, enroll-impl-behavior-intent, ergo-friction-hazards, mech-decode-friction, mech-failhides"}

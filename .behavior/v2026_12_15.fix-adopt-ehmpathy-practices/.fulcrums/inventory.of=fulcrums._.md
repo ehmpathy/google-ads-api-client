@@ -13,3 +13,4 @@
 | [F9](./inventory.of=fulcrums.case=F9-prod-dep-cycles-vs-dpdm-policy.md) | 35 require cycles in prod deps vs the org dpdm policy | clean | ruled (S6): cured upstream by declapract-typescript-ehmpathy#861 (open); no repo change | — |
 | [F10](./inventory.of=fulcrums.case=F10-mask-clocks-at-codegen.md) | timestamp-hook cure: mask clocks at codegen vs generate `.generated/` at build | clean | best-guessed (director offered both), open for review | 85% |
 | [F11](./inventory.of=fulcrums.case=F11-release-2.0.1-not-2.0.0.md) | after the rename shipped 2.0.0, this pr releases 2.0.1 | clean | best-guessed, open for review | 90% |
+| [F12](./inventory.of=fulcrums.case=F12-peer-review-scope-of-this-pr.md) | which peer-review asks sit inside this pr: pre-existing `sync.sh` design, the layout, the export pin, and the version key | clean | best-guessed, open for review | 80% |

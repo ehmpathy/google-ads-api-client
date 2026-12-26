@@ -42,7 +42,7 @@
     "test:types": "tsc -p ./tsconfig.json --noEmit",
     "test:format:biome": "biome format",
     "test:format": "npm run test:format:biome",
-    "test:hermetic": "jest -c ./jest.integration.config.js --forceExit --verbose --testPathIgnorePatterns '/node_modules/' '/dist/' 'src/index.integration'",
+    "test:hermetic": "jest -c ./jest.integration.config.ts --forceExit --verbose --testPathIgnorePatterns '/node_modules/' '/dist/' 'src/index.integration'",
     "test:lint:cycles": "EXCL=$(node -p \"(require('yaml').parse(require('fs').readFileSync('.dpdmrc.yaml','utf8'))?.exclude ?? []).join('|')\") && dpdm --no-warning --no-tree --transform --exit-code circular:1 --exclude \"$EXCL\" 'src/**/!(*.test|*.prep).ts'",
     "test:lint:deps": "depcheck -c ./.depcheckrc.yml",
     "test:lint:biome": "biome check --diagnostic-level=error",

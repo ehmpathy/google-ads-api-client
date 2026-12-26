@@ -181,7 +181,12 @@ SKIP_DOWNLOAD=true ./src/protos/sync.sh
 
 `SKIP_EXTRACT=true` and `SKIP_GENERATE=true` skip those two steps the same way; all three default to `false`.
 
-the protos and the bindings land under `src/protos/.generated/`, the house name for derived code: biome and the declapract practices leave it alone, and `src/protos/generated.pristine.test.ts` reds if anything but `sync.sh` edits it. protoc runs with `--ts_opt ts_nocheck`, so each binding carries `// @ts-nocheck`, since the repo's strict tsconfig would reject protobuf-ts's output.
+the protos and the bindings land under `src/protos/.generated/`, the house name for derived code. biome leaves it alone, and `src/protos/generated.pristine.test.ts` reds if anything but `sync.sh` edits it.
+
+two things to know before a `declapract apply` or a regen:
+
+- the declapract practices `relative-imports`, `services-dir`, and `old-import-paths` do not skip `.generated/` yet (the upstream change is requested), so an apply rewrites about 570 generated files. run `git checkout -- src/protos/.generated` after it; the pristine test reds first if you forget
+- `sync.sh` masks every clock that google's docs and the protobuf-ts runtime carry (each becomes `[time]`), because the commit hook forbids a time of day in any tracked file. two lines it leaves are not clocks, a nine-by-sixteen aspect ratio and a sha1 fingerprint in `apikeys/v2/resources`, and the hook still halts a commit that stages those files until the hook learns to pass them protoc runs with `--ts_opt ts_nocheck`, so each binding carries `// @ts-nocheck`, since the repo's strict tsconfig would reject protobuf-ts's output.
 
 its refusals tell a constraint you fix from a malfunction: exit 2 = fix the constant or the version, exit 1 = a malfunction: the download failed or the codegen failed on a proto, and a retry may help.
 
